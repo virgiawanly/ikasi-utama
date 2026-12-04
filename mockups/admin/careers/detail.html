@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Moderasi lowongan | IKASI Universitas Widyatama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <style>
+    /* One hover transition, and the brand surface of the header and navigation. */
+    a, button, summary, input, select, textarea, tr {
+      transition-property: color, background-color, border-color, box-shadow, opacity;
+      transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+    .app-header, .app-nav {
+      --arc: light-dark(rgb(255 255 255 / 0.08), transparent);
+      --arc-x: calc(100% - 232px); --arc-y: 100%;
+      background-color: light-dark(#26166c, #222327);
+      background-image: radial-gradient(circle at var(--arc-x) var(--arc-y), transparent 43px, var(--arc) 44px 45px, transparent 46px 77px, var(--arc) 78px 79px, transparent 80px 111px, var(--arc) 112px 113px, transparent 114px 145px, var(--arc) 146px 147px, transparent 148px 179px, var(--arc) 180px 181px, transparent 182px), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    }
+    .app-nav { --arc-y: 0px; }
+    @media (max-width: 767px) { .app-header, .app-nav { --arc-x: 100%; } }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script>
+    const requestedTheme = new URLSearchParams(location.search).get('tema');
+    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="terang"] { color-scheme: light; }
+    :root[data-theme="gelap"] { color-scheme: dark; }
+  </style>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-heading: "Instrument Sans", var(--font-sans);
+      --color-brand-primary: #26166c;
+      --color-brand-secondary: #df731a;
+      --color-brand-gold: #cba661;
+      --color-header: #26166c;
+      --color-header-muted: #d3cdef;
+      --color-background: light-dark(#f4f4f7, #18191c);
+      --color-foreground: light-dark(#1b1a22, #ededf0);
+      --color-body: light-dark(#4a4855, #c2c3ca);
+      --color-card: light-dark(#ffffff, #222327);
+      --color-card-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-popover: light-dark(#ffffff, #2a2b30);
+      --color-popover-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-primary: light-dark(#26166c, #4b38ad);
+      --color-primary-foreground: #ffffff;
+      --color-brand-text: light-dark(#26166c, #aea4e6);
+      --color-brand-text-hover: light-dark(#5a43c4, #d0caf5);
+      --color-secondary: light-dark(#edebf7, #2e2c42);
+      --color-secondary-foreground: light-dark(#26166c, #d3cdf3);
+      --color-muted: light-dark(#f1f1f5, #2c2d32);
+      --color-muted-foreground: light-dark(#696775, #a0a1aa);
+      --color-accent: light-dark(#fbefe3, #392919);
+      --color-accent-foreground: light-dark(#8a4310, #f5bd88);
+      --color-border: light-dark(#e9e8ee, #313238);
+      --color-input: light-dark(#d6d4de, #45464e);
+      --color-ring: light-dark(#5b43b5, #8f82d9);
+      --color-destructive: light-dark(#b42318, #ffb4a9);
+      --color-destructive-foreground: light-dark(#ffffff, #42120d);
+      --color-success: light-dark(#166534, #9fddb0);
+      --color-success-surface: light-dark(#e9f7ed, #203229);
+      --color-warning: light-dark(#92400e, #ffd093);
+      --color-warning-surface: light-dark(#fdf3df, #392b1d);
+      --color-info: light-dark(#1d4ed8, #b7cbff);
+      --color-info-surface: light-dark(#e8f0fe, #212b47);
+      --color-danger-surface: light-dark(#fdecec, #412723);
+      --color-scrim: light-dark(#242424, #000000);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+    @layer base {
+      body { @apply bg-background font-sans text-[15px] leading-[23px] text-body; }
+      h1, h2, h3, h4 { @apply font-heading text-foreground; }
+      strong { color: var(--color-foreground); }
+      a[href], button:enabled, select:enabled, summary, label[for] { cursor: pointer; }
+      a[href]:active, button:enabled:active, summary:active { opacity: 0.7; }
+      a[href]:has(> img):hover { opacity: 0.85; }
+      button:disabled { cursor: not-allowed; }
+      :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+      [hidden] { display: none !important; }
+      [id] { scroll-margin-top: 5rem; }
+      summary { list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      }
+    }
+    @layer components {
+      .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
+      .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
+      .app-header { @apply sticky top-0 z-30 bg-header text-white; }
+      .app-header :focus-visible { outline-color: #fff; }
+      .app-header .menu-panel :focus-visible { outline-color: var(--color-ring); }
+      .topbar { @apply flex h-18 items-center gap-2 px-4 md:px-6; }
+      .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
+      .brand img { @apply h-auto w-28 lg:w-36; }
+      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block; }
+      .top-link { @apply flex h-16 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
+      .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
+      .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .top-link:focus-visible { outline-offset: -4px; }
+      .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
+      .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
+      .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
+      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/35 px-4 text-sm font-semibold hover:border-white/60 hover:bg-white/10 active:bg-white/20; }
+      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
+      .menu { @apply relative; }
+      .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
+      .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
+      .side-link { @apply flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-medium text-foreground hover:bg-muted active:bg-border; }
+      .side-link[data-planned] { @apply text-muted-foreground; }
+      .side-link[aria-current] { @apply bg-secondary font-semibold text-secondary-foreground; box-shadow: inset 3px 0 0 var(--color-brand-secondary); }
+      .side-group { @apply flex items-center px-3 pt-4 pb-1 text-xs font-semibold text-muted-foreground; }
+      .bottom-link { @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 font-medium text-muted-foreground hover:bg-muted active:bg-border; }
+      .bottom-link[aria-current] { @apply font-semibold text-brand-text; box-shadow: inset 0 3px 0 var(--color-brand-secondary); }
+      .icon { @apply inline-grid size-5 shrink-0 place-items-center text-[20px] leading-none; }
+      .icon-inline { @apply size-4 text-base; }
+      .icon-state > .ph-fill { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
+      .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
+      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
+      .panel-title { @apply text-base leading-6 font-semibold; }
+      .row { @apply px-4 py-4 md:px-5; }
+      .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
+      .item-title { @apply text-base leading-6 font-semibold; }
+      .meta { @apply text-[13px] leading-5 text-muted-foreground; }
+      .text-link { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .title-link { @apply hover:text-brand-text-hover; }
+      .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-sm leading-5 font-semibold; }
+      .button-primary { @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80; }
+      .button-outline { @apply border border-input bg-card text-foreground hover:bg-muted active:bg-border; }
+      .button-quiet { @apply text-foreground hover:bg-muted active:bg-border; }
+      .button:disabled { @apply bg-muted text-muted-foreground; }
+      .label { @apply mb-1.5 block text-[13px] leading-5 font-semibold text-foreground; }
+      .field { @apply min-h-11 w-full rounded-md border border-input bg-card px-3 py-2 text-sm leading-5 text-foreground; }
+      .field::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+      .field:enabled:hover { border-color: var(--color-muted-foreground); }
+      .field:focus { border-color: var(--color-brand-text); outline: 2px solid var(--color-ring); outline-offset: 0; }
+      .field[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .field:disabled { color: var(--color-muted-foreground); }
+      .search-field, .select-field { @apply relative; }
+      .search-field > .icon, .select-field > .icon { @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground; }
+      .search-field > .field { @apply pl-9; }
+      .search-field > .icon { @apply left-3; }
+      .select-field > .field { @apply appearance-none pr-9; }
+      .select-field > .icon { @apply right-3; }
+      .avatar { @apply inline-grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground; }
+      .status { @apply inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs leading-5 font-semibold; }
+      .date-tile { @apply block w-12 shrink-0 rounded-sm border border-t-3 border-border border-t-brand-secondary py-1 text-center; }
+      .photo-slot { @apply flex flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-input bg-muted p-3 text-center text-[13px] leading-5 text-muted-foreground; }
+      .tag { @apply inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 text-xs leading-5 font-semibold text-foreground; }
+      .tab { @apply inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-selected:text-brand-text aria-pressed:text-brand-text; }
+      .tab[aria-selected="true"], .tab[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .tab:focus-visible { outline-offset: -4px; }
+      .rich { @apply wrap-anywhere; }
+      .rich > * + * { margin-top: 0.75rem; }
+      .rich ul { @apply list-disc pl-5; }
+      .rich ol { @apply list-decimal pl-5; }
+      .rich blockquote { @apply border-l-2 border-input pl-3 text-muted-foreground; }
+      .rich a { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .dialog { @apply m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55; }
+      input[type="radio"], input[type="checkbox"] { accent-color: var(--color-primary); }
+      .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
+      .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
+      .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="app-header">
+    <div class="topbar">
+      <button type="button" class="icon-button -ml-2 lg:hidden" data-open-sheet="admin-drawer" aria-haspopup="dialog" aria-label="Buka menu pengelola"><i class="ph ph-list icon" aria-hidden="true"></i></button>
+      <a class="brand" href="../dashboard.html">
+        <img src="../../assets/widyatama-logo-white.png" width="1810" height="552" alt="IKASI Universitas Widyatama">
+        <span class="brand-context">Panel<br>pengelola</span>
+      </a>
+      <div class="ml-auto flex items-center gap-1 sm:gap-3">
+        <p class="hidden text-[13px] text-header-muted md:block">Cakupan: <strong class="font-semibold text-white">Sistem Informasi</strong></p>
+        <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
+          <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
+        </button>
+        <a class="header-button hidden sm:inline-flex" href="../../member/dashboard.html">Ruang anggota</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <aside class="hidden border-r border-border bg-card lg:block">
+      <nav aria-label="Navigasi pengelola" class="sticky top-18 max-h-[calc(100dvh-4.5rem)] overflow-y-auto p-3">
+        <a class="side-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-bar"></i><i class="ph-fill ph-chart-bar"></i></span> Ringkasan</a>
+        <a class="side-link" href="../analytics.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-line-up"></i><i class="ph-fill ph-chart-line-up"></i></span> Analitik</a>
+        <p class="side-group">Keanggotaan</p>
+        <a class="side-link" href="../verifications/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-shield-check"></i><i class="ph-fill ph-shield-check"></i></span> Verifikasi alumni</a>
+        <a class="side-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span> Alumni</a>
+        <a class="side-link" href="../references/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-database"></i><i class="ph-fill ph-database"></i></span> Data referensi</a>
+        <p class="side-group">Aktivitas</p>
+        <a class="side-link" href="../forum/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chat-circle-text"></i><i class="ph-fill ph-chat-circle-text"></i></span> Diskusi</a>
+        <a class="side-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span> Komunitas</a>
+        <a class="side-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span> Kegiatan</a>
+        <a class="side-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span> Karier</a>
+        <a class="side-link" href="../mentorship/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-handshake"></i><i class="ph-fill ph-handshake"></i></span> Mentoring</a>
+        <p class="side-group">Konten dan tata kelola</p>
+        <a class="side-link" href="../content/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-newspaper"></i><i class="ph-fill ph-newspaper"></i></span> Konten</a>
+        <a class="side-link" href="../moderation/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-flag"></i><i class="ph-fill ph-flag"></i></span> Laporan</a>
+        <a class="side-link" href="../organization/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-tree-structure"></i><i class="ph-fill ph-tree-structure"></i></span> Organisasi</a>
+        <a class="side-link" href="../access/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-key"></i><i class="ph-fill ph-key"></i></span> Hak akses</a>
+        <a class="side-link" href="../audit-logs/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-clock-counter-clockwise"></i><i class="ph-fill ph-clock-counter-clockwise"></i></span> Audit log</a>
+        <a class="side-link" href="../settings/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-gear"></i><i class="ph-fill ph-gear"></i></span> Pengaturan</a>
+      </nav>
+    </aside>
+
+    <div class="min-w-0">
+      <main id="main" class="max-w-[1120px] px-4 py-4 md:px-6 lg:px-8" tabindex="-1">
+        <nav aria-label="Jejak navigasi" class="flex flex-wrap items-center gap-x-2 text-sm">
+          <a href="../dashboard.html" class="inline-flex min-h-11 items-center text-link">Ringkasan</a><span aria-hidden="true">/</span><a href="index.html" class="inline-flex min-h-11 items-center text-link">Karier</a><span aria-hidden="true">/</span><span class="inline-flex min-h-11 items-center" aria-current="page">Detail</span>
+        </nav>
+        <div id="record">
+          <header class="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span id="logo"></span>
+            <h1 class="page-title" id="title">Lowongan</h1>
+            <span class="flex flex-wrap gap-1" id="badges"></span>
+          </header>
+          <p class="meta mt-1" id="subtitle"></p>
+          <div class="mt-5 grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+            <div class="min-w-0 space-y-5">
+              <section class="panel" aria-labelledby="info-title">
+                <div class="panel-head"><h2 class="panel-title" id="info-title">Rincian</h2></div>
+                <dl class="divide-y divide-border text-sm">
+                  <div class="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)] md:px-5"><dt class="text-muted-foreground">Jenis pekerjaan</dt><dd class="min-w-0 wrap-anywhere"><span id="kind"></span></dd></div>
+                  <div class="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)] md:px-5"><dt class="text-muted-foreground">Lokasi dan cara kerja</dt><dd class="min-w-0 wrap-anywhere"><span id="place"></span></dd></div>
+                  <div class="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)] md:px-5"><dt class="text-muted-foreground">Berlaku sampai</dt><dd class="min-w-0 wrap-anywhere"><span id="closes"></span></dd></div>
+                  <div class="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)] md:px-5"><dt class="text-muted-foreground">Tautan lamaran</dt><dd class="min-w-0 wrap-anywhere"><a class="relative -my-3 inline-block py-3 text-link" id="link" target="_blank" rel="noopener noreferrer"><span id="link-text"></span> <i class="ph ph-arrow-square-out icon icon-inline" aria-hidden="true"></i><span class="sr-only">(situs eksternal, tab baru)</span></a><span class="meta mt-1 block">Situs eksternal: <strong class="text-foreground" id="host"></strong></span></dd></div>
+                  <div class="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)] md:px-5"><dt class="text-muted-foreground">Dibagikan oleh</dt><dd class="min-w-0 wrap-anywhere"><a class="relative -my-3 inline-block py-3 text-link" id="by" href="../alumni/detail.html"></a></dd></div>
+                </dl>
+              </section>
+              <section class="panel" aria-labelledby="description-title">
+                <div class="panel-head"><h2 class="panel-title" id="description-title">Deskripsi pekerjaan</h2></div>
+                <div class="rich row text-sm" id="description"></div>
+              </section>
+              <section class="panel" aria-labelledby="reports-title">
+                <div class="panel-head"><h2 class="panel-title" id="reports-title">Laporan terbuka</h2></div>
+                <ul class="divide-y divide-border" id="report-list"></ul>
+                <p class="row text-sm text-muted-foreground" id="no-reports">Tidak ada laporan terbuka.</p>
+              </section>
+            </div>
+            <div class="space-y-5">
+              <section class="panel border-t-3 border-t-brand-secondary" aria-labelledby="actions-title">
+                <div class="row space-y-2">
+                  <h2 class="panel-title" id="actions-title">Tindakan</h2>
+                  <p class="text-sm text-muted-foreground" id="actions-text"></p>
+                  <button type="button" class="button button-primary w-full" id="approve" hidden>Setujui dan tayangkan</button>
+                  <button type="button" class="button button-outline w-full" id="changes" hidden>Minta perbaikan</button>
+                  <button type="button" class="button button-quiet w-full text-destructive" id="reject" hidden>Tolak</button>
+                  <button type="button" class="button button-outline w-full" id="close-job" hidden>Tandai sudah ditutup</button>
+                  <button type="button" class="button button-quiet w-full text-destructive" id="take-down" hidden>Turunkan lowongan</button>
+                </div>
+              </section>
+              <section class="panel" aria-labelledby="history-title">
+                <div class="panel-head"><h2 class="panel-title" id="history-title">Riwayat</h2></div>
+                <ol class="divide-y divide-border" id="history"></ol>
+              </section>
+            </div>
+          </div>
+        </div>
+        <div class="panel row mt-3 py-10 text-center" id="missing" hidden>
+          <h1 class="item-title">Lowongan tidak ditemukan</h1>
+          <p class="mt-1 text-muted-foreground">Data contoh ini tidak tersedia.</p>
+          <a class="button button-outline mt-3" href="index.html">Kembali ke daftar</a>
+        </div>
+      </main>
+      <footer class="max-w-[1120px] px-4 pb-4 md:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 border-t border-border">
+          <p class="meta py-3">Prototipe dengan data fiktif. Setiap keputusan lowongan dicatat di audit log.</p>
+          <a class="inline-flex min-h-11 items-center text-sm text-link" href="../../index.html">Galeri prototipe</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="admin-drawer" aria-labelledby="drawer-title" class="m-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto border-r border-border bg-popover p-3 text-popover-foreground backdrop:bg-scrim/55">
+    <form method="dialog" class="flex items-center justify-between pl-3">
+      <h2 id="drawer-title" class="panel-title">Menu pengelola</h2>
+      <button class="button button-quiet">Tutup</button>
+    </form>
+    <p class="meta px-3 pb-2">Cakupan: Sistem Informasi</p>
+    <nav aria-label="Menu pengelola">
+      <a class="side-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-bar"></i><i class="ph-fill ph-chart-bar"></i></span> Ringkasan</a>
+      <a class="side-link" href="../analytics.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-line-up"></i><i class="ph-fill ph-chart-line-up"></i></span> Analitik</a>
+      <p class="side-group">Keanggotaan</p>
+      <a class="side-link" href="../verifications/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-shield-check"></i><i class="ph-fill ph-shield-check"></i></span> Verifikasi alumni</a>
+      <a class="side-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span> Alumni</a>
+      <a class="side-link" href="../references/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-database"></i><i class="ph-fill ph-database"></i></span> Data referensi</a>
+      <p class="side-group">Aktivitas</p>
+      <a class="side-link" href="../forum/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chat-circle-text"></i><i class="ph-fill ph-chat-circle-text"></i></span> Diskusi</a>
+      <a class="side-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span> Komunitas</a>
+      <a class="side-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span> Kegiatan</a>
+      <a class="side-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span> Karier</a>
+      <a class="side-link" href="../mentorship/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-handshake"></i><i class="ph-fill ph-handshake"></i></span> Mentoring</a>
+      <p class="side-group">Konten dan tata kelola</p>
+      <a class="side-link" href="../content/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-newspaper"></i><i class="ph-fill ph-newspaper"></i></span> Konten</a>
+      <a class="side-link" href="../moderation/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-flag"></i><i class="ph-fill ph-flag"></i></span> Laporan</a>
+      <a class="side-link" href="../organization/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-tree-structure"></i><i class="ph-fill ph-tree-structure"></i></span> Organisasi</a>
+        <a class="side-link" href="../access/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-key"></i><i class="ph-fill ph-key"></i></span> Hak akses</a>
+      <a class="side-link" href="../audit-logs/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-clock-counter-clockwise"></i><i class="ph-fill ph-clock-counter-clockwise"></i></span> Audit log</a>
+      <a class="side-link" href="../settings/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-gear"></i><i class="ph-fill ph-gear"></i></span> Pengaturan</a>
+      <a class="side-link mt-2 border-t border-border" href="../../member/dashboard.html"><i class="ph ph-arrow-left icon" aria-hidden="true"></i> Ruang anggota</a>
+    </nav>
+  </dialog>
+  <dialog id="approve-dialog" class="dialog" aria-labelledby="approve-dialog-title">
+    <form method="dialog" novalidate>
+      <h2 class="text-lg font-semibold" id="approve-dialog-title">Tayangkan lowongan?</h2>
+      <p class="mt-2 text-sm">Pastikan tautan lamaran bisa dibuka dan tidak meminta biaya.</p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
+        <button type="submit" value="yes" class="button button-primary">Tayangkan</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="changes-dialog" class="dialog" aria-labelledby="changes-dialog-title">
+    <form method="dialog" novalidate>
+      <h2 class="text-lg font-semibold" id="changes-dialog-title">Minta perbaikan</h2>
+      <p class="mt-2 text-sm">Pembagi bisa memperbaiki lalu mengirim ulang.</p>
+      <label class="label mt-3" for="changes-dialog-reason">Alasan <span class="font-normal text-muted-foreground">(wajib)</span></label>
+      <textarea class="field resize-y" id="changes-dialog-reason" rows="3" maxlength="300" aria-describedby="changes-dialog-reason-error"></textarea>
+      <p class="meta mt-1">Dikirim kepada pembagi lowongan.</p>
+      <p class="mt-1 text-sm text-destructive" id="changes-dialog-reason-error" role="alert" hidden></p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline">Batal</button>
+        <button type="submit" value="yes" class="button button-primary">Kirim catatan</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="reject-dialog" class="dialog" aria-labelledby="reject-dialog-title">
+    <form method="dialog" novalidate>
+      <h2 class="text-lg font-semibold" id="reject-dialog-title">Tolak lowongan?</h2>
+      <p class="mt-2 text-sm">Lowongan tidak akan tayang.</p>
+      <label class="label mt-3" for="reject-dialog-reason">Alasan <span class="font-normal text-muted-foreground">(wajib)</span></label>
+      <textarea class="field resize-y" id="reject-dialog-reason" rows="3" maxlength="300" aria-describedby="reject-dialog-reason-error"></textarea>
+      <p class="meta mt-1">Dikirim kepada pembagi lowongan.</p>
+      <p class="mt-1 text-sm text-destructive" id="reject-dialog-reason-error" role="alert" hidden></p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline">Batal</button>
+        <button type="submit" value="yes" class="button button-primary">Tolak</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="close-dialog" class="dialog" aria-labelledby="close-dialog-title">
+    <form method="dialog" novalidate>
+      <h2 class="text-lg font-semibold" id="close-dialog-title">Tandai sudah ditutup?</h2>
+      <p class="mt-2 text-sm">Lowongan hilang dari daftar dan tombol lamar disembunyikan.</p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
+        <button type="submit" value="yes" class="button button-primary">Tandai ditutup</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="down-dialog" class="dialog" aria-labelledby="down-dialog-title">
+    <form method="dialog" novalidate>
+      <h2 class="text-lg font-semibold" id="down-dialog-title">Turunkan lowongan?</h2>
+      <p class="mt-2 text-sm">Lowongan tidak bisa dibuka lagi oleh alumni dan tindakan ini tidak bisa dibatalkan.</p>
+      <label class="label mt-3" for="down-dialog-reason">Alasan <span class="font-normal text-muted-foreground">(wajib)</span></label>
+      <textarea class="field resize-y" id="down-dialog-reason" rows="3" maxlength="300" aria-describedby="down-dialog-reason-error"></textarea>
+      <p class="meta mt-1">Dikirim kepada pembagi lowongan.</p>
+      <p class="mt-1 text-sm text-destructive" id="down-dialog-reason-error" role="alert" hidden></p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline">Batal</button>
+        <button type="submit" value="yes" class="button button-primary">Turunkan</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const themeRoot = document.documentElement;
+    const themeButton = document.querySelector('#theme-toggle');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const darkIsActive = () => themeRoot.dataset.theme ? themeRoot.dataset.theme === 'gelap' : systemTheme.matches;
+    const updateThemeButton = () => themeButton.setAttribute('aria-pressed', String(darkIsActive()));
+    function applyThemeToLinks() {
+      const theme = themeRoot.dataset.theme;
+      if (!theme) return;
+      for (const link of document.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href');
+        const path = href.split(/[?#]/, 1)[0];
+        if (!path.endsWith('.html') || path.startsWith('/') || path.includes(':')) continue;
+        const destination = new URL(href, location.href);
+        destination.searchParams.set('tema', theme);
+        link.setAttribute('href', path + destination.search + destination.hash);
+      }
+    }
+    themeButton.addEventListener('click', () => {
+      themeRoot.dataset.theme = darkIsActive() ? 'terang' : 'gelap';
+      const current = new URL(location.href);
+      current.searchParams.set('tema', themeRoot.dataset.theme);
+      try { history.replaceState(history.state, '', current); } catch { /* file previews keep the theme in links */ }
+      updateThemeButton();
+      applyThemeToLinks();
+    });
+    systemTheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    applyThemeToLinks();
+    themeButton.hidden = false;
+
+    // TODO: give every data-planned control a real destination once its page exists.
+    const toast = document.querySelector('#toast');
+    let toastTimer;
+    document.addEventListener('click', (event) => {
+      const planned = event.target.closest('[data-planned]');
+      if (!planned) return;
+      planned.closest('dialog')?.close();
+      toast.textContent = planned.dataset.planned + ' belum tersedia di prototipe ini.';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    });
+    document.querySelectorAll('[data-open-sheet]').forEach((trigger) => {
+      const sheet = document.getElementById(trigger.dataset.openSheet);
+      trigger.addEventListener('click', () => sheet.showModal());
+      sheet.addEventListener('click', (event) => { if (event.target === sheet) sheet.close(); });
+    });
+  </script>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    let noticeTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    }
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function check(field, problem) {
+      field.setAttribute('aria-invalid', Boolean(problem));
+      const error = byId(field.id + '-error');
+      error.textContent = problem;
+      error.hidden = !problem;
+      return !problem;
+    }
+    // Opens a dialog; validate() returns false to keep it open, done() runs after a confirmed close.
+    function ask(dialog, done, validate) {
+      const form = dialog.querySelector('form');
+      form.reset();
+      form.querySelectorAll('[aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
+      form.querySelectorAll('[id$="-error"]').forEach((error) => { error.hidden = true; });
+      form.onsubmit = (event) => {
+        if (event.submitter?.value === 'yes' && validate && !validate()) event.preventDefault();
+      };
+      dialog.onclose = () => { if (dialog.returnValue === 'yes') done(); };
+      dialog.returnValue = '';
+      dialog.showModal();
+    }
+    const jobs = {"kualitas": {"key": "kualitas", "title": "Analis Kualitas Data", "org": "Sagara Layanan Informatika", "initials": "SL", "logo": "sagara", "kind": "Penuh waktu", "place": "Bandung · Hibrida", "closes": ["2027-01-08", "8 Januari 2027"], "who": "aditya", "by": "Aditya Lazuardi", "posted": ["2026-12-03", "3 Desember 2026"], "state": "pending", "html": "<p>Menjaga kualitas data transaksi yang dipakai tim layanan.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menyusun aturan pemeriksaan data<\/p><\/li><li><p>Menelusuri sumber data yang tidak sesuai<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Terbiasa menulis kueri SQL<\/p><\/li><li><p>Teliti mencatat temuan<\/p><\/li><\/ul>", "history": [["Dikirim untuk ditinjau", "3 Desember 2026", ""]], "reports": [], "link": "https://example.com/karier/kualitas", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/sagara.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "erp-junior": {"key": "erp-junior", "title": "Konsultan ERP Junior", "org": "Mitra Proses Nusantara", "initials": "MP", "logo": "", "kind": "Kontrak", "place": "Jakarta · Di kantor", "closes": ["2027-01-04", "4 Januari 2027"], "who": "ayudia", "by": "Ayudia Kirana", "posted": ["2026-12-02", "2 Desember 2026"], "state": "pending", "html": "<p>Mendampingi penerapan ERP di perusahaan ritel.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Mencatat kebutuhan pengguna<\/p><\/li><li><p>Membantu uji coba modul<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Memahami proses persediaan<\/p><\/li><li><p>Bersedia bekerja di lokasi klien<\/p><\/li><\/ul>", "history": [["Dikirim untuk ditinjau", "2 Desember 2026", ""]], "reports": [], "link": "https://example.com/karier/erp-junior", "mark": "<span class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-muted font-heading text-xs font-bold text-foreground\" aria-hidden=\"true\">MP<\/span>"}, "analis-data": {"key": "analis-data", "title": "Analis Data", "org": "Lintas Reka Logistik", "initials": "LR", "logo": "lintas-reka", "kind": "Penuh waktu", "place": "Bandung · Hibrida", "closes": ["2026-12-31", "31 Desember 2026"], "who": "nara", "by": "Nara Prabaswari", "posted": ["2026-12-01", "1 Desember 2026"], "state": "published", "html": "<p>Membantu tim operasional memahami selisih stok dan keterlambatan pengiriman.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menyusun definisi metrik bersama tim gudang<\/p><\/li><li><p>Merawat dasbor harian<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Terbiasa menulis kueri SQL<\/p><\/li><li><p>Mampu menjelaskan temuan kepada orang nonteknis<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "1 Desember 2026", ""], ["Dikirim untuk ditinjau", "1 Desember 2026", ""]], "reports": [], "link": "https://example.com/karier/analis-data", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/lintas-reka.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "magang-produk": {"key": "magang-produk", "title": "Magang Analis Produk", "org": "Ruang Produk Kolektif", "initials": "RP", "logo": "ruang-produk", "kind": "Magang", "place": "Bandung · Di kantor", "closes": ["2026-12-10", "10 Desember 2026"], "who": "lintang", "by": "Lintang Ayuningtyas", "posted": ["2026-11-30", "30 November 2026"], "state": "published", "html": "<p>Belajar riset pengguna dan analisis produk bersama tim kecil.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Merangkum hasil wawancara<\/p><\/li><li><p>Membantu menyusun laporan pemakaian<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Nyaman menulis<\/p><\/li><li><p>Tertarik pada riset pengguna<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "30 November 2026", ""], ["Dikirim untuk ditinjau", "30 November 2026", ""]], "reports": [["L-006", "Tautan lamaran rusak atau mencurigakan"]], "link": "https://example.com/karier/magang-produk", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/ruang-produk.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "analis-sistem": {"key": "analis-sistem", "title": "Analis Sistem", "org": "Cakrawala Mitra Solusi", "initials": "CM", "logo": "cakrawala-mitra", "kind": "Penuh waktu", "place": "Jakarta · Di kantor", "closes": ["2027-01-15", "15 Januari 2027"], "who": "bima", "by": "Bima Reksanata", "posted": ["2026-11-28", "28 November 2026"], "state": "published", "html": "<p>Menerjemahkan kebutuhan unit bisnis menjadi rancangan sistem.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Memetakan proses<\/p><\/li><li><p>Menulis dokumen kebutuhan<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Memahami pemodelan proses<\/p><\/li><li><p>Pengalaman minimal satu tahun<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "28 November 2026", ""], ["Dikirim untuk ditinjau", "28 November 2026", ""]], "reports": [], "link": "https://example.com/karier/analis-sistem", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/cakrawala-mitra.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "front-end": {"key": "front-end", "title": "Pengembang Front-end", "org": "Karsa Digital Studio", "initials": "KD", "logo": "karsa-digital", "kind": "Kontrak", "place": "Seluruh Indonesia · Jarak jauh", "closes": ["2026-12-24", "24 Desember 2026"], "who": "lintang", "by": "Lintang Ayuningtyas", "posted": ["2026-11-25", "25 November 2026"], "state": "published", "html": "<p>Membangun antarmuka web untuk beberapa klien studio.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menyusun komponen antarmuka<\/p><\/li><li><p>Memeriksa aksesibilitas<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Menguasai HTML, CSS, dan JavaScript<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "25 November 2026", ""], ["Dikirim untuk ditinjau", "25 November 2026", ""]], "reports": [], "link": "https://example.com/karier/front-end", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/karsa-digital.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "magang-uji": {"key": "magang-uji", "title": "Magang Pengujian Perangkat Lunak", "org": "Uji Nusa Teknologi", "initials": "UN", "logo": "uji-nusa", "kind": "Magang", "place": "Seluruh Indonesia · Jarak jauh", "closes": ["2026-12-20", "20 Desember 2026"], "who": "ratri", "by": "Ratri Tirtaningsih", "posted": ["2026-11-20", "20 November 2026"], "state": "published", "html": "<p>Membantu menyusun dan menjalankan kasus uji.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menulis kasus uji<\/p><\/li><li><p>Mencatat temuan<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Mahir mencatat dengan rapi<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "20 November 2026", ""], ["Dikirim untuk ditinjau", "20 November 2026", ""]], "reports": [], "link": "https://example.com/karier/magang-uji", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/uji-nusa.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "dukungan": {"key": "dukungan", "title": "Staf Dukungan Aplikasi", "org": "Sagara Layanan Informatika", "initials": "SL", "logo": "sagara", "kind": "Penuh waktu", "place": "Bandung · Di kantor", "closes": ["2026-12-18", "18 Desember 2026"], "who": "aditya", "by": "Aditya Lazuardi", "posted": ["2026-11-18", "18 November 2026"], "state": "published", "html": "<p>Membantu pengguna aplikasi layanan dan meneruskan kendala ke tim pengembang.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menjawab laporan pengguna<\/p><\/li><li><p>Mencatat kendala berulang<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Sabar menjelaskan<\/p><\/li><li><p>Memahami dasar basis data<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "18 November 2026", ""], ["Dikirim untuk ditinjau", "18 November 2026", ""]], "reports": [], "link": "https://example.com/karier/dukungan", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/sagara.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "dokumentasi": {"key": "dokumentasi", "title": "Magang Dokumentasi Sistem", "org": "Sagara Layanan Informatika", "initials": "SL", "logo": "sagara", "kind": "Magang", "place": "Bandung · Di kantor", "closes": ["2026-12-31", "31 Desember 2026"], "who": "aditya", "by": "Aditya Lazuardi", "posted": ["2026-11-27", "27 November 2026"], "state": "changes", "html": "<p>Menyusun dokumentasi sistem internal.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menulis panduan pengguna<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Nyaman menulis<\/p><\/li><\/ul>", "history": [["Perbaikan diminta", "29 November 2026", "Cantumkan durasi magang dan tautan lamaran yang bisa dibuka."], ["Dikirim untuk ditinjau", "27 November 2026", ""]], "reports": [], "link": "https://example.com/karier/dokumentasi", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/sagara.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "basis-data": {"key": "basis-data", "title": "Admin Basis Data", "org": "Sagara Layanan Informatika", "initials": "SL", "logo": "sagara", "kind": "Penuh waktu", "place": "Bandung · Di kantor", "closes": ["2026-11-30", "30 November 2026"], "who": "aditya", "by": "Aditya Lazuardi", "posted": ["2026-11-02", "2 November 2026"], "state": "expired", "html": "<p>Merawat basis data aplikasi layanan.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Mengatur cadangan data<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Berpengalaman mengelola basis data relasional<\/p><\/li><\/ul>", "history": [["Berakhir sesuai tanggal tutup", "30 November 2026", ""], ["Disetujui dan ditayangkan", "2 November 2026", ""], ["Dikirim untuk ditinjau", "2 November 2026", ""]], "reports": [], "link": "https://example.com/karier/basis-data", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/sagara.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "media-sosial": {"key": "media-sosial", "title": "Admin Media Sosial", "org": "Peluang Cepat Karier", "initials": "PC", "logo": "", "kind": "Kontrak", "place": "Seluruh Indonesia · Jarak jauh", "closes": ["2026-12-15", "15 Desember 2026"], "who": "galih", "by": "Galih Prameswara", "posted": ["2026-11-26", "26 November 2026"], "state": "removed", "html": "<p>Mengelola unggahan harian.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menjadwalkan unggahan<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Aktif di media sosial<\/p><\/li><\/ul>", "history": [["Diturunkan", "29 November 2026", "Pelamar diminta membayar biaya pendaftaran."], ["Disetujui dan ditayangkan", "26 November 2026", ""], ["Dikirim untuk ditinjau", "26 November 2026", ""]], "reports": [], "link": "https://example.com/karier/media-sosial", "mark": "<span class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-muted font-heading text-xs font-bold text-foreground\" aria-hidden=\"true\">PC<\/span>"}};
+    const badges = {"pending": "<span class=\"status bg-info-surface text-info\"><i class=\"ph ph-clock\" aria-hidden=\"true\"><\/i> Menunggu peninjauan<\/span>", "changes": "<span class=\"status bg-warning-surface text-warning\"><i class=\"ph ph-warning\" aria-hidden=\"true\"><\/i> Perbaikan diminta<\/span>", "published": "<span class=\"status bg-success-surface text-success\"><i class=\"ph ph-broadcast\" aria-hidden=\"true\"><\/i> Tayang<\/span>", "rejected": "<span class=\"status bg-danger-surface text-destructive\"><i class=\"ph ph-x-circle\" aria-hidden=\"true\"><\/i> Ditolak<\/span>", "expired": "<span class=\"status bg-muted text-muted-foreground\"><i class=\"ph ph-flag-checkered\" aria-hidden=\"true\"><\/i> Kedaluwarsa<\/span>", "removed": "<span class=\"status bg-danger-surface text-destructive\"><i class=\"ph ph-prohibit\" aria-hidden=\"true\"><\/i> Diturunkan<\/span>"};
+    function log(title, detail, date = '4 Desember 2026') {
+      const entry = el('li', 'px-4 py-3 md:px-5');
+      entry.append(el('p', 'text-sm font-semibold', title), el('p', 'meta', date));
+      if (detail) entry.append(el('p', 'meta wrap-anywhere', detail));
+      byId('history').prepend(entry);
+    }
+    const focusOn = (node) => { node.setAttribute('tabindex', '-1'); node.focus(); };
+    function askReason(id, done) {
+      const field = byId(id + '-reason');
+      ask(byId(id), () => done(field.value.trim()), () => check(field, field.value.trim() ? '' : 'Tulis alasannya.'));
+    }
+    const params = new URLSearchParams(location.search);
+    const wanted = params.get('id') ?? 'kualitas';
+    const job = Object.hasOwn(jobs, wanted) ? jobs[wanted] : null;
+    const mine = params.get('lihat') === 'milik-sendiri';
+    function show() {
+      byId('badges').innerHTML = badges[job.state];
+      const pending = job.state === 'pending' && !mine;
+      for (const id of ['approve', 'changes', 'reject']) byId(id).hidden = !pending;
+      for (const id of ['close-job', 'take-down']) byId(id).hidden = job.state !== 'published';
+      byId('actions-text').textContent = {
+        pending: mine ? 'Ini lowongan yang Anda bagikan sendiri. Pengurus lain yang harus meninjaunya.' : 'Periksa organisasi, isi, dan tautan lamarannya sebelum memutuskan.',
+        published: job.reports.length ? 'Ada laporan terbuka. Putuskan juga laporannya.' : 'Lowongan sedang tayang. Isinya hanya bisa diubah pembagi.',
+        changes: 'Menunggu pembagi memperbaiki dan mengirim ulang.',
+        rejected: 'Lowongan ditolak.',
+        expired: 'Tanggal tutup sudah lewat. Tidak ada tindakan lain.',
+        removed: 'Lowongan sudah diturunkan. Tidak ada tindakan lain.',
+      }[job.state];
+    }
+    function decide(state, title, detail, message) {
+      job.state = state;
+      log(title, detail);
+      show();
+      focusOn(byId('title'));
+      showToast(message);
+    }
+
+    if (!job) {
+      byId('record').remove();
+      byId('missing').hidden = false;
+    } else {
+      byId('logo').innerHTML = job.mark;
+      byId('title').textContent = job.title;
+      document.title = job.title + ' | IKASI Universitas Widyatama';
+      byId('subtitle').textContent = job.org + ' · dibagikan ' + job.posted[1];
+      byId('kind').textContent = job.kind;
+      byId('place').textContent = job.place;
+      byId('closes').textContent = job.closes[1];
+      byId('link').href = job.link;
+      byId('link-text').textContent = job.link;
+      byId('host').textContent = new URL(job.link).host;
+      byId('by').textContent = job.by;
+      byId('by').href = '../alumni/detail.html?id=' + job.who;
+      byId('description').innerHTML = job.html;
+      for (const [key, reason] of job.reports) {
+        const row = el('li', 'px-4 py-2 md:px-5');
+        const link = el('a', 'block min-h-11 py-1');
+        link.href = '../moderation/detail.html?id=' + key;
+        link.append(el('span', 'block text-sm font-semibold text-link', key + ' · Lowongan'), el('span', 'meta block', reason));
+        row.append(link);
+        byId('report-list').append(row);
+      }
+      byId('no-reports').hidden = job.reports.length > 0;
+      for (const [title, date, detail] of [...job.history].reverse()) log(title, detail, date);
+      show();
+      byId('approve').addEventListener('click', () => ask(byId('approve-dialog'), () => decide('published', 'Disetujui dan ditayangkan', '', 'Lowongan contoh ditayangkan.')));
+      byId('changes').addEventListener('click', () => askReason('changes-dialog', (reason) => decide('changes', 'Perbaikan diminta', reason, 'Catatan contoh dikirim.')));
+      byId('reject').addEventListener('click', () => askReason('reject-dialog', (reason) => decide('rejected', 'Ditolak', reason, 'Lowongan contoh ditolak.')));
+      byId('close-job').addEventListener('click', () => ask(byId('close-dialog'), () => decide('expired', 'Ditandai sudah ditutup', '', 'Lowongan contoh ditutup.')));
+      byId('take-down').addEventListener('click', () => askReason('down-dialog', (reason) => decide('removed', 'Diturunkan', reason, 'Lowongan contoh diturunkan.')));
+      applyThemeToLinks();
+    }
+  </script>
+</body>
+</html>

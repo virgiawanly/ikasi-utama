@@ -131,6 +131,7 @@
       :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
       .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
       .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
       .panel-title { @apply text-base leading-6 font-semibold; }
       .row { @apply px-4 py-4 md:px-5; }
       .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }

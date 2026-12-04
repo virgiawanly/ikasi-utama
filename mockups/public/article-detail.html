@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>Membuat data berguna di lantai gudang | IKASI Universitas Widyatama</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,30 +11,37 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
   <style>
-    /* One hover transition, and the brand surface of the header and navigation. */
+    /* One hover transition, and the brand surfaces. The header has no pattern. */
     a, button, summary, input, select, textarea, tr {
       transition-property: color, background-color, border-color, box-shadow, opacity;
       transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
     }
-    .app-header, .app-nav {
-      --arc: light-dark(rgb(255 255 255 / 0.08), transparent);
-      --arc-x: calc(100% - 232px); --arc-y: 100%;
-      background-color: light-dark(#26166c, #222327);
-      background-image: radial-gradient(circle at var(--arc-x) var(--arc-y), transparent 43px, var(--arc) 44px 45px, transparent 46px 77px, var(--arc) 78px 79px, transparent 80px 111px, var(--arc) 112px 113px, transparent 114px 145px, var(--arc) 146px 147px, transparent 148px 179px, var(--arc) 180px 181px, transparent 182px), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
-      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    .band, .site-footer { background-color: #26166c; background-image: linear-gradient(90deg, #25156b, #263770); }
+    .app-header { background: transparent; }
+    .app-header::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #25156b, #263770);
+      transition: opacity 160ms cubic-bezier(0.2, 0, 0, 1);
     }
-    .app-nav { --arc-y: 0px; }
-    @media (max-width: 767px) { .app-header, .app-nav { --arc-x: 100%; } }
+    .app-header.is-top::before { opacity: 0; }
+    .band {
+      background-image: radial-gradient(circle at 82% 100%, transparent 79px, rgb(255 255 255 / 0.08) 80px 81px, transparent 82px 139px, rgb(255 255 255 / 0.08) 140px 141px, transparent 142px), linear-gradient(90deg, #25156b, #263770);
+    }
+    /* the first section of each page runs underneath the header */
+    .page-top { padding-top: 5rem; }
+    @media (min-width: 1024px) { .page-top { padding-top: 5.5rem; } }
+    .hero { min-height: clamp(640px, 100svh, 900px); background-color: #25156b; }
+    .hero-shade {
+      background-image: linear-gradient(rgb(37 21 107 / 0.55), transparent 180px),
+        linear-gradient(90deg, rgb(37 21 107 / 0.95) 0%, rgb(37 21 107 / 0.85) 45%, rgb(38 55 112 / 0.62) 100%);
+    }
+    @media (max-width: 767px) {
+      .hero-shade { background-image: linear-gradient(rgb(37 21 107 / 0.9), rgb(38 55 112 / 0.86)); }
+    }
   </style>
+  <noscript><style>.app-header.is-top::before { opacity: 1; }</style></noscript>
   <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
-  <script>
-    const requestedTheme = new URLSearchParams(location.search).get('tema');
-    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
-  </script>
   <style>
-    :root { color-scheme: light dark; }
-    :root[data-theme="terang"] { color-scheme: light; }
-    :root[data-theme="gelap"] { color-scheme: dark; }
+    :root { color-scheme: light; }
   </style>
   <style type="text/tailwindcss">
     @theme {
@@ -100,22 +107,13 @@
       .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
       .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
       .app-header { @apply relative z-40 bg-header text-white; }
-      .app-nav { @apply sticky top-0 z-30 border-t border-white/12 bg-header text-white; }
       .app-header :focus-visible, .app-nav :focus-visible { outline-color: #fff; }
       .app-header .menu-panel :focus-visible { outline-color: var(--color-ring); }
-      .masthead { @apply flex h-16 items-center gap-2 lg:h-22; }
       .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
       .brand img { @apply h-auto w-28 lg:w-40; }
-      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block lg:text-[15px] lg:leading-5; }
-      .top-link { @apply flex h-14 items-center gap-2 px-3.5 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
-      .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
-      .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
-      .top-link:focus-visible { outline-offset: -4px; }
       .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
       .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
       .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
-      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/35 px-4 text-sm font-semibold hover:border-white/60 hover:bg-white/10 active:bg-white/20; }
-      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
       .menu { @apply relative; }
       .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
       .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
@@ -132,6 +130,7 @@
       :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
       .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
       .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
       .panel-title { @apply text-base leading-6 font-semibold; }
       .row { @apply px-4 py-4 md:px-5; }
       .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
@@ -164,120 +163,331 @@
       .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
       .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
       .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+      .app-header { @apply fixed inset-x-0 top-0; }
+      .topbar { @apply flex h-20 items-center gap-2 lg:grid lg:h-22 lg:grid-cols-[1fr_auto_1fr] lg:gap-4; }
+      .nav-link { @apply flex min-h-11 items-center rounded-sm px-3 text-sm font-medium whitespace-nowrap text-white/85 hover:bg-white/10 hover:text-white active:bg-white/20; }
+      .nav-link[aria-current] { @apply font-semibold text-[#ffb066] hover:text-[#ffb066]; }
+      .menu-panel .side-link[aria-current] { box-shadow: none; }
+      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/45 px-5 text-sm font-semibold hover:border-white/70 hover:bg-white/10 active:bg-white/20; }
+      [id] { scroll-margin-top: 6.5rem; }
+      .on-brand { @apply text-white; }
+      .on-brand h1, .on-brand h2, .on-brand h3 { @apply text-white; }
+      .on-brand :focus-visible { outline-color: #fff; }
+      .button-light { @apply bg-white text-brand-primary hover:bg-white/90 active:bg-white/80; }
+      .button-ghost { @apply border border-white/45 text-white hover:border-white/70 hover:bg-white/10 active:bg-white/20; }
+      .button-large { @apply min-h-12 px-5 text-[15px]; }
+      .section { @apply py-12 md:py-20; }
+      .section-title { @apply text-[24px] leading-8 font-bold tracking-[-0.02em] md:text-[32px] md:leading-10; }
+      .section-intro { @apply mt-2 max-w-[60ch] text-base leading-7; }
+      .section-head { @apply mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2; }
+      .more-link { @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-text hover:text-brand-text-hover; }
+      .card-link { @apply relative flex flex-col overflow-hidden rounded-lg border border-border bg-card hover:border-input; }
+      .stretch { @apply after:absolute after:inset-0; }
+      .tag { @apply inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 text-xs leading-5 font-semibold text-foreground; }
+      .logo-tile { @apply grid size-12 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white text-sm font-semibold text-brand-primary; }
+      .logo-tile img { @apply size-10 object-contain; }
+      .kicker { @apply text-[13px] leading-5 font-semibold text-accent-foreground; }
+      .rich { @apply max-w-[68ch] space-y-4; }
+      .rich h2 { @apply pt-4 text-xl leading-7 font-semibold; }
+      .rich h3 { @apply pt-2 text-base leading-6 font-semibold; }
+      .rich ul { @apply list-disc space-y-1 pl-5; }
+      .rich ol { @apply list-decimal space-y-1 pl-5; }
+      .rich a { @apply font-semibold text-brand-text; }
+      .tab { @apply inline-flex min-h-11 items-center gap-2 px-4 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border; }
+      .tab[aria-pressed="true"] { @apply text-foreground; box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .tab:focus-visible { outline-offset: -4px; }
+      .footer-link { @apply inline-flex min-h-11 min-w-11 items-center text-sm text-header-muted hover:text-white; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
-  <header class="app-header max-md:sticky max-md:top-0">
-    <div class="wrap masthead">
-      <a class="brand" href="home.html">
+  <header class="app-header is-top z-40 text-white">
+    <div class="wrap topbar">
+      <a class="brand lg:justify-self-start" href="home.html">
         <img src="../assets/widyatama-logo-white.png" width="1810" height="552" alt="IKASI Universitas Widyatama">
-        <span class="brand-context">Alumni<br>Sistem Informasi</span>
       </a>
-      <div class="ml-auto flex items-center gap-1 sm:gap-2">
-        <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
-          <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
-        </button>
-        <details class="menu md:hidden">
+      <nav aria-label="Navigasi publik" class="hidden lg:flex">
+        <a class="nav-link" href="home.html">Beranda</a>
+        <a class="nav-link" href="about.html">Tentang Kami</a>
+        <a class="nav-link" href="events.html">Kegiatan</a>
+        <a class="nav-link" href="careers.html">Lowongan</a>
+        <a class="nav-link" href="news.html" aria-current="true">Berita</a>
+      </nav>
+      <div class="ml-auto flex items-center gap-1 sm:gap-2 lg:ml-0 lg:justify-self-end">
+        <a class="header-button" href="../auth/login.html">Masuk</a>
+        <details class="menu lg:hidden">
           <summary class="icon-button" aria-label="Menu situs"><i class="ph ph-list icon" aria-hidden="true"></i></summary>
-          <nav aria-label="Menu publik" class="menu-panel w-52">
-            <a class="menu-item" href="home.html">Beranda</a>
-            <a class="menu-item" href="home.html#tentang">Tentang Kami</a>
-            <a class="menu-item" href="home.html#kegiatan">Kegiatan</a>
-            <a class="menu-item" href="home.html#berita" aria-current="location">Berita</a>
+          <nav aria-label="Menu publik" class="menu-panel w-56">
+            <a class="side-link" href="home.html">Beranda</a>
+            <a class="side-link" href="about.html">Tentang Kami</a>
+            <a class="side-link" href="events.html">Kegiatan</a>
+            <a class="side-link" href="careers.html">Lowongan</a>
+            <a class="side-link" href="news.html" aria-current="true">Berita</a>
+            <a class="side-link" href="help.html">Bantuan</a>
           </nav>
         </details>
-        <a class="header-button" href="../auth/login.html">Masuk</a>
       </div>
     </div>
   </header>
-  <nav aria-label="Navigasi publik" class="app-nav hidden md:block">
-    <div class="wrap">
-      <div class="-ml-3.5 flex">
-        <a class="top-link" href="home.html"><i class="ph ph-house icon" aria-hidden="true"></i>Beranda</a>
-        <a class="top-link" href="home.html#tentang"><i class="ph ph-info icon" aria-hidden="true"></i>Tentang Kami</a>
-        <a class="top-link" href="home.html#kegiatan"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i>Kegiatan</a>
-        <a class="top-link" href="home.html#berita" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-newspaper"></i><i class="ph-fill ph-newspaper"></i></span>Berita</a>
+
+  <main id="main" tabindex="-1">
+    <div id="record">
+    <div class="band page-top on-brand">
+      <div class="wrap py-8 md:py-12">
+        <nav aria-label="Remah roti" class="mb-1 flex flex-wrap items-center gap-2 text-sm text-header-muted"><a class="inline-flex min-h-11 min-w-11 items-center font-semibold text-white hover:underline" href="home.html">Beranda</a><span aria-hidden="true">/</span><a class="inline-flex min-h-11 min-w-11 items-center font-semibold text-white hover:underline" href="news.html">Berita</a><span aria-hidden="true">/</span><span aria-current="page">Cerita alumni</span></nav>
+        <h1 class="max-w-[24ch] text-[28px] leading-9 font-bold tracking-[-0.03em] md:text-[40px] md:leading-[48px]">Membuat data berguna di lantai gudang</h1>
+        <p class="mt-3 max-w-[62ch] text-base leading-7 text-header-muted">Dari mencatat selisih stok hingga menyusun dasbor harian, Nara Prabaswari belajar mengawali analisis dengan mendengar tim operasional.</p>
+        <p class="mt-5 text-sm text-header-muted">Redaksi IKASI <span aria-hidden="true">·</span> <time datetime="2026-11-26">26 November 2026</time> <span aria-hidden="true">·</span> 3 menit baca</p>
       </div>
     </div>
-  </nav>
-
-  <main id="main" class="mx-auto w-full max-w-[800px] px-4 py-4 md:px-6 md:py-6" tabindex="-1">
-    <a href="home.html#berita" class="inline-flex min-h-11 items-center gap-2 text-sm text-link"><i class="ph ph-arrow-left icon icon-inline" aria-hidden="true"></i> Berita dan cerita alumni</a>
-
-    <article class="panel mt-2 px-4 py-6 md:px-10 md:py-9">
-      <header>
-        <p class="text-[13px] leading-5 font-semibold text-accent-foreground">Cerita alumni</p>
-        <h1 class="mt-2 text-[28px] leading-9 font-bold tracking-[-0.03em] md:text-[36px] md:leading-[44px]">Membuat data berguna di lantai gudang</h1>
-        <p class="mt-3 text-[17px] leading-7 text-muted-foreground">Nara Prabaswari menyusun laporan stok dengan mengikuti ritme kerja tim gudang. Perubahan pertamanya justru berawal dari catatan di kertas.</p>
-        <div class="mt-5 flex items-center gap-3 border-y border-border py-3">
-          <span class="avatar size-9 text-xs" aria-hidden="true">RI</span>
-          <div><p class="text-sm font-semibold">Redaksi IKASI</p><p class="meta"><time datetime="2026-11-26">26 November 2026</time> <span aria-hidden="true">·</span> 3 menit baca</p></div>
-        </div>
-      </header>
-
-      <figure class="mt-6">
-        <!-- TODO: ganti dengan <img fetchpriority="high"> foto asli peninjauan stok, 1200 x 800 -->
-        <div class="photo-slot aspect-[2/1]"><i class="ph ph-image icon" aria-hidden="true"></i><span>Foto peninjauan stok di gudang<br>1200 × 800</span></div>
-        <figcaption class="meta mt-2">Keterangan foto akan ditulis bersama foto aslinya.</figcaption>
-      </figure>
-
-      <div class="mt-6 space-y-5 text-[17px] leading-7 md:text-lg md:leading-[30px]">
-        <p>Pada minggu pertamanya sebagai analis data di sebuah perusahaan logistik di Bandung, Nara Prabaswari menemukan dua angka untuk satu pertanyaan sederhana. Berapa stok yang siap dikirim pagi itu? Sistem menampilkan barang yang sudah dicatat, sementara koordinator gudang menghitung barang yang sudah lolos pemeriksaan fisik.</p>
+    <article class="wrap max-w-[800px] py-8 md:py-12" aria-label="Isi artikel">
+      <!-- TODO: ganti dengan sampul artikel (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/dashboard-review.webp" width="1200" height="480" alt="Layar pemantauan berisi grafik" class="w-full object-cover aspect-video rounded-lg">
+      <div class="rich mx-auto mt-8 text-[17px] leading-7 md:text-lg md:leading-[30px]"><p>Pada minggu pertamanya sebagai analis data di sebuah perusahaan logistik di Bandung, Nara Prabaswari menemukan dua angka untuk satu pertanyaan sederhana. Berapa stok yang siap dikirim pagi itu? Sistem menampilkan barang yang sudah dicatat, sementara koordinator gudang menghitung barang yang sudah lolos pemeriksaan fisik.</p>
         <p>Nara, alumni Sistem Informasi angkatan 2016, mengikuti pergantian giliran kerja untuk memahami kapan petugas mencatat setiap tahap. Ia membawa buku catatan dan meminta tim menunjukkan di mana selisih biasanya muncul. Dari sana, tim sepakat memisahkan stok tercatat dari stok siap dikirim dalam laporan harian.</p>
 
-        <h2 class="pt-3 text-[21px] leading-7 font-semibold md:text-2xl md:leading-8">Memulai dari keputusan harian</h2>
+        <h2>Memulai dari keputusan harian</h2>
         <p>Versi pertama dasbornya memuat lokasi rak, jumlah selisih, dan waktu pemeriksaan terakhir. Koordinator memakai daftar itu untuk membagi tugas sebelum truk pertama berangkat. Setelah beberapa hari, tim meminta satu perubahan kecil: mengurutkan selisih berdasarkan jadwal pengiriman terdekat.</p>
         <p>Mereka menilai hasilnya dengan mencatat berapa lama rapat pagi berlangsung dan berapa selisih yang bisa ditindaklanjuti dalam giliran kerja yang sama. Ukuran tersebut membantu tim melihat apakah laporan baru memang mempercepat pekerjaan.</p>
 
-        <h2 class="pt-3 text-[21px] leading-7 font-semibold md:text-2xl md:leading-8">Mencoba di satu area dulu</h2>
-        <p>Nara menyarankan analis yang baru bergabung untuk memetakan satu keputusan dan berbicara dengan orang yang mengambilnya. Mulailah dengan satu area, lalu tinjau catatan bersama operator. Di gudangnya, langkah tersebut mempermudah tim menyepakati definisi sebelum laporan diperluas.</p>
-        <p class="meta border-t border-border pt-4">Cerita, tokoh, dan situasi dalam artikel ini bersifat fiktif untuk prototipe.</p>
-      </div>
+        <h2>Mencoba di satu area dulu</h2>
+        <p>Nara menyarankan analis yang baru bergabung untuk memetakan satu keputusan dan berbicara dengan orang yang mengambilnya. Mulailah dengan satu area, lalu tinjau catatan bersama operator. Di gudangnya, langkah tersebut mempermudah tim menyepakati definisi sebelum laporan diperluas.</p><p class="meta border-t border-border pt-4">Cerita, tokoh, dan situasi dalam artikel ini bersifat fiktif untuk prototipe.</p><p><a href="alumni-profile.html">Lihat profil publik Nara Prabaswari</a></p></div>
+      <p class="mt-8 border-t border-border pt-4 text-sm">Apresiasi dan komentar tersedia untuk alumni di ruang anggota. <a class="inline-flex min-h-11 min-w-11 items-center text-link" href="../auth/login.html">Masuk</a></p>
     </article>
+    <section class="section bg-card" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title" class="section-title mb-6">Artikel lainnya</h2>
+        <div class="grid gap-5 sm:grid-cols-2">
+            <article class="card-link" data-kind="Berita organisasi">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/alumni-gathering.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <p class="kicker">Berita organisasi</p>
+                <h3 class="mt-1 text-lg leading-[26px] font-semibold"><a class="title-link stretch" href="article-detail.html?id=temu">Temu alumni lintas angkatan digelar 19 Desember</a></h3>
+                <p class="mt-2 text-sm">Sabtu pagi di Bandung, dengan sesi berbagi yang topiknya diusulkan alumni.</p>
+                <p class="meta mt-auto pt-3"><time datetime="2026-12-03">3 Desember 2026</time></p>
+              </div>
+            </article><article class="card-link" data-kind="Berita organisasi">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/portfolio-clinic.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <p class="kicker">Berita organisasi</p>
+                <h3 class="mt-1 text-lg leading-[26px] font-semibold"><a class="title-link stretch" href="article-detail.html?id=klinik">Klinik portofolio analis data dibuka untuk 12 Desember</a></h3>
+                <p class="mt-2 text-sm">Bawa satu studi kasus dan dapatkan masukan dari sesama alumni.</p>
+                <p class="meta mt-auto pt-3"><time datetime="2026-11-24">24 November 2026</time></p>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+    </div>
+    <template data-record="gudang" data-title="Membuat data berguna di lantai gudang">
+    <div class="band page-top on-brand">
+      <div class="wrap py-8 md:py-12">
+        <nav aria-label="Remah roti" class="mb-1 flex flex-wrap items-center gap-2 text-sm text-header-muted"><a class="inline-flex min-h-11 min-w-11 items-center font-semibold text-white hover:underline" href="home.html">Beranda</a><span aria-hidden="true">/</span><a class="inline-flex min-h-11 min-w-11 items-center font-semibold text-white hover:underline" href="news.html">Berita</a><span aria-hidden="true">/</span><span aria-current="page">Cerita alumni</span></nav>
+        <h1 class="max-w-[24ch] text-[28px] leading-9 font-bold tracking-[-0.03em] md:text-[40px] md:leading-[48px]">Membuat data berguna di lantai gudang</h1>
+        <p class="mt-3 max-w-[62ch] text-base leading-7 text-header-muted">Dari mencatat selisih stok hingga menyusun dasbor harian, Nara Prabaswari belajar mengawali analisis dengan mendengar tim operasional.</p>
+        <p class="mt-5 text-sm text-header-muted">Redaksi IKASI <span aria-hidden="true">·</span> <time datetime="2026-11-26">26 November 2026</time> <span aria-hidden="true">·</span> 3 menit baca</p>
+      </div>
+    </div>
+    <article class="wrap max-w-[800px] py-8 md:py-12" aria-label="Isi artikel">
+      <!-- TODO: ganti dengan sampul artikel (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/dashboard-review.webp" width="1200" height="480" alt="Layar pemantauan berisi grafik" class="w-full object-cover aspect-video rounded-lg">
+      <div class="rich mx-auto mt-8 text-[17px] leading-7 md:text-lg md:leading-[30px]"><p>Pada minggu pertamanya sebagai analis data di sebuah perusahaan logistik di Bandung, Nara Prabaswari menemukan dua angka untuk satu pertanyaan sederhana. Berapa stok yang siap dikirim pagi itu? Sistem menampilkan barang yang sudah dicatat, sementara koordinator gudang menghitung barang yang sudah lolos pemeriksaan fisik.</p>
+        <p>Nara, alumni Sistem Informasi angkatan 2016, mengikuti pergantian giliran kerja untuk memahami kapan petugas mencatat setiap tahap. Ia membawa buku catatan dan meminta tim menunjukkan di mana selisih biasanya muncul. Dari sana, tim sepakat memisahkan stok tercatat dari stok siap dikirim dalam laporan harian.</p>
+
+        <h2>Memulai dari keputusan harian</h2>
+        <p>Versi pertama dasbornya memuat lokasi rak, jumlah selisih, dan waktu pemeriksaan terakhir. Koordinator memakai daftar itu untuk membagi tugas sebelum truk pertama berangkat. Setelah beberapa hari, tim meminta satu perubahan kecil: mengurutkan selisih berdasarkan jadwal pengiriman terdekat.</p>
+        <p>Mereka menilai hasilnya dengan mencatat berapa lama rapat pagi berlangsung dan berapa selisih yang bisa ditindaklanjuti dalam giliran kerja yang sama. Ukuran tersebut membantu tim melihat apakah laporan baru memang mempercepat pekerjaan.</p>
+
+        <h2>Mencoba di satu area dulu</h2>
+        <p>Nara menyarankan analis yang baru bergabung untuk memetakan satu keputusan dan berbicara dengan orang yang mengambilnya. Mulailah dengan satu area, lalu tinjau catatan bersama operator. Di gudangnya, langkah tersebut mempermudah tim menyepakati definisi sebelum laporan diperluas.</p><p class="meta border-t border-border pt-4">Cerita, tokoh, dan situasi dalam artikel ini bersifat fiktif untuk prototipe.</p><p><a href="alumni-profile.html">Lihat profil publik Nara Prabaswari</a></p></div>
+      <p class="mt-8 border-t border-border pt-4 text-sm">Apresiasi dan komentar tersedia untuk alumni di ruang anggota. <a class="inline-flex min-h-11 min-w-11 items-center text-link" href="../auth/login.html">Masuk</a></p>
+    </article>
+    <section class="section bg-card" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title" class="section-title mb-6">Artikel lainnya</h2>
+        <div class="grid gap-5 sm:grid-cols-2">
+            <article class="card-link" data-kind="Berita organisasi">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/alumni-gathering.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <p class="kicker">Berita organisasi</p>
+                <h3 class="mt-1 text-lg leading-[26px] font-semibold"><a class="title-link stretch" href="article-detail.html?id=temu">Temu alumni lintas angkatan digelar 19 Desember</a></h3>
+                <p class="mt-2 text-sm">Sabtu pagi di Bandung, dengan sesi berbagi yang topiknya diusulkan alumni.</p>
+                <p class="meta mt-auto pt-3"><time datetime="2026-12-03">3 Desember 2026</time></p>
+              </div>
+            </article><article class="card-link" data-kind="Berita organisasi">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/portfolio-clinic.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <p class="kicker">Berita organisasi</p>
+                <h3 class="mt-1 text-lg leading-[26px] font-semibold"><a class="title-link stretch" href="article-detail.html?id=klinik">Klinik portofolio analis data dibuka untuk 12 Desember</a></h3>
+                <p class="mt-2 text-sm">Bawa satu studi kasus dan dapatkan masukan dari sesama alumni.</p>
+                <p class="meta mt-auto pt-3"><time datetime="2026-11-24">24 November 2026</time></p>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+    </template>
+    <template data-record="temu" data-title="Temu alumni lintas angkatan digelar 19 Desember">
+    <div class="band page-top on-brand">
+      <div class="wrap py-8 md:py-12">
+        <nav aria-label="Remah roti" class="mb-1 flex flex-wrap items-center gap-2 text-sm text-header-muted"><a class="inline-flex min-h-11 min-w-11 items-center font-semibold text-white hover:underline" href="home.html">Beranda</a><span aria-hidden="true">/</span><a class="inline-flex min-h-11 min-w-11 items-center font-semibold text-white hover:underline" href="news.html">Berita</a><span aria-hidden="true">/</span><span aria-current="page">Berita organisasi</span></nav>
+        <h1 class="max-w-[24ch] text-[28px] leading-9 font-bold tracking-[-0.03em] md:text-[40px] md:leading-[48px]">Temu alumni lintas angkatan digelar 19 Desember</h1>
+        <p class="mt-3 max-w-[62ch] text-base leading-7 text-header-muted">Sabtu pagi di Bandung, dengan sesi berbagi yang topiknya diusulkan alumni.</p>
+        <p class="mt-5 text-sm text-header-muted">Redaksi IKASI <span aria-hidden="true">·</span> <time datetime="2026-12-03">3 Desember 2026</time> <span aria-hidden="true">·</span> 1 menit baca</p>
+      </div>
+    </div>
+    <article class="wrap max-w-[800px] py-8 md:py-12" aria-label="Isi artikel">
+      <!-- TODO: ganti dengan sampul artikel (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/alumni-gathering.webp" width="1200" height="480" alt="Ruang pertemuan dengan layar presentasi" class="w-full object-cover aspect-video rounded-lg">
+      <div class="rich mx-auto mt-8 text-[17px] leading-7 md:text-lg md:leading-[30px]"><p>Temu alumni lintas angkatan diadakan Sabtu, 19 Desember 2026, pukul 10.00 WIB di Bandung.</p><p>Sesi berbagi disusun dari usulan alumni. Alumni terverifikasi bisa menulis topiknya di ruang anggota.</p><p><a href="event-detail.html?id=temu">Lihat detail kegiatan</a></p></div>
+      <p class="mt-8 border-t border-border pt-4 text-sm">Apresiasi dan komentar tersedia untuk alumni di ruang anggota. <a class="inline-flex min-h-11 min-w-11 items-center text-link" href="../auth/login.html">Masuk</a></p>
+    </article>
+    <section class="section bg-card" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title" class="section-title mb-6">Artikel lainnya</h2>
+        <div class="grid gap-5 sm:grid-cols-2">
+            <article class="card-link" data-kind="Cerita alumni">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/dashboard-review.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <p class="kicker">Cerita alumni</p>
+                <h3 class="mt-1 text-lg leading-[26px] font-semibold"><a class="title-link stretch" href="article-detail.html?id=gudang">Membuat data berguna di lantai gudang</a></h3>
+                <p class="mt-2 text-sm">Dari mencatat selisih stok hingga menyusun dasbor harian, Nara Prabaswari belajar mengawali analisis dengan mendengar tim operasional.</p>
+                <p class="meta mt-auto pt-3"><time datetime="2026-11-26">26 November 2026</time></p>
+              </div>
+            </article><article class="card-link" data-kind="Berita organisasi">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/portfolio-clinic.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <p class="kicker">Berita organisasi</p>
+                <h3 class="mt-1 text-lg leading-[26px] font-semibold"><a class="title-link stretch" href="article-detail.html?id=klinik">Klinik portofolio analis data dibuka untuk 12 Desember</a></h3>
+                <p class="mt-2 text-sm">Bawa satu studi kasus dan dapatkan masukan dari sesama alumni.</p>
+                <p class="meta mt-auto pt-3"><time datetime="2026-11-24">24 November 2026</time></p>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+    </template>
+    <template data-record="klinik" data-title="Klinik portofolio analis data dibuka untuk 12 Desember">
+    <div class="band page-top on-brand">
+      <div class="wrap py-8 md:py-12">
+        <nav aria-label="Remah roti" class="mb-1 flex flex-wrap items-center gap-2 text-sm text-header-muted"><a class="inline-flex min-h-11 min-w-11 items-center font-semibold text-white hover:underline" href="home.html">Beranda</a><span aria-hidden="true">/</span><a class="inline-flex min-h-11 min-w-11 items-center font-semibold text-white hover:underline" href="news.html">Berita</a><span aria-hidden="true">/</span><span aria-current="page">Berita organisasi</span></nav>
+        <h1 class="max-w-[24ch] text-[28px] leading-9 font-bold tracking-[-0.03em] md:text-[40px] md:leading-[48px]">Klinik portofolio analis data dibuka untuk 12 Desember</h1>
+        <p class="mt-3 max-w-[62ch] text-base leading-7 text-header-muted">Bawa satu studi kasus dan dapatkan masukan dari sesama alumni.</p>
+        <p class="mt-5 text-sm text-header-muted">Redaksi IKASI <span aria-hidden="true">·</span> <time datetime="2026-11-24">24 November 2026</time> <span aria-hidden="true">·</span> 1 menit baca</p>
+      </div>
+    </div>
+    <article class="wrap max-w-[800px] py-8 md:py-12" aria-label="Isi artikel">
+      <!-- TODO: ganti dengan sampul artikel (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/portfolio-clinic.webp" width="1200" height="480" alt="Dua orang membahas pekerjaan di depan laptop" class="w-full object-cover aspect-video rounded-lg">
+      <div class="rich mx-auto mt-8 text-[17px] leading-7 md:text-lg md:leading-[30px]"><p>Klinik portofolio analis data diadakan Sabtu, 12 Desember 2026, pukul 09.30 WIB di Bandung.</p><p>Peserta membawa satu studi kasus untuk dibahas dalam kelompok kecil.</p><p><a href="event-detail.html?id=klinik">Lihat detail kegiatan</a></p></div>
+      <p class="mt-8 border-t border-border pt-4 text-sm">Apresiasi dan komentar tersedia untuk alumni di ruang anggota. <a class="inline-flex min-h-11 min-w-11 items-center text-link" href="../auth/login.html">Masuk</a></p>
+    </article>
+    <section class="section bg-card" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title" class="section-title mb-6">Artikel lainnya</h2>
+        <div class="grid gap-5 sm:grid-cols-2">
+            <article class="card-link" data-kind="Berita organisasi">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/alumni-gathering.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <p class="kicker">Berita organisasi</p>
+                <h3 class="mt-1 text-lg leading-[26px] font-semibold"><a class="title-link stretch" href="article-detail.html?id=temu">Temu alumni lintas angkatan digelar 19 Desember</a></h3>
+                <p class="mt-2 text-sm">Sabtu pagi di Bandung, dengan sesi berbagi yang topiknya diusulkan alumni.</p>
+                <p class="meta mt-auto pt-3"><time datetime="2026-12-03">3 Desember 2026</time></p>
+              </div>
+            </article><article class="card-link" data-kind="Cerita alumni">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/dashboard-review.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <p class="kicker">Cerita alumni</p>
+                <h3 class="mt-1 text-lg leading-[26px] font-semibold"><a class="title-link stretch" href="article-detail.html?id=gudang">Membuat data berguna di lantai gudang</a></h3>
+                <p class="mt-2 text-sm">Dari mencatat selisih stok hingga menyusun dasbor harian, Nara Prabaswari belajar mengawali analisis dengan mendengar tim operasional.</p>
+                <p class="meta mt-auto pt-3"><time datetime="2026-11-26">26 November 2026</time></p>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+    </template>
+    <template data-record="" data-title="Artikel tidak tersedia">
+    <div class="band page-top on-brand">
+      <div class="wrap py-8 md:py-12">
+        
+        <h1 class="max-w-[24ch] text-[28px] leading-9 font-bold tracking-[-0.03em] md:text-[40px] md:leading-[48px]">Artikel tidak tersedia</h1>
+        <p class="mt-3 max-w-[62ch] text-base leading-7 text-header-muted">Artikel ini tidak ditemukan atau hanya bisa dibaca alumni terverifikasi.</p>
+        <a class="button button-light mt-6" href="news.html">Lihat berita lain</a>
+      </div>
+    </div>
+    </template>
   </main>
 
-  <footer class="border-t border-border bg-card">
-    <div class="wrap flex flex-wrap items-center justify-between gap-x-6 py-3">
-      <p class="meta">Ikatan Alumni Sistem Informasi Universitas Widyatama. Prototipe dengan data fiktif.</p>
-      <a class="inline-flex min-h-11 items-center text-sm text-link" href="../index.html">Galeri prototipe</a>
+  <footer class="site-footer on-brand">
+    <div class="wrap grid gap-8 py-10 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] md:py-14">
+      <div>
+        <img src="../assets/widyatama-logo-white.png" width="1810" height="552" alt="" class="h-auto w-36">
+        <p class="mt-4 max-w-[36ch] text-sm text-header-muted">Ikatan Alumni Sistem Informasi Universitas Widyatama.</p>
+      </div>
+        <div>
+          <h2 class="text-sm font-semibold">Jelajahi</h2>
+          <ul class="mt-1">
+            <li><a class="footer-link" href="about.html">Tentang Kami</a></li>
+            <li><a class="footer-link" href="events.html">Kegiatan</a></li>
+            <li><a class="footer-link" href="careers.html">Lowongan</a></li>
+            <li><a class="footer-link" href="news.html">Berita</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold">Bantuan</h2>
+          <ul class="mt-1">
+            <li><a class="footer-link" href="help.html">Kontak dan bantuan</a></li>
+            <li><a class="footer-link" href="privacy.html">Kebijakan privasi</a></li>
+            <li><a class="footer-link" href="terms.html">Ketentuan penggunaan</a></li>
+            <li><a class="footer-link" href="guidelines.html">Pedoman komunitas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold">Akun</h2>
+          <ul class="mt-1">
+            <li><a class="footer-link" href="../auth/login.html">Masuk</a></li>
+            <li><button type="button" class="footer-link" data-planned="Pendaftaran alumni">Daftar (segera)</button></li>
+          </ul>
+        </div>
+    </div>
+    <div class="border-t border-white/15">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-6 py-2">
+        <p class="py-2 text-[13px] leading-5 text-header-muted">Prototipe dengan nama, angka, dan data fiktif. Tidak ada data yang dikirim.</p>
+        <a class="footer-link" href="../index.html">Galeri prototipe</a>
+      </div>
     </div>
   </footer>
+  <div id="toast" class="toast" role="status"></div>
 
   <script>
-    const themeRoot = document.documentElement;
-    const themeButton = document.querySelector('#theme-toggle');
-    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-    const darkIsActive = () => themeRoot.dataset.theme ? themeRoot.dataset.theme === 'gelap' : systemTheme.matches;
-    const updateThemeButton = () => themeButton.setAttribute('aria-pressed', String(darkIsActive()));
-    function applyThemeToLinks() {
-      const theme = themeRoot.dataset.theme;
-      if (!theme) return;
-      for (const link of document.querySelectorAll('a[href]')) {
-        const href = link.getAttribute('href');
-        const path = href.split(/[?#]/, 1)[0];
-        if (!path.endsWith('.html') || path.startsWith('/') || path.includes(':')) continue;
-        const destination = new URL(href, location.href);
-        destination.searchParams.set('tema', theme);
-        link.setAttribute('href', path + destination.search + destination.hash);
-      }
-    }
-    themeButton.addEventListener('click', () => {
-      themeRoot.dataset.theme = darkIsActive() ? 'terang' : 'gelap';
-      const current = new URL(location.href);
-      current.searchParams.set('tema', themeRoot.dataset.theme);
-      try { history.replaceState(history.state, '', current); } catch { /* file previews keep the theme in links */ }
-      updateThemeButton();
-      applyThemeToLinks();
-    });
-    systemTheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    applyThemeToLinks();
-    themeButton.hidden = false;
+    const siteHeader = document.querySelector('.app-header');
+    const paintHeader = () => siteHeader.classList.toggle('is-top', scrollY < 8);
+    addEventListener('scroll', paintHeader, { passive: true });
+    paintHeader();
 
+    // TODO: give every data-planned control a real destination once its page exists.
+    const toast = document.querySelector('#toast');
+    let toastTimer;
     document.addEventListener('click', (event) => {
-      if (event.target.closest('.menu-panel a')) document.querySelectorAll('details.menu[open]').forEach((menu) => { menu.open = false; });
+      const planned = event.target.closest('[data-planned]');
+      if (event.target.closest('.menu-panel a, [data-planned]')) {
+        document.querySelectorAll('details.menu[open]').forEach((menu) => { menu.open = false; });
+      }
+      if (!planned) return;
+      planned.closest('dialog')?.close();
+      toast.textContent = planned.dataset.planned + ' belum tersedia di prototipe ini.';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
     });
     document.addEventListener('pointerdown', (event) => {
       document.querySelectorAll('details.menu[open]').forEach((menu) => { if (!menu.contains(event.target)) menu.open = false; });
@@ -288,6 +498,14 @@
       menu.open = false;
       menu.querySelector('summary').focus();
     });
+
+    const wanted = new URLSearchParams(location.search).get('id') ?? 'gudang';
+    if (wanted !== 'gudang') {
+      const template = [...document.querySelectorAll('template[data-record]')].find((t) => t.dataset.record === wanted)
+        ?? document.querySelector('template[data-record=""]');
+      document.querySelector('#record').replaceChildren(template.content.cloneNode(true));
+      document.title = template.dataset.title + ' | IKASI Universitas Widyatama';
+    }
   </script>
 </body>
 </html>

@@ -131,6 +131,7 @@
       :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
       .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
       .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
       .panel-title { @apply text-base leading-6 font-semibold; }
       .row { @apply px-4 py-4 md:px-5; }
       .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
@@ -189,22 +190,24 @@
     <aside class="hidden border-r border-border bg-card lg:block">
       <nav aria-label="Navigasi pengelola" class="sticky top-18 max-h-[calc(100dvh-4.5rem)] overflow-y-auto p-3">
         <a class="side-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-bar"></i><i class="ph-fill ph-chart-bar"></i></span> Ringkasan</a>
+        <a class="side-link" href="../analytics.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-line-up"></i><i class="ph-fill ph-chart-line-up"></i></span> Analitik</a>
         <p class="side-group">Keanggotaan</p>
         <a class="side-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-shield-check"></i><i class="ph-fill ph-shield-check"></i></span> Verifikasi alumni</a>
-        <button type="button" class="side-link" data-planned="Daftar alumni"><i class="ph ph-users icon" aria-hidden="true"></i> Alumni <span class="tag-soon">Segera</span></button>
-        <button type="button" class="side-link" data-planned="Data referensi"><i class="ph ph-database icon" aria-hidden="true"></i> Data referensi <span class="tag-soon">Segera</span></button>
-        <p class="side-group">Aktivitas <span class="tag-soon">Segera</span></p>
-        <button type="button" class="side-link" data-planned="Manajemen forum"><i class="ph ph-chat-circle-text icon" aria-hidden="true"></i> Forum</button>
-        <button type="button" class="side-link" data-planned="Manajemen komunitas"><i class="ph ph-users-three icon" aria-hidden="true"></i> Komunitas</button>
-        <button type="button" class="side-link" data-planned="Manajemen kegiatan"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i> Kegiatan</button>
-        <button type="button" class="side-link" data-planned="Manajemen karier"><i class="ph ph-briefcase icon" aria-hidden="true"></i> Karier</button>
-        <button type="button" class="side-link" data-planned="Manajemen mentoring"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</button>
-        <p class="side-group">Konten dan tata kelola <span class="tag-soon">Segera</span></p>
-        <button type="button" class="side-link" data-planned="Manajemen konten"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Konten</button>
-        <button type="button" class="side-link" data-planned="Laporan moderasi"><i class="ph ph-flag icon" aria-hidden="true"></i> Laporan</button>
-        <button type="button" class="side-link" data-planned="Hak akses"><i class="ph ph-key icon" aria-hidden="true"></i> Hak akses</button>
-        <button type="button" class="side-link" data-planned="Audit log"><i class="ph ph-clock-counter-clockwise icon" aria-hidden="true"></i> Audit log</button>
-        <button type="button" class="side-link" data-planned="Pengaturan sistem"><i class="ph ph-gear icon" aria-hidden="true"></i> Pengaturan</button>
+        <a class="side-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span> Alumni</a>
+        <a class="side-link" href="../references/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-database"></i><i class="ph-fill ph-database"></i></span> Data referensi</a>
+        <p class="side-group">Aktivitas</p>
+        <a class="side-link" href="../forum/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chat-circle-text"></i><i class="ph-fill ph-chat-circle-text"></i></span> Diskusi</a>
+        <a class="side-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span> Komunitas</a>
+        <a class="side-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span> Kegiatan</a>
+        <a class="side-link" href="../careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span> Karier</a>
+        <a class="side-link" href="../mentorship/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-handshake"></i><i class="ph-fill ph-handshake"></i></span> Mentoring</a>
+        <p class="side-group">Konten dan tata kelola</p>
+        <a class="side-link" href="../content/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-newspaper"></i><i class="ph-fill ph-newspaper"></i></span> Konten</a>
+        <a class="side-link" href="../moderation/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-flag"></i><i class="ph-fill ph-flag"></i></span> Laporan</a>
+        <a class="side-link" href="../organization/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-tree-structure"></i><i class="ph-fill ph-tree-structure"></i></span> Organisasi</a>
+        <a class="side-link" href="../access/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-key"></i><i class="ph-fill ph-key"></i></span> Hak akses</a>
+        <a class="side-link" href="../audit-logs/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-clock-counter-clockwise"></i><i class="ph-fill ph-clock-counter-clockwise"></i></span> Audit log</a>
+        <a class="side-link" href="../settings/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-gear"></i><i class="ph-fill ph-gear"></i></span> Pengaturan</a>
       </nav>
     </aside>
 
@@ -281,21 +284,24 @@
     <p class="meta px-3 pb-2">Cakupan: Sistem Informasi</p>
     <nav aria-label="Menu pengelola">
       <a class="side-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-bar"></i><i class="ph-fill ph-chart-bar"></i></span> Ringkasan</a>
+      <a class="side-link" href="../analytics.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-line-up"></i><i class="ph-fill ph-chart-line-up"></i></span> Analitik</a>
       <p class="side-group">Keanggotaan</p>
       <a class="side-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-shield-check"></i><i class="ph-fill ph-shield-check"></i></span> Verifikasi alumni</a>
-      <button type="button" class="side-link" data-planned="Daftar alumni"><i class="ph ph-users icon" aria-hidden="true"></i> Alumni <span class="tag-soon">Segera</span></button>
-      <button type="button" class="side-link" data-planned="Data referensi"><i class="ph ph-database icon" aria-hidden="true"></i> Data referensi <span class="tag-soon">Segera</span></button>
-      <p class="side-group">Lainnya <span class="tag-soon">Segera</span></p>
-      <button type="button" class="side-link" data-planned="Manajemen forum"><i class="ph ph-chat-circle-text icon" aria-hidden="true"></i> Forum</button>
-      <button type="button" class="side-link" data-planned="Manajemen komunitas"><i class="ph ph-users-three icon" aria-hidden="true"></i> Komunitas</button>
-      <button type="button" class="side-link" data-planned="Manajemen kegiatan"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i> Kegiatan</button>
-      <button type="button" class="side-link" data-planned="Manajemen karier"><i class="ph ph-briefcase icon" aria-hidden="true"></i> Karier</button>
-      <button type="button" class="side-link" data-planned="Manajemen mentoring"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</button>
-      <button type="button" class="side-link" data-planned="Manajemen konten"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Konten</button>
-      <button type="button" class="side-link" data-planned="Laporan moderasi"><i class="ph ph-flag icon" aria-hidden="true"></i> Laporan</button>
-      <button type="button" class="side-link" data-planned="Hak akses"><i class="ph ph-key icon" aria-hidden="true"></i> Hak akses</button>
-      <button type="button" class="side-link" data-planned="Audit log"><i class="ph ph-clock-counter-clockwise icon" aria-hidden="true"></i> Audit log</button>
-      <button type="button" class="side-link" data-planned="Pengaturan sistem"><i class="ph ph-gear icon" aria-hidden="true"></i> Pengaturan</button>
+      <a class="side-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span> Alumni</a>
+      <a class="side-link" href="../references/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-database"></i><i class="ph-fill ph-database"></i></span> Data referensi</a>
+      <p class="side-group">Aktivitas</p>
+      <a class="side-link" href="../forum/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chat-circle-text"></i><i class="ph-fill ph-chat-circle-text"></i></span> Diskusi</a>
+      <a class="side-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span> Komunitas</a>
+      <a class="side-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span> Kegiatan</a>
+      <a class="side-link" href="../careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span> Karier</a>
+      <a class="side-link" href="../mentorship/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-handshake"></i><i class="ph-fill ph-handshake"></i></span> Mentoring</a>
+      <p class="side-group">Konten dan tata kelola</p>
+      <a class="side-link" href="../content/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-newspaper"></i><i class="ph-fill ph-newspaper"></i></span> Konten</a>
+      <a class="side-link" href="../moderation/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-flag"></i><i class="ph-fill ph-flag"></i></span> Laporan</a>
+      <a class="side-link" href="../organization/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-tree-structure"></i><i class="ph-fill ph-tree-structure"></i></span> Organisasi</a>
+        <a class="side-link" href="../access/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-key"></i><i class="ph-fill ph-key"></i></span> Hak akses</a>
+      <a class="side-link" href="../audit-logs/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-clock-counter-clockwise"></i><i class="ph-fill ph-clock-counter-clockwise"></i></span> Audit log</a>
+      <a class="side-link" href="../settings/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-gear"></i><i class="ph-fill ph-gear"></i></span> Pengaturan</a>
       <a class="side-link mt-2 border-t border-border" href="../../member/dashboard.html"><i class="ph ph-arrow-left icon" aria-hidden="true"></i> Ruang anggota</a>
     </nav>
   </dialog>

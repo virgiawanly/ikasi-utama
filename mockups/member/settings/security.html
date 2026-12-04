@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Keamanan | IKASI Universitas Widyatama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <style>
+    /* One hover transition, and the brand surface of the header and navigation. */
+    a, button, summary, input, select, textarea, tr {
+      transition-property: color, background-color, border-color, box-shadow, opacity;
+      transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+    .app-header, .app-nav {
+      --arc: light-dark(rgb(255 255 255 / 0.08), transparent);
+      --arc-x: calc(100% - 232px); --arc-y: 100%;
+      background-color: light-dark(#26166c, #222327);
+      background-image: radial-gradient(circle at var(--arc-x) var(--arc-y), transparent 43px, var(--arc) 44px 45px, transparent 46px 77px, var(--arc) 78px 79px, transparent 80px 111px, var(--arc) 112px 113px, transparent 114px 145px, var(--arc) 146px 147px, transparent 148px 179px, var(--arc) 180px 181px, transparent 182px), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    }
+    .app-nav { --arc-y: 0px; }
+    @media (max-width: 767px) { .app-header, .app-nav { --arc-x: 100%; } }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script>
+    const requestedTheme = new URLSearchParams(location.search).get('tema');
+    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="terang"] { color-scheme: light; }
+    :root[data-theme="gelap"] { color-scheme: dark; }
+  </style>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-heading: "Instrument Sans", var(--font-sans);
+      --color-brand-primary: #26166c;
+      --color-brand-secondary: #df731a;
+      --color-brand-gold: #cba661;
+      --color-header: #26166c;
+      --color-header-muted: #d3cdef;
+      --color-background: light-dark(#f4f4f7, #18191c);
+      --color-foreground: light-dark(#1b1a22, #ededf0);
+      --color-body: light-dark(#4a4855, #c2c3ca);
+      --color-card: light-dark(#ffffff, #222327);
+      --color-card-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-popover: light-dark(#ffffff, #2a2b30);
+      --color-popover-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-primary: light-dark(#26166c, #4b38ad);
+      --color-primary-foreground: #ffffff;
+      --color-brand-text: light-dark(#26166c, #aea4e6);
+      --color-brand-text-hover: light-dark(#5a43c4, #d0caf5);
+      --color-secondary: light-dark(#edebf7, #2e2c42);
+      --color-secondary-foreground: light-dark(#26166c, #d3cdf3);
+      --color-muted: light-dark(#f1f1f5, #2c2d32);
+      --color-muted-foreground: light-dark(#696775, #a0a1aa);
+      --color-accent: light-dark(#fbefe3, #392919);
+      --color-accent-foreground: light-dark(#8a4310, #f5bd88);
+      --color-border: light-dark(#e9e8ee, #313238);
+      --color-input: light-dark(#d6d4de, #45464e);
+      --color-ring: light-dark(#5b43b5, #8f82d9);
+      --color-destructive: light-dark(#b42318, #ffb4a9);
+      --color-destructive-foreground: light-dark(#ffffff, #42120d);
+      --color-success: light-dark(#166534, #9fddb0);
+      --color-success-surface: light-dark(#e9f7ed, #203229);
+      --color-warning: light-dark(#92400e, #ffd093);
+      --color-warning-surface: light-dark(#fdf3df, #392b1d);
+      --color-info: light-dark(#1d4ed8, #b7cbff);
+      --color-info-surface: light-dark(#e8f0fe, #212b47);
+      --color-danger-surface: light-dark(#fdecec, #412723);
+      --color-scrim: light-dark(#242424, #000000);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+    @layer base {
+      body { @apply bg-background font-sans text-[15px] leading-[23px] text-body; }
+      h1, h2, h3, h4 { @apply font-heading text-foreground; }
+      strong { color: var(--color-foreground); }
+      a[href], button:enabled, select:enabled, summary, label[for] { cursor: pointer; }
+      a[href]:active, button:enabled:active, summary:active { opacity: 0.7; }
+      a[href]:has(> img):hover { opacity: 0.85; }
+      button:disabled { cursor: not-allowed; }
+      :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+      [hidden] { display: none !important; }
+      [id] { scroll-margin-top: 5rem; }
+      summary { list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      }
+    }
+    @layer components {
+      .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
+      .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
+      .app-header { @apply relative z-40 bg-header text-white; }
+      .app-nav { @apply sticky top-0 z-30 border-t border-white/12 bg-header text-white; }
+      .app-header :focus-visible, .app-nav :focus-visible { outline-color: #fff; }
+      .app-header .menu-panel :focus-visible, .app-nav .menu-panel :focus-visible { outline-color: var(--color-ring); }
+      .masthead { @apply flex h-16 items-center gap-2 lg:h-22; }
+      .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
+      .brand img { @apply h-auto w-28 lg:w-40; }
+      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block lg:text-[15px] lg:leading-5; }
+      .top-link { @apply flex h-14 items-center gap-2 px-3.5 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
+      .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
+      .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .top-link:focus-visible { outline-offset: -4px; }
+      .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
+      .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
+      .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
+      .header-search { @apply h-11 w-64 rounded-md border border-white/20 bg-white/10 pr-3 pl-9 text-sm placeholder:text-header-muted hover:border-white/40 lg:w-80; }
+      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
+      .menu { @apply relative; }
+      .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
+      .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
+      .bottom-link { @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 font-medium text-muted-foreground hover:bg-muted active:bg-border; }
+      .bottom-link[aria-current] { @apply font-semibold text-brand-text; box-shadow: inset 0 3px 0 var(--color-brand-secondary); }
+      .icon { @apply inline-grid size-5 shrink-0 place-items-center text-[20px] leading-none; }
+      .icon-inline { @apply size-4 text-base; }
+      .icon-state > .ph-fill { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
+      .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
+      .row { @apply px-4 py-4 md:px-5; }
+      .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
+      .item-title { @apply text-base leading-6 font-semibold; }
+      .meta { @apply text-[13px] leading-5 text-muted-foreground; }
+      .text-link { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .title-link { @apply hover:text-brand-text-hover; }
+      .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-sm leading-5 font-semibold; }
+      .button-primary { @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80; }
+      .button-outline { @apply border border-input bg-card text-foreground hover:bg-muted active:bg-border; }
+      .button-quiet { @apply text-foreground hover:bg-muted active:bg-border; }
+      .label { @apply mb-1.5 block text-[13px] leading-5 font-semibold text-foreground; }
+      .field { @apply min-h-11 w-full rounded-md border border-input bg-card px-3 py-2 text-sm leading-5 text-foreground; }
+      .field::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+      .field:enabled:hover { border-color: var(--color-muted-foreground); }
+      .field:focus { border-color: var(--color-brand-text); outline: 2px solid var(--color-ring); outline-offset: 0; }
+      .field[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .field:disabled { color: var(--color-muted-foreground); }
+      .search-field, .select-field { @apply relative; }
+      .search-field > .icon, .select-field > .icon { @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground; }
+      .search-field > .field { @apply pl-9; }
+      .search-field > .icon { @apply left-3; }
+      .select-field > .field { @apply appearance-none pr-9; }
+      .select-field > .icon { @apply right-3; }
+      .avatar { @apply inline-grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground; }
+      .status { @apply inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs leading-5 font-semibold; }
+      .post-icon { @apply grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border; }
+      .post-action { @apply inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-pressed:text-brand-text aria-expanded:text-brand-text; }
+      .reply-bubble { @apply min-w-0 flex-1 rounded-md bg-muted px-3 py-2 text-sm leading-[21px]; }
+      .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
+      .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
+      .panel-title { @apply text-base leading-6 font-semibold; }
+      .tag { @apply inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 text-xs leading-5 font-semibold text-foreground; }
+      .tab { @apply inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-selected:text-brand-text aria-pressed:text-brand-text; }
+      .tab[aria-selected="true"], .tab[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .tab:focus-visible { outline-offset: -4px; }
+      input[type="radio"], input[type="checkbox"] { accent-color: var(--color-primary); }
+      .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
+      .dialog { @apply m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55; }
+      input[type="radio"], input[type="checkbox"] { accent-color: var(--color-primary); }
+      .menu-item[aria-current] { @apply bg-secondary font-semibold text-secondary-foreground; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="app-header max-lg:sticky max-lg:top-0">
+    <div class="wrap masthead">
+      <a class="brand" href="../dashboard.html">
+        <img src="../../assets/widyatama-logo-white.png" width="1810" height="552" alt="IKASI Universitas Widyatama">
+        <span class="brand-context">Alumni<br>Sistem Informasi</span>
+      </a>
+      <div class="ml-auto flex items-center gap-1">
+        <form action="../alumni/index.html" method="get" role="search" aria-label="Cari alumni" data-keep-theme class="relative mr-2 hidden md:block">
+          <i class="ph ph-magnifying-glass icon icon-inline pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-header-muted" aria-hidden="true"></i>
+          <input type="search" name="q" aria-label="Cari alumni" placeholder="Cari alumni" class="header-search">
+        </form>
+        <a class="icon-button md:hidden" href="../alumni/index.html" aria-label="Cari alumni"><i class="ph ph-magnifying-glass icon" aria-hidden="true"></i></a>
+        <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
+          <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
+        </button>
+        <details class="menu">
+          <summary class="icon-button relative" aria-label="Notifikasi, 3 belum dibaca" title="Notifikasi"><i class="ph ph-bell icon" aria-hidden="true"></i><span class="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] leading-none font-bold text-brand-primary" aria-hidden="true" data-notif-count>3</span></summary>
+          <div class="menu-panel w-72" data-notif-panel><p class="px-3 py-2 text-sm font-semibold text-foreground">Notifikasi</p><a class="menu-item py-2" href="../mentorship/manage.html"><span><span class="block leading-5">Dimas Kertapati mengajukan mentoring</span><span class="meta block font-normal">2 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="../communities/manage.html"><span><span class="block leading-5">Ada permintaan bergabung di Data dan Analitik</span><span class="meta block font-normal">1 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="../events/proposal-detail.html?status=perbaikan"><span><span class="block leading-5">Pengajuan kegiatan Anda perlu diperbaiki</span><span class="meta block font-normal">30 November · Belum dibaca</span></span></a><a class="menu-item justify-center border-t border-border text-link" href="../notifications.html">Lihat semua notifikasi</a></div>
+        </details>
+        <details class="menu">
+          <summary class="icon-button" aria-label="Menu akun Aditya Lazuardi"><span class="avatar size-9 bg-white text-xs text-brand-primary" aria-hidden="true">AL</span></summary>
+          <div class="menu-panel">
+            <p class="px-3 py-2 text-sm font-semibold text-foreground">Aditya Lazuardi<span class="meta block font-normal">Alumni terverifikasi</span></p>
+            <a class="menu-item border-t border-border" href="../profile/index.html">Profil saya</a>
+            <a class="menu-item" href="../settings/account.html" aria-current="location">Pengaturan</a>
+            <a class="menu-item" href="../../public/home.html">Beranda publik</a>
+            <a class="menu-item" href="../../auth/login.html">Keluar</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <nav aria-label="Navigasi anggota" class="app-nav hidden lg:block">
+    <div class="wrap">
+      <div class="-ml-3.5 flex">
+        <a class="top-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
+        <a class="top-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span>Alumni</a>
+        <a class="top-link" href="../careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span>Karier</a>
+        <a class="top-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span>Komunitas</a>
+        <a class="top-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span>Kegiatan</a>
+        <details class="menu">
+          <summary class="top-link"><i class="ph ph-squares-four icon" aria-hidden="true"></i>Lainnya <i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i></summary>
+          <div class="menu-panel right-auto left-0">
+            <a class="menu-item" href="../mentorship/index.html"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</a>
+            <a class="menu-item" href="../news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita</a>
+            <a class="menu-item" href="../saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap py-4 md:py-6" tabindex="-1">
+    <div class="mx-auto grid max-w-[980px] items-start gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <nav class="panel p-1 lg:sticky lg:top-20" aria-label="Pengaturan">
+        <p class="hidden px-3 py-2 text-sm font-semibold text-foreground lg:block">Pengaturan</p>
+        <ul class="flex flex-wrap lg:flex-col"><li><a class="menu-item" href="account.html"><i class="ph ph-user-gear icon" aria-hidden="true"></i> Akun</a></li><li><a class="menu-item" href="security.html" aria-current="page"><i class="ph ph-shield-check icon" aria-hidden="true"></i> Keamanan</a></li><li><a class="menu-item" href="privacy.html"><i class="ph ph-lock-simple icon" aria-hidden="true"></i> Privasi</a></li><li><a class="menu-item" href="notifications.html"><i class="ph ph-bell icon" aria-hidden="true"></i> Notifikasi</a></li><li><a class="menu-item" href="support.html"><i class="ph ph-lifebuoy icon" aria-hidden="true"></i> Data dan bantuan</a></li></ul>
+      </nav>
+      <div class="min-w-0 space-y-4">
+        <div>
+          <h1 class="page-title">Keamanan</h1>
+          <p class="mt-1 text-sm">Kata sandi dan perangkat yang sedang masuk.</p>
+        </div>
+        <section class="panel" aria-labelledby="password-title">
+          <div class="panel-head"><h2 class="panel-title" id="password-title">Ganti kata sandi</h2></div>
+          <form class="row space-y-4" id="password-form" novalidate>
+            <div><label class="label" for="current">Kata sandi saat ini</label><input class="field" id="current" type="password" autocomplete="current-password" maxlength="128" required data-password aria-describedby="current-error"><p id="current-error" class="mt-1 text-sm text-destructive" hidden>Masukkan kata sandi saat ini.</p></div>
+            <div><label class="label" for="new">Kata sandi baru</label><input class="field" id="new" type="password" autocomplete="new-password" maxlength="128" required data-password aria-describedby="new-hint new-error"><p class="meta mt-1" id="new-hint">Paling sedikit 8 karakter.</p><p id="new-error" class="mt-1 text-sm text-destructive" hidden>Gunakan paling sedikit 8 karakter yang berbeda dari kata sandi lama.</p></div>
+            <div><label class="label" for="confirm">Ulangi kata sandi baru</label><input class="field" id="confirm" type="password" autocomplete="new-password" maxlength="128" required data-password aria-describedby="confirm-error"><p id="confirm-error" class="mt-1 text-sm text-destructive" hidden>Belum sama dengan kata sandi baru.</p></div>
+            <label class="flex min-h-11 items-center gap-3 text-sm text-foreground"><input type="checkbox" class="size-4 shrink-0" id="show"><span>Tampilkan kata sandi</span></label>
+            <label class="flex min-h-11 items-center gap-3 text-sm text-foreground"><input type="checkbox" class="size-4 shrink-0" id="sign-out-others" checked><span>Keluarkan perangkat lain setelah kata sandi diganti</span></label>
+            <p class="flex items-center gap-2 text-sm text-success empty:hidden" id="password-saved" role="status"></p>
+            <div class="flex justify-end"><button type="submit" class="button button-primary" id="save-password" disabled>Ganti kata sandi</button></div>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="sessions-title">
+          <div class="panel-head"><h2 class="panel-title" id="sessions-title">Perangkat yang sedang masuk</h2></div>
+          <ul class="divide-y divide-border" id="sessions">
+            <li class="row flex flex-wrap items-center justify-between gap-3">
+              <div class="flex min-w-0 items-start gap-3"><i class="ph ph-desktop icon mt-0.5" aria-hidden="true"></i><div><p class="font-semibold text-foreground">Chrome di macOS</p><p class="meta">Bandung · Aktif sekarang</p></div></div>
+              <span class="status bg-success-surface text-success"><i class="ph ph-check-circle" aria-hidden="true"></i> Perangkat ini</span>
+            </li>
+            <li class="row flex flex-wrap items-center justify-between gap-3" data-other>
+              <div class="flex min-w-0 items-start gap-3"><i class="ph ph-device-mobile icon mt-0.5" aria-hidden="true"></i><div><p class="font-semibold text-foreground">Safari di iPhone</p><p class="meta">Bandung · Terakhir aktif 2 Desember 2026</p></div></div>
+              <button type="button" class="button button-outline" data-revoke aria-label="Keluarkan Safari di iPhone" disabled>Keluarkan</button>
+            </li>
+            <li class="row flex flex-wrap items-center justify-between gap-3" data-other>
+              <div class="flex min-w-0 items-start gap-3"><i class="ph ph-desktop icon mt-0.5" aria-hidden="true"></i><div><p class="font-semibold text-foreground">Firefox di Windows</p><p class="meta">Jakarta · Terakhir aktif 18 November 2026</p></div></div>
+              <button type="button" class="button button-outline" data-revoke aria-label="Keluarkan Firefox di Windows" disabled>Keluarkan</button>
+            </li>
+          </ul>
+          <div class="row border-t border-border">
+            <p class="text-sm" id="no-other" role="status" hidden>Tidak ada perangkat lain yang sedang masuk.</p>
+            <button type="button" class="button button-outline" id="revoke-all" disabled>Keluarkan semua perangkat lain</button>
+          </div>
+        </section>
+        <div class="proto-note">
+          <p class="font-semibold text-foreground">Catatan prototipe</p>
+          <p>Aturan kata sandi dan rincian perangkat yang bisa ditampilkan mengikuti sistem autentikasi nanti. Lokasi hanya perkiraan kota.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wrap pb-20 lg:pb-4">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 border-t border-border">
+      <p class="meta py-3">Prototipe dengan nama dan data fiktif. Tidak ada data yang dikirim.</p>
+      <a class="inline-flex min-h-11 items-center text-sm text-link" href="../../index.html">Galeri prototipe</a>
+    </div>
+  </footer>
+
+  <nav aria-label="Navigasi bawah anggota" class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <a class="bottom-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
+    <a class="bottom-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span>Alumni</a>
+    <a class="bottom-link" href="../careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span>Karier</a>
+    <a class="bottom-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span>Komunitas</a>
+    <button type="button" class="bottom-link" data-open-sheet="more-sheet" aria-haspopup="dialog"><i class="ph ph-dots-three icon" aria-hidden="true"></i>Lainnya</button>
+  </nav>
+
+  <dialog id="more-sheet" aria-labelledby="more-title" class="m-0 mt-auto w-full max-w-none rounded-t-lg border-t border-border bg-popover p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-popover-foreground backdrop:bg-scrim/55">
+    <form method="dialog" class="flex items-center justify-between pl-3">
+      <h2 id="more-title" class="item-title">Menu lainnya</h2>
+      <button class="button button-quiet">Tutup</button>
+    </form>
+    <a class="menu-item" href="../events/index.html"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i> Kegiatan</a>
+    <a class="menu-item" href="../mentorship/index.html"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</a>
+    <a class="menu-item" href="../news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita</a>
+    <a class="menu-item" href="../saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
+    <a class="menu-item border-t border-border" href="../../public/home.html"><i class="ph ph-globe icon" aria-hidden="true"></i> Beranda publik</a>
+  </dialog>
+
+  <dialog id="revoke-dialog" class="dialog" aria-labelledby="revoke-dialog-title">
+    <form method="dialog" id="revoke-confirm" novalidate>
+      <h2 class="text-lg font-semibold" id="revoke-dialog-title">Keluarkan semua perangkat lain?</h2>
+      <p class="mt-2 text-sm">Perangkat tersebut harus masuk lagi dengan email dan kata sandi.</p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline">Batal</button>
+        <button type="submit" value="revoke" class="button button-primary">Keluarkan</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const themeRoot = document.documentElement;
+    const themeButton = document.querySelector('#theme-toggle');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const darkIsActive = () => themeRoot.dataset.theme ? themeRoot.dataset.theme === 'gelap' : systemTheme.matches;
+    const updateThemeButton = () => themeButton.setAttribute('aria-pressed', String(darkIsActive()));
+    function applyThemeToLinks() {
+      const theme = themeRoot.dataset.theme;
+      if (!theme) return;
+      for (const link of document.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href');
+        const path = href.split(/[?#]/, 1)[0];
+        if (!path.endsWith('.html') || path.startsWith('/') || path.includes(':')) continue;
+        const destination = new URL(href, location.href);
+        destination.searchParams.set('tema', theme);
+        link.setAttribute('href', path + destination.search + destination.hash);
+      }
+    }
+    themeButton.addEventListener('click', () => {
+      themeRoot.dataset.theme = darkIsActive() ? 'terang' : 'gelap';
+      const current = new URL(location.href);
+      current.searchParams.set('tema', themeRoot.dataset.theme);
+      try { history.replaceState(history.state, '', current); } catch { /* file previews keep the theme in links */ }
+      updateThemeButton();
+      applyThemeToLinks();
+    });
+    systemTheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    applyThemeToLinks();
+    themeButton.hidden = false;
+    document.querySelector('form[data-keep-theme]').addEventListener('formdata', (event) => {
+      if (themeRoot.dataset.theme) event.formData.set('tema', themeRoot.dataset.theme);
+    });
+
+    // TODO: give every data-planned control a real destination once its page exists.
+    const toast = document.querySelector('#toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    }
+    document.addEventListener('click', (event) => {
+      const planned = event.target.closest('[data-planned]');
+      if (planned) {
+        document.querySelectorAll('details.menu[open]').forEach((menu) => { menu.open = false; });
+        planned.closest('dialog')?.close();
+        showToast(planned.dataset.planned + ' belum tersedia di prototipe ini.');
+      }
+    });
+    document.querySelectorAll('[data-open-sheet]').forEach((trigger) => {
+      const sheet = document.getElementById(trigger.dataset.openSheet);
+      trigger.addEventListener('click', () => sheet.showModal());
+      sheet.addEventListener('click', (event) => { if (event.target === sheet) sheet.close(); });
+    });
+    document.addEventListener('pointerdown', (event) => {
+      document.querySelectorAll('details.menu[open]').forEach((menu) => { if (!menu.contains(event.target)) menu.open = false; });
+    });
+    document.addEventListener('keydown', (event) => {
+      const menu = document.querySelector('details.menu[open]');
+      if (event.key !== 'Escape' || !menu) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  </script>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const form = byId('password-form');
+    const rules = {
+      current: () => byId('current').value !== '',
+      new: () => byId('new').value.length >= 8 && byId('new').value !== byId('current').value,
+      confirm: () => byId('confirm').value !== '' && byId('confirm').value === byId('new').value,
+    };
+    function check(key) {
+      const valid = rules[key]();
+      byId(key).setAttribute('aria-invalid', !valid);
+      byId(key + '-error').hidden = valid;
+      return valid;
+    }
+    function refreshSessions() {
+      const none = !document.querySelector('[data-other]');
+      byId('no-other').hidden = !none;
+      byId('revoke-all').hidden = none;
+    }
+    function revokeAll() {
+      document.querySelectorAll('[data-other]').forEach((item) => item.remove());
+      refreshSessions();
+    }
+    form.addEventListener('input', (event) => {
+      byId('password-saved').textContent = '';
+      if (event.target.getAttribute('aria-invalid') === 'true') check(event.target.id);
+    });
+    byId('show').addEventListener('change', (event) => {
+      for (const field of form.querySelectorAll('[data-password]')) field.type = event.target.checked ? 'text' : 'password';
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const invalid = Object.keys(rules).filter((key) => !check(key));
+      if (invalid.length) { byId(invalid[0]).focus(); return; }
+      const others = byId('sign-out-others').checked;
+      form.reset();
+      for (const field of form.querySelectorAll('[data-password]')) field.type = 'password';
+      if (others) revokeAll();
+      byId('password-saved').innerHTML = '<i class="ph ph-check-circle icon" aria-hidden="true"></i> Kata sandi contoh diganti. Tidak ada data yang dikirim.';
+    });
+    byId('sessions').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-revoke]');
+      if (!button) return;
+      button.closest('li').remove();
+      refreshSessions();
+      byId('main').focus();
+      showToast('Perangkat contoh dikeluarkan.');
+    });
+    const dialog = byId('revoke-dialog');
+    byId('revoke-all').addEventListener('click', () => {
+      dialog.returnValue = '';
+      dialog.showModal();
+    });
+    dialog.addEventListener('close', () => {
+      if (dialog.returnValue !== 'revoke') return;
+      revokeAll();
+      byId('main').focus();
+      showToast('Perangkat contoh lain dikeluarkan.');
+    });
+    for (const button of document.querySelectorAll('#save-password, #revoke-all, [data-revoke]')) button.disabled = false;
+  </script>
+</body>
+</html>

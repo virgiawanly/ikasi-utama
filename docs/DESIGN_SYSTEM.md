@@ -6,7 +6,7 @@
 
 ## 1. Design direction
 
-**Campus portal.** A working portal for graduates and program staff of one university program, not a marketing site and not a generic SaaS dashboard. Confirmed by human review in December 2026, replacing the earlier editorial baseline.
+**Campus portal.** A working portal for graduates and program staff of one university program, not a generic SaaS dashboard. The public website is the exception: its home page is a landing page and association profile (human decision, December 2026). Confirmed by human review in December 2026, replacing the earlier editorial baseline.
 
 - Dials: ENERGY 1 (quiet), RHYTHM 2 (public pages vary, workspaces stay consistent), MOTION 1 (control feedback only).
 - A branded header identifies the institution on every page: in light mode a left-to-right gradient from violet `#25156B` to blue `#263770` with fine concentric arcs echoing the rings of the emblem; in dark mode the flat card color. Content sits in white panels on a soft grey canvas.
@@ -14,14 +14,14 @@
 - Lines are soft: panel edges, dividers, fields and outline buttons stay quiet so content leads.
 - Headings, names and labels use `foreground`; reading text uses the lighter `body`; metadata uses `muted-foreground`.
 - Member discussion pages read as feeds and the alumni directory as a card grid. Admin work stays dense: titled panels, divided lists and tables.
-- Photographs are real campus and alumni photos supplied by the team. Until one arrives, show a labeled placeholder with its expected size and leave a `TODO` comment. Do not generate imagery.
+- Photographs are real campus and alumni photos supplied by the team. Until they arrive, community and event banners use licensed Unsplash photos as temporary examples (listed in `mockups/assets/CREDITS.md`), each marked with a `TODO` comment; elsewhere show a labeled placeholder with its expected size. Do not generate imagery.
 - Prototype explanations live in the footer strip or a dashed "Catatan prototipe" block, never inside product content.
 
 Avoid serif headings, gradients and background patterns outside the header and public hero, glassmorphism, glow, pill buttons, large rounded containers, eyebrow labels above headings, decorative stripes and dots, decorative charts, emoji, generic marketing slogans and AI-generated placeholder content. A panel must group real content; do not wrap every line in its own card.
 
 ## 2. Color system
 
-Use semantic classes in both themes. Follow the system preference on first open and include a keyboard-accessible theme toggle in each header. An explicit selection travels in the `tema=terang` or `tema=gelap` parameter on relative HTML links so it also works when browsing local files directly.
+The public website is light only: no theme toggle, `color-scheme: light`, and the `tema` parameter is ignored (human decision, December 2026). Everywhere else, use semantic classes in both themes. Follow the system preference on first open and include a keyboard-accessible theme toggle in each header. An explicit selection travels in the `tema=terang` or `tema=gelap` parameter on relative HTML links so it also works when browsing local files directly.
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Use **Instrument Sans for headings** and **Inter for body text, metadata, and UI
 
 | Role | Desktop size / line height | Mobile size / line height | Weight | Tracking |
 |---|---|---|---|---|
-| Public hero heading | 40 / 48 px | 30 / 38 px | 700 | -0.03em |
+| Public hero heading | 56 / 62 px | 36 / 44 px | 700 | -0.03em |
 | Article headline | 36 / 44 px | 28 / 36 px | 700 | -0.03em |
 | Page title | 26 / 34 px | 22 / 30 px | 700 | -0.02em |
 | Article section heading | 24 / 32 px | 21 / 28 px | 600 | normal |
@@ -78,17 +78,19 @@ Use one meaningful H1 per page and a semantic H2/H3 hierarchy. Do not use upperc
 
 ## 4. Layout, spacing and shape
 
-Use a 4px spacing foundation: 16px page gutters on mobile and 24px from `md`, 20px between panels, 16px inside panel rows (20px from `md`). The public hero is the only place with large vertical space.
+Use a 4px spacing foundation: 16px page gutters on mobile and 24px from `md`, 20px between panels, 16px inside panel rows (20px from `md`). Only the public website uses large vertical space: its hero and the spacing between landing sections.
 
 | Layout | Dimensions and behavior |
 |---|---|
-| Public shell | Two branded rows from `md`: masthead (64px, 88px from `lg`) with brand, theme and Masuk, then a 56px sticky row of icon navigation. Below `md`: sticky masthead with a menu. Wrapper max 1200px. Home has a branded hero band with an events panel beside the title; remaining sections are panels |
+| Public shell | One fixed header row, 80px, 88px from `lg`, with no arc pattern: logo without a program label on the left, text-only links (Beranda, Tentang Kami, Kegiatan, Lowongan, Berita) centered, Masuk on the right. The current link is marked by color (`#FFB066`) and weight, without an underline. No navigation icons or theme toggle. Transparent over the first section while the page is at the top, solid brand gradient once scrolled (solid without JavaScript). Below `lg` the links move into a menu. Wrapper max 1200px; brand-colored footer with link columns |
+| Public landing | Home title on three lines (Ikatan Alumni / Sistem Informasi / Universitas Widyatama), scaling down to fit narrow screens. Hero 640–900px tall (one viewport) running under the header, with a photo under a violet shade and aggregate counts at its foot; other public pages open with a brand band under the header; sections spaced 48px, 80px from `md`, alternating canvas and white; section titles 24px, 32px from `md` |
 | Auth shell | Centered form panel, max 452px including gutters, orange top edge, prototype note below |
-| Member shell | Two branded rows from `lg`: 88px masthead with the logo, header search, theme, notifications and account menu, then a 56px sticky row with an icon beside each of Beranda, Alumni, Forum, Komunitas, Kegiatan and Lainnya. Below `lg`: sticky 64px masthead, fixed bottom navigation (Beranda, Alumni, Forum, Komunitas, Lainnya) and a bottom sheet. The directory page has its own search, so it omits the header search |
+| Member shell | Two branded rows from `lg`: 88px masthead with the logo, header search, theme, notifications and account menu, then a 56px sticky row with an icon beside each of Beranda, Alumni, Karier, Komunitas, Kegiatan and Lainnya. Below `lg`: sticky 64px masthead, fixed bottom navigation (Beranda, Alumni, Karier, Komunitas, Lainnya) and a bottom sheet. The directory page has its own search, so it omits the header search |
 | Auth and gallery header | One branded row, 64px, 88px from `lg` |
 | Admin shell | Full-width top bar 72px with scope indicator; 248px grouped sidebar from `lg`, drawer below it; content max 1120px, left aligned |
 | Member content | One column, or main column plus 280–320px aside from `lg` |
-| Member feed | Dashboard: profile 240px (from `xl`), feed, aside 300px. Forum: filters 280px plus feed, max 980px |
+| Member feed | Dashboard: profile 240px (from `xl`), feed, aside 300px. |
+| Banner | 1200×480 WebP source cropped with `object-cover`: community card 96px high, community header 5:2 (4:1 from `md`), event row 5:2 thumbnail (160px wide from `md`), event page 5:2 |
 | Alumni grid | Filter panel above a card grid: 2 columns, 3 from `md`, 4 from `lg` |
 | Article reading | Max 800px wrapper with a single reading panel |
 | Queues | Toolbar and rows inside one panel. Columns collapse into the first cell on mobile instead of scrolling sideways |
@@ -102,12 +104,13 @@ Radius: 4px for tags, tiles and menu items; 6px for buttons and fields; 8px for 
 | Button | Primary violet fill, bordered outline for secondary, quiet for low emphasis. 6px radius, minimum height 44px. No pill buttons. |
 | Input / select | Persistent label above a boxed field with a 1px `input` border and 6px radius; helper or error text below. Focus adds a ring. Prefer native select for short lists, a searchable combobox for long ones. |
 | Navigation | Header links pair a 20px icon with a label and show the current page with a 3px orange underline and a filled icon; sidebar links with a tinted background and orange inset edge; bottom navigation with an orange top edge. Use `aria-current` and a filled icon where there is an icon. Unbuilt destinations stay visible, labeled `Segera`, and explain themselves in a toast. |
-| Panel | White surface with an optional titled header row (`panel-head`) holding at most one link or note. Rows are separated by dividers. |
+| Panel | White surface with an optional titled header row (`panel-head`) holding at most one link, note, or button. A header with a button gets vertical padding equal to its horizontal padding (16px, 20px from `md`), so the button sits evenly from the card edges; headers with only a link or note stay compact. Rows are separated by dividers. |
 | Date tile | 48px tile with an orange top edge, day number and short month. For events only. |
 | Photo placeholder | Dashed muted box stating the intended subject and pixel size, with a `TODO` comment in the markup. |
 | Links | No underlines. Standalone links are semibold `brand-text`; titles and names change to `brand-text-hover` on hover; all show a pointer. A linked name inside a table adds a small caret so it reads as openable. Keep visible focus. |
-| Feed post | One panel per discussion: author row, date and category, title, full text, reaction and reply counts, then `Apresiasi`, `Balas`, `Simpan`. Replies expand in place with a labeled reply field; report sits in the post menu. |
-| Composer | A prompt button above the feed opens title, text and category fields with inline errors. A prototype post lasts while the page is open. |
+| Feed post | One panel per post: author row, date, rich-text body without title or category, reaction and comment counts, then `Apresiasi`, `Komentar`, `Simpan`. Comments expand in place; report sits in the post menu. A screen-reader heading names the author and date. |
+| Comment | `Apresiasi` and `Balas` under each comment. Two levels at most: replying to a reply adds a second-level reply with an `@Nama` tag, which can be removed before sending. Comments are plain text. |
+| Composer | A prompt button above the feed opens one rich-text editor (bold, italic, lists, quote, link) with `Batal` and `Posting`. No title or category field. A plain textarea remains if the editor library cannot load. A prototype post lasts while the page is open. |
 | Alumni card | Tinted cover, centered avatar, name, role and industry, cohort, city, skills, and a full-width `Ikuti` / `Mengikuti` button. |
 | Follow | One-way, immediate, no approval step and no public follower or following counts. It does not unlock hidden fields or messaging. |
 | Search / filters | Labeled boxed search and selects in a toolbar at the top of the result panel, with result count, active filter count, reset and URL-compatible state. |
@@ -130,16 +133,16 @@ Use the [Phosphor web icon font](https://github.com/phosphor-icons/web) with reg
 
 | Area | Visual direction | Reference patterns |
 |---|---|---|
-| Public home | Institutional portal front page: program name, joining and sign-in actions, upcoming events, news, about and joining steps | Branded hero band, event panel, news list, ordered steps, footer |
+| Public home | Association landing page: tall hero, short profile, upcoming public events, job openings, news, joining steps | Photo hero, image cards, logo job cards, featured article, numbered steps, footer columns |
 | Public news | Readable lists and headlines without serif | Lead article, category filters, byline, article reading view |
 | Authentication | Quiet, focused forms | Brand, heading, short guidance, labeled fields, recovery link |
 | Verification | Trust and clarity over decoration | Step indicator, identity form, privacy explanation, review summary, status timeline |
-| Member dashboard | Useful orientation, not vanity analytics | Composer and discussion feed, profile card, upcoming events, relevant announcements |
+| Member dashboard | Useful orientation, not vanity analytics | Composer, feed of discussions and article cards (cover on top, text below, visibility tag), profile card, upcoming events, relevant announcements |
 | Alumni directory | Professional, searchable identity | Compact filters, card grid with academic/professional summary and `Ikuti`, paginated results |
-| Forum | Content-first professional discussion | Composer, feed of full posts, in-place replies and reactions, filters, optional discussion page |
-| Community | Distinct group identity with restrained cover | Membership status, tabs, shared forum thread design, rules and moderator actions |
+| Discussion feed | Content-first professional discussion, on the dashboard and in communities | Composer, feed of full posts, pinned post, in-place replies and reactions |
+| Community | Distinct group identity with restrained cover | Membership status, tabs, shared discussion post design, rules and moderator actions |
 | Events | Clear dates, eligibility and next action | Event row/card, registration status, proposal form, participant table |
-| Career | Structured job board | Job title, organization, location, employment type, expiry, external application label |
+| Career | Structured job board | Job title, organization with its uploaded logo (`object-contain` on a white tile; initials when none), location, work arrangement, employment type, expiry, external application label with destination host |
 | Mentoring | Expertise and consent | Mentor profile, availability, request dialog, request management, external coordination |
 | Profile/settings | Human identity and controlled disclosure | Profile header, sections, edit form, visibility controls and previews |
 | Admin | Efficient operational workspace that opens on pending decisions | Queue counts, scoped tables, status filters, detail/review panels, decision dialog and audit history |
@@ -157,7 +160,7 @@ Feeds stay bounded and chronological or member-sorted: no algorithmic ranking, n
 
 ## 8. Standalone HTML implementation contract
 
-Every mockup is one full HTML5 file with its own document head, Tailwind browser CDN, theme tokens, complete markup and optional inline vanilla JavaScript. It must be understandable independently, with no imported shared layout, CSS, JS or component files. Repetition is intentional during design exploration. Static images and font resources may be referenced; keep them optional or provide reliable fallbacks. Do not use a bundler, npm, React, Next.js, templating, database, authentication, API requests, local credentials or production secrets.
+Every mockup is one full HTML5 file with its own document head, Tailwind browser CDN, theme tokens, complete markup and optional inline vanilla JavaScript. Pages with a rich text editor (post composer, job form, event proposal form) also load Tiptap 3.35.1 (`@tiptap/core`, `@tiptap/starter-kit`) from `esm.sh` in an inline module script; production uses the same library with its React binding and sanitizes HTML on the server. It must be understandable independently, with no imported shared layout, CSS, JS or component files. Repetition is intentional during design exploration. Static images and font resources may be referenced; keep them optional or provide reliable fallbacks. Do not use a bundler, npm, React, Next.js, templating, database, authentication, API requests, local credentials or production secrets.
 
 Use the same baseline head and theme in every file. The prototype loads Tailwind CSS and Phosphor from pinned CDNs and Instrument Sans and Inter from Google Fonts. Internet access is required to reproduce the intended appearance. For offline review, use an approved local or embedded compiled CSS alternative without shared imports.
 
@@ -309,6 +312,7 @@ Use the same baseline head and theme in every file. The prototype loads Tailwind
       :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
       .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
       .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
       .panel-title { @apply text-base leading-6 font-semibold; }
       .row { @apply px-4 py-4 md:px-5; }
       .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
@@ -371,7 +375,7 @@ This is a starting convention, not a page template to import. Copy the shell mar
 
 ## 9. Visual consistency and review
 
-Create and review a small set of reference pages first: public home, article detail, login, member dashboard, forum list and detail, alumni directory/profile, admin dashboard and verification list/detail. These establish the four shells and core component grammar. Then use the approved files as references when creating additional pages, without importing them. Do not generate the entire inventory in one change unless explicitly requested.
+Create and review a small set of reference pages first: public home, article detail, login, member dashboard, alumni directory/profile, admin dashboard and verification list/detail. These establish the four shells and core component grammar. Then use the approved files as references when creating additional pages, without importing them. Do not generate the entire inventory in one change unless explicitly requested.
 
 For each new HTML file, inspect the PRD requirements, sitemap inventory, design system and closest existing reference. Reproduce shell dimensions, type hierarchy, navigation, button hierarchy and semantic tokens. Update `mockups/index.html` with a working relative link. Any token change should be consciously propagated to existing affected mockups or documented for review, not silently drift.
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Bagaimana mengukur keberhasilan dasbor operasional? | IKASI Universitas Widyatama</title>
+  <title>Analis Data | IKASI Universitas Widyatama</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
@@ -107,7 +107,6 @@
       .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
       .brand img { @apply h-auto w-28 lg:w-40; }
       .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block lg:text-[15px] lg:leading-5; }
-      .header-search { @apply h-11 w-64 rounded-md border border-white/20 bg-white/10 pr-3 pl-9 text-sm placeholder:text-header-muted hover:border-white/40 lg:w-80; }
       .top-link { @apply flex h-14 items-center gap-2 px-3.5 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
       .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
       .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
@@ -115,15 +114,11 @@
       .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
       .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
       .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
-      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/35 px-4 text-sm font-semibold hover:border-white/60 hover:bg-white/10 active:bg-white/20; }
+      .header-search { @apply h-11 w-64 rounded-md border border-white/20 bg-white/10 pr-3 pl-9 text-sm placeholder:text-header-muted hover:border-white/40 lg:w-80; }
       .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
       .menu { @apply relative; }
       .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
       .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
-      .side-link { @apply flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-medium text-foreground hover:bg-muted active:bg-border; }
-      .side-link[data-planned] { @apply text-muted-foreground; }
-      .side-link[aria-current] { @apply bg-secondary font-semibold text-secondary-foreground; box-shadow: inset 3px 0 0 var(--color-brand-secondary); }
-      .side-group { @apply flex items-center px-3 pt-4 pb-1 text-xs font-semibold text-muted-foreground; }
       .bottom-link { @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 font-medium text-muted-foreground hover:bg-muted active:bg-border; }
       .bottom-link[aria-current] { @apply font-semibold text-brand-text; box-shadow: inset 0 3px 0 var(--color-brand-secondary); }
       .icon { @apply inline-grid size-5 shrink-0 place-items-center text-[20px] leading-none; }
@@ -132,8 +127,6 @@
       :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph { display: none; }
       :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
       .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
-      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
-      .panel-title { @apply text-base leading-6 font-semibold; }
       .row { @apply px-4 py-4 md:px-5; }
       .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
       .item-title { @apply text-base leading-6 font-semibold; }
@@ -144,7 +137,6 @@
       .button-primary { @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80; }
       .button-outline { @apply border border-input bg-card text-foreground hover:bg-muted active:bg-border; }
       .button-quiet { @apply text-foreground hover:bg-muted active:bg-border; }
-      .button:disabled { @apply bg-muted text-muted-foreground; }
       .label { @apply mb-1.5 block text-[13px] leading-5 font-semibold text-foreground; }
       .field { @apply min-h-11 w-full rounded-md border border-input bg-card px-3 py-2 text-sm leading-5 text-foreground; }
       .field::placeholder { color: var(--color-muted-foreground); opacity: 1; }
@@ -160,11 +152,29 @@
       .select-field > .icon { @apply right-3; }
       .avatar { @apply inline-grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground; }
       .status { @apply inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs leading-5 font-semibold; }
-      .date-tile { @apply block w-12 shrink-0 rounded-sm border border-t-3 border-border border-t-brand-secondary py-1 text-center; }
-      .photo-slot { @apply flex flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-input bg-muted p-3 text-center text-[13px] leading-5 text-muted-foreground; }
-      .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
+      .post-icon { @apply grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border; }
+      .post-action { @apply inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-pressed:text-brand-text aria-expanded:text-brand-text; }
+      .reply-bubble { @apply min-w-0 flex-1 rounded-md bg-muted px-3 py-2 text-sm leading-[21px]; }
       .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
       .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
+      .panel-title { @apply text-base leading-6 font-semibold; }
+      .tag { @apply inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 text-xs leading-5 font-semibold text-foreground; }
+      .tab { @apply inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-selected:text-brand-text aria-pressed:text-brand-text; }
+      .tab[aria-selected="true"], .tab[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .tab:focus-visible { outline-offset: -4px; }
+      .org-logo { @apply size-12 shrink-0 rounded-md border border-border bg-white object-contain; }
+      .rich { @apply wrap-anywhere; }
+      .rich > * + * { margin-top: 0.75rem; }
+      .rich ul { @apply list-disc pl-5; }
+      .rich ol { @apply list-decimal pl-5; }
+      .rich blockquote { @apply border-l-2 border-input pl-3 text-muted-foreground; }
+      .rich a { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
+      .dialog { @apply m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55; }
+      input[type="radio"], input[type="checkbox"] { accent-color: var(--color-primary); }
+      .menu-item[aria-current] { @apply bg-secondary font-semibold text-secondary-foreground; }
     }
   </style>
 </head>
@@ -186,15 +196,15 @@
           <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
         </button>
         <details class="menu">
-          <summary class="icon-button" aria-label="Notifikasi" title="Notifikasi"><i class="ph ph-bell icon" aria-hidden="true"></i></summary>
-          <div class="menu-panel p-3 text-sm"><p class="font-semibold">Belum ada notifikasi</p><p class="meta">Pusat notifikasi lengkap belum tersedia di prototipe ini.</p></div>
+          <summary class="icon-button relative" aria-label="Notifikasi, 3 belum dibaca" title="Notifikasi"><i class="ph ph-bell icon" aria-hidden="true"></i><span class="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] leading-none font-bold text-brand-primary" aria-hidden="true" data-notif-count>3</span></summary>
+          <div class="menu-panel w-72" data-notif-panel><p class="px-3 py-2 text-sm font-semibold text-foreground">Notifikasi</p><a class="menu-item py-2" href="../mentorship/manage.html"><span><span class="block leading-5">Dimas Kertapati mengajukan mentoring</span><span class="meta block font-normal">2 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="../communities/manage.html"><span><span class="block leading-5">Ada permintaan bergabung di Data dan Analitik</span><span class="meta block font-normal">1 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="../events/proposal-detail.html?status=perbaikan"><span><span class="block leading-5">Pengajuan kegiatan Anda perlu diperbaiki</span><span class="meta block font-normal">30 November · Belum dibaca</span></span></a><a class="menu-item justify-center border-t border-border text-link" href="../notifications.html">Lihat semua notifikasi</a></div>
         </details>
         <details class="menu">
           <summary class="icon-button" aria-label="Menu akun Aditya Lazuardi"><span class="avatar size-9 bg-white text-xs text-brand-primary" aria-hidden="true">AL</span></summary>
           <div class="menu-panel">
-            <p class="px-3 py-2 text-sm font-semibold">Aditya Lazuardi<span class="meta block font-normal">Alumni terverifikasi</span></p>
-            <button type="button" class="menu-item border-t border-border" data-planned="Profil saya">Profil saya <span class="tag-soon">Segera</span></button>
-            <button type="button" class="menu-item" data-planned="Pengaturan">Pengaturan <span class="tag-soon">Segera</span></button>
+            <p class="px-3 py-2 text-sm font-semibold text-foreground">Aditya Lazuardi<span class="meta block font-normal">Alumni terverifikasi</span></p>
+            <a class="menu-item border-t border-border" href="../profile/index.html">Profil saya</a>
+            <a class="menu-item" href="../settings/account.html">Pengaturan</a>
             <a class="menu-item" href="../../public/home.html">Beranda publik</a>
             <a class="menu-item" href="../../auth/login.html">Keluar</a>
           </div>
@@ -207,16 +217,15 @@
       <div class="-ml-3.5 flex">
         <a class="top-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
         <a class="top-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span>Alumni</a>
-        <a class="top-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chat-circle-text"></i><i class="ph-fill ph-chat-circle-text"></i></span>Forum</a>
-        <button type="button" class="top-link" data-planned="Komunitas"><i class="ph ph-users-three icon" aria-hidden="true"></i>Komunitas <span class="soon">Segera</span></button>
-        <button type="button" class="top-link" data-planned="Kegiatan"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i>Kegiatan <span class="soon">Segera</span></button>
+        <a class="top-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span>Karier</a>
+        <a class="top-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span>Komunitas</a>
+        <a class="top-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span>Kegiatan</a>
         <details class="menu">
           <summary class="top-link"><i class="ph ph-squares-four icon" aria-hidden="true"></i>Lainnya <i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i></summary>
           <div class="menu-panel right-auto left-0">
-            <button type="button" class="menu-item" data-planned="Karier"><i class="ph ph-briefcase icon" aria-hidden="true"></i> Karier <span class="tag-soon">Segera</span></button>
-            <button type="button" class="menu-item" data-planned="Mentoring"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring <span class="tag-soon">Segera</span></button>
-            <button type="button" class="menu-item" data-planned="Berita dan pengumuman"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita <span class="tag-soon">Segera</span></button>
-            <button type="button" class="menu-item" data-planned="Tersimpan"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan <span class="tag-soon">Segera</span></button>
+            <a class="menu-item" href="../mentorship/index.html"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</a>
+            <a class="menu-item" href="../news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita</a>
+            <a class="menu-item" href="../saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
           </div>
         </details>
       </div>
@@ -224,73 +233,72 @@
   </nav>
 
   <main id="main" class="wrap py-4 md:py-6" tabindex="-1">
-    <a class="inline-flex min-h-11 items-center gap-2 text-sm text-link" href="index.html"><i class="ph ph-arrow-left icon icon-inline" aria-hidden="true"></i> Forum alumni</a>
+    <div class="mx-auto max-w-[900px]">
+      <a href="index.html" class="inline-flex min-h-11 items-center gap-2 text-sm text-link"><i class="ph ph-arrow-left icon icon-inline" aria-hidden="true"></i> Semua lowongan</a>
 
-    <div class="mt-2 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
-      <div class="min-w-0 space-y-5">
-        <article class="panel">
-          <header class="row border-b border-border">
-            <h1 class="page-title">Bagaimana mengukur keberhasilan dasbor operasional?</h1>
-            <div class="mt-3 flex items-center gap-3">
-              <span class="avatar" aria-hidden="true">NP</span>
-              <div><p class="text-sm font-semibold"><a href="../alumni/detail.html" class="title-link text-foreground">Nara Prabaswari</a></p><p class="meta">Analis Data <span aria-hidden="true">·</span> <time datetime="2026-12-02T09:15:00+07:00">2 Desember 2026, 09.15 WIB</time></p></div>
-            </div>
-          </header>
-          <div class="row max-w-[72ch] space-y-4">
-            <p>Tim gudang kami baru memakai dasbor untuk memantau selisih stok. Selama dua minggu pertama, saya hanya mencatat jumlah akses. Angka itu naik, tetapi saya belum tahu apakah dasbor membantu petugas menyelesaikan selisih lebih cepat.</p>
-            <p>Saya sedang mempertimbangkan waktu dari selisih pertama kali dicatat sampai tindak lanjutnya selesai. Metrik pendamping apa yang menurut Anda berguna? Saya tertarik dengan cara mengukurnya ketika volume pengiriman berubah setiap hari.</p>
-          </div>
-          <div class="flex flex-wrap gap-1 border-t border-border px-2 py-1 md:px-3" id="thread-actions" hidden>
-            <button type="button" class="button button-quiet aria-pressed:text-brand-text" id="appreciate" aria-pressed="false">
-              <span class="icon icon-inline icon-state" aria-hidden="true"><i class="ph ph-thumbs-up"></i><i class="ph-fill ph-thumbs-up"></i></span>
-              Apresiasi <span id="appreciation-count">3</span>
-            </button>
-            <button type="button" class="button button-quiet aria-pressed:text-brand-text" id="save" aria-pressed="false">
-              <span class="icon icon-inline icon-state" aria-hidden="true"><i class="ph ph-bookmark-simple"></i><i class="ph-fill ph-bookmark-simple"></i></span> Simpan
-            </button>
-            <button type="button" class="button button-quiet ml-auto" id="report"><i class="ph ph-flag icon icon-inline" aria-hidden="true"></i> Laporkan</button>
-          </div>
-          <p id="thread-feedback" role="status" class="meta px-4 pb-3 empty:hidden md:px-5"></p>
-        </article>
+      <section id="removed" class="panel row mt-2 py-10 text-center" hidden>
+        <h1 class="item-title">Lowongan tidak tersedia</h1>
+        <p class="mt-1">Lowongan ini sudah diturunkan oleh pengelola dan tidak bisa dibuka lagi.</p>
+        <p class="mt-4"><a class="button button-primary" href="index.html">Lihat lowongan lain</a></p>
+      </section>
 
-        <section class="panel" aria-labelledby="reply-heading">
-          <div class="panel-head"><h2 class="panel-title" id="reply-heading"><span id="reply-count">2</span> balasan</h2><span class="meta">Terlama lebih dulu</span></div>
-          <ol class="divide-y divide-border" id="replies">
-            <li class="row">
-              <article class="grid grid-cols-[40px_minmax(0,1fr)] gap-3">
-                <span class="avatar" aria-hidden="true">BR</span>
-                <div><h3 class="text-sm font-semibold">Bima Reksanata</h3><p class="meta"><time datetime="2026-12-02T11:40:00+07:00">2 Desember 2026, 11.40 WIB</time></p><p class="mt-2 max-w-[70ch]">Di tim kami, median waktu penyelesaian per giliran kerja lebih berguna daripada rata-rata harian. Saya juga mencatat persentase selisih yang ditemukan sebelum pengiriman agar tim melihat berapa banyak masalah yang tertangkap lebih awal.</p></div>
-              </article>
-            </li>
-            <li class="row">
-              <article class="grid grid-cols-[40px_minmax(0,1fr)] gap-3">
-                <span class="avatar" aria-hidden="true">LA</span>
-                <div><h3 class="text-sm font-semibold">Lintang Ayuningtyas</h3><p class="meta"><time datetime="2026-12-03T08:10:00+07:00">3 Desember 2026, 08.10 WIB</time></p><p class="mt-2 max-w-[70ch]">Coba kelompokkan hari dengan volume serupa. Tim kami membandingkan hari normal dengan hari normal dan membuat catatan terpisah untuk lonjakan pesanan.</p></div>
-              </article>
-            </li>
-          </ol>
-          <form id="reply-form" class="row border-t border-border bg-muted/50" hidden>
-            <label for="reply" class="label">Tulis balasan <span class="font-normal text-muted-foreground">(wajib)</span></label>
-            <textarea id="reply" class="field min-h-24 resize-y" rows="3" required maxlength="500" aria-describedby="reply-note reply-error"></textarea>
-            <p id="reply-error" class="mt-1 text-sm text-destructive" hidden>Tuliskan balasan sebelum mengirim.</p>
-            <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
-              <p id="reply-note" class="meta">Maksimal 500 karakter. Balasan contoh berlaku selama halaman terbuka.</p>
-              <button type="submit" class="button button-primary">Kirim balasan</button>
+      <div id="job">
+        <div class="mt-2 flex items-start gap-3">
+          <img class="org-logo" data-field="logo" src="../../assets/companies/lintas-reka.svg" width="48" height="48" alt="">
+          <div class="min-w-0">
+            <h1 class="page-title" data-field="title">Analis Data</h1>
+            <p class="text-sm text-foreground" data-field="org">Lintas Reka Logistik</p>
+          </div>
+        </div>
+
+        <div class="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <aside class="panel lg:col-start-2 lg:row-start-1" aria-labelledby="apply-title">
+            <div class="panel-head"><h2 id="apply-title" class="panel-title">Lamaran</h2></div>
+            <div class="row">
+              <p id="state"><span class="status bg-success-surface text-success"><i class="ph ph-check-circle" aria-hidden="true"></i> Masih dibuka</span></p>
+              <p id="state-note" class="mt-2 text-sm">Ditutup 31 Desember 2026, 27 hari lagi.</p>
+              <div id="apply" class="mt-3">
+                <a id="apply-link" class="button button-primary w-full" href="https://example.com/karier/analis-data" target="_blank" rel="noopener noreferrer">Lamar di situs eksternal <i class="ph ph-arrow-square-out icon icon-inline" aria-hidden="true"></i></a>
+                <p class="meta mt-2 wrap-anywhere">Membuka <span data-field="host" class="font-semibold text-foreground">example.com</span> di tab baru. IKASI tidak menerima atau menyimpan berkas lamaran.</p>
+              </div>
+              <div id="owner" class="mt-3 space-y-2" hidden>
+                <a class="button button-primary w-full" href="create.html?ubah=1">Ubah lowongan</a>
+                <button type="button" class="button button-outline w-full" id="close-job">Tandai sudah ditutup</button>
+              </div>
+              <button type="button" class="button button-outline mt-2 w-full" data-save aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-bookmark-simple"></i><i class="ph-fill ph-bookmark-simple"></i></span><span data-save-label>Simpan lowongan</span></button>
+              <dl class="mt-3 divide-y divide-border border-t border-border">
+              <div class="flex gap-3 py-2.5"><i class="ph ph-briefcase icon mt-0.5 text-muted-foreground" aria-hidden="true"></i><div><dt class="meta">Jenis pekerjaan</dt><dd class="text-sm text-foreground"><span data-field="kind">Penuh waktu</span></dd></div></div>
+              <div class="flex gap-3 py-2.5"><i class="ph ph-map-pin icon mt-0.5 text-muted-foreground" aria-hidden="true"></i><div><dt class="meta">Lokasi dan cara kerja</dt><dd class="text-sm text-foreground"><span data-field="place">Bandung · Hibrida</span></dd></div></div>
+              <div class="flex gap-3 py-2.5"><i class="ph ph-calendar-blank icon mt-0.5 text-muted-foreground" aria-hidden="true"></i><div><dt class="meta">Berlaku sampai</dt><dd class="text-sm text-foreground"><time data-field="closes" datetime="2026-12-31">31 Desember 2026</time></dd></div></div>
+              </dl>
             </div>
-            <p id="reply-feedback" role="status" class="meta mt-2 empty:hidden"></p>
-          </form>
-        </section>
+          </aside>
+
+          <article class="panel lg:col-start-1 lg:row-start-1" aria-labelledby="about-title">
+            <div class="row">
+              <h2 id="about-title" class="item-title">Deskripsi pekerjaan</h2>
+              <div data-field="description" class="rich mt-2">
+                <p>Anda akan membantu tim operasional memahami selisih stok dan keterlambatan pengiriman lewat laporan yang bisa ditindaklanjuti setiap giliran kerja.</p>
+                <p><strong>Tanggung jawab</strong></p>
+                <ul><li>Menyusun definisi metrik bersama tim gudang</li><li>Merawat dasbor harian</li><li>Menelusuri data yang tidak sesuai</li></ul>
+                <p><strong>Kualifikasi</strong></p>
+                <ul><li>Terbiasa menulis kueri SQL</li><li>Mampu menjelaskan temuan kepada orang nonteknis</li><li>Pengalaman minimal satu tahun mengolah data operasional</li></ul>
+              </div>
+            </div>
+            <div class="row flex items-center gap-3 border-t border-border">
+              <span class="avatar" aria-hidden="true" data-field="sharer-initials">NP</span>
+              <div>
+                <p class="meta">Dibagikan oleh</p>
+                <p class="text-sm font-semibold text-foreground"><a id="sharer" href="../alumni/detail.html" class="title-link">Nara Prabaswari</a></p>
+                <p class="meta"><time data-field="posted" datetime="2026-12-01">1 Desember 2026</time></p>
+              </div>
+            </div>
+            <div class="border-t border-border px-4 py-1 md:px-5" id="report-row">
+              <button type="button" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground" id="report"><i class="ph ph-flag icon icon-inline" aria-hidden="true"></i> Laporkan lowongan</button>
+            </div>
+          </article>
+        </div>
       </div>
-
-      <aside class="panel" aria-labelledby="about-thread">
-        <div class="panel-head"><h2 id="about-thread" class="panel-title">Tentang diskusi</h2></div>
-        <dl class="divide-y divide-border text-sm">
-          <div class="flex justify-between gap-3 px-4 py-3 md:px-5"><dt class="text-muted-foreground">Kategori</dt><dd class="font-semibold">Analisis Data</dd></div>
-          <div class="flex justify-between gap-3 px-4 py-3 md:px-5"><dt class="text-muted-foreground">Dimulai</dt><dd class="font-semibold">2 Desember 2026</dd></div>
-          <div class="flex justify-between gap-3 px-4 py-3 md:px-5"><dt class="text-muted-foreground">Topik</dt><dd class="text-right font-semibold">Dasbor operasional, Pergudangan</dd></div>
-          <div class="flex justify-between gap-3 px-4 py-3 md:px-5"><dt class="text-muted-foreground">Akses</dt><dd class="font-semibold">Hanya anggota</dd></div>
-        </dl>
-      </aside>
     </div>
   </main>
 
@@ -304,36 +312,45 @@
   <nav aria-label="Navigasi bawah anggota" class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
     <a class="bottom-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
     <a class="bottom-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span>Alumni</a>
-    <a class="bottom-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chat-circle-text"></i><i class="ph-fill ph-chat-circle-text"></i></span>Forum</a>
-    <button type="button" class="bottom-link" data-planned="Komunitas"><i class="ph ph-users-three icon" aria-hidden="true"></i>Komunitas <span class="text-[10px] leading-3 font-normal">Segera</span></button>
+    <a class="bottom-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span>Karier</a>
+    <a class="bottom-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span>Komunitas</a>
     <button type="button" class="bottom-link" data-open-sheet="more-sheet" aria-haspopup="dialog"><i class="ph ph-dots-three icon" aria-hidden="true"></i>Lainnya</button>
   </nav>
 
   <dialog id="more-sheet" aria-labelledby="more-title" class="m-0 mt-auto w-full max-w-none rounded-t-lg border-t border-border bg-popover p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-popover-foreground backdrop:bg-scrim/55">
     <form method="dialog" class="flex items-center justify-between pl-3">
-      <h2 id="more-title" class="panel-title">Menu lainnya</h2>
+      <h2 id="more-title" class="item-title">Menu lainnya</h2>
       <button class="button button-quiet">Tutup</button>
     </form>
-    <button type="button" class="menu-item" data-planned="Kegiatan"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i> Kegiatan <span class="tag-soon">Segera</span></button>
-    <button type="button" class="menu-item" data-planned="Karier"><i class="ph ph-briefcase icon" aria-hidden="true"></i> Karier <span class="tag-soon">Segera</span></button>
-    <button type="button" class="menu-item" data-planned="Mentoring"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring <span class="tag-soon">Segera</span></button>
-    <button type="button" class="menu-item" data-planned="Berita dan pengumuman"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita <span class="tag-soon">Segera</span></button>
-    <button type="button" class="menu-item" data-planned="Tersimpan"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan <span class="tag-soon">Segera</span></button>
+    <a class="menu-item" href="../events/index.html"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i> Kegiatan</a>
+    <a class="menu-item" href="../mentorship/index.html"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</a>
+    <a class="menu-item" href="../news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita</a>
+    <a class="menu-item" href="../saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
     <a class="menu-item border-t border-border" href="../../public/home.html"><i class="ph ph-globe icon" aria-hidden="true"></i> Beranda publik</a>
   </dialog>
 
-  <dialog id="report-dialog" aria-labelledby="report-title" class="m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55">
+  <dialog id="report-dialog" class="dialog" aria-labelledby="report-title">
     <form method="dialog">
-      <h2 class="text-lg font-semibold" id="report-title">Laporkan diskusi</h2>
-      <p class="mt-1 text-sm text-muted-foreground">Pilihan ini mensimulasikan laporan kepada moderator.</p>
+      <h2 class="text-lg font-semibold" id="report-title">Laporkan lowongan</h2>
+      <p class="mt-1 text-sm">Pilihan ini mensimulasikan laporan kepada moderator.</p>
       <label class="label mt-4" for="report-reason">Alasan laporan</label>
       <div class="select-field">
-        <select class="field" id="report-reason"><option>Spam atau promosi berulang</option><option>Pelanggaran privasi</option><option>Bahasa tidak pantas</option></select>
+        <select class="field" id="report-reason"><option>Diduga penipuan atau meminta biaya</option><option>Tautan lamaran rusak atau mencurigakan</option><option>Lowongan sudah tidak tersedia</option><option>Informasi menyesatkan</option></select>
         <i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i>
       </div>
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
         <button type="submit" value="report" class="button button-primary">Kirim laporan contoh</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="close-dialog" class="dialog" aria-labelledby="close-title">
+    <form method="dialog">
+      <h2 class="text-lg font-semibold" id="close-title">Tutup lowongan ini?</h2>
+      <p class="mt-1 text-sm">Lowongan tidak lagi muncul di daftar dan tombol lamar disembunyikan.</p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
+        <button type="submit" value="close" class="button button-primary">Tutup lowongan</button>
       </div>
     </form>
   </dialog>
@@ -376,14 +393,17 @@
     // TODO: give every data-planned control a real destination once its page exists.
     const toast = document.querySelector('#toast');
     let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    }
     document.addEventListener('click', (event) => {
       const planned = event.target.closest('[data-planned]');
       if (planned) {
         document.querySelectorAll('details.menu[open]').forEach((menu) => { menu.open = false; });
         planned.closest('dialog')?.close();
-        toast.textContent = planned.dataset.planned + ' belum tersedia di prototipe ini.';
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+        showToast(planned.dataset.planned + ' belum tersedia di prototipe ini.');
       }
     });
     document.querySelectorAll('[data-open-sheet]').forEach((trigger) => {
@@ -402,80 +422,71 @@
     });
   </script>
   <script>
-    const feedback = document.querySelector('#thread-feedback');
-    const appreciate = document.querySelector('#appreciate');
-    const save = document.querySelector('#save');
-    const report = document.querySelector('#report');
-    const dialog = document.querySelector('#report-dialog');
-    const replyForm = document.querySelector('#reply-form');
-    const reply = document.querySelector('#reply');
-    const replyError = document.querySelector('#reply-error');
-    const replies = document.querySelector('#replies');
+    const variant = new URLSearchParams(location.search).get('lihat');
+    const field = (name) => document.querySelector(`[data-field="${name}"]`);
+    const applyBox = document.querySelector('#apply');
 
-    appreciate.addEventListener('click', () => {
-      const selected = appreciate.getAttribute('aria-pressed') !== 'true';
-      appreciate.setAttribute('aria-pressed', selected);
-      document.querySelector('#appreciation-count').textContent = selected ? '4' : '3';
-      feedback.textContent = selected ? 'Apresiasi contoh ditambahkan.' : 'Apresiasi contoh dibatalkan.';
-    });
-    save.addEventListener('click', () => {
-      const selected = save.getAttribute('aria-pressed') !== 'true';
-      save.setAttribute('aria-pressed', selected);
-      feedback.textContent = selected ? 'Diskusi ditandai tersimpan selama pratinjau.' : 'Tanda simpan dihapus.';
-    });
-    report.addEventListener('click', () => {
-      dialog.returnValue = '';
-      dialog.showModal();
-    });
-    dialog.addEventListener('close', () => {
-      if (dialog.returnValue === 'report') feedback.textContent = 'Simulasi laporan selesai.';
-      report.focus();
-    });
+    function markClosed(note) {
+      document.querySelector('#state').innerHTML = '<span class="status bg-muted text-muted-foreground"><i class="ph ph-flag-checkered" aria-hidden="true"></i> Kedaluwarsa</span>';
+      document.querySelector('#state-note').textContent = note;
+      applyBox.remove();
+    }
 
-    replyForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const message = reply.value.trim();
-      if (!message) {
-        reply.setAttribute('aria-invalid', 'true');
-        replyError.hidden = false;
-        reply.focus();
-        return;
-      }
-      const item = document.createElement('li');
-      item.className = 'row';
-      const article = document.createElement('article');
-      article.className = 'grid grid-cols-[40px_minmax(0,1fr)] gap-3';
-      const avatar = document.createElement('span');
-      avatar.className = 'avatar';
-      avatar.setAttribute('aria-hidden', 'true');
-      avatar.textContent = 'AL';
-      const body = document.createElement('div');
-      const heading = document.createElement('h3');
-      const timestamp = document.createElement('p');
-      const paragraph = document.createElement('p');
-      heading.className = 'text-sm font-semibold';
-      heading.textContent = 'Aditya Lazuardi';
-      timestamp.className = 'meta';
-      timestamp.textContent = 'Baru saja · Balasan contoh';
-      paragraph.className = 'mt-2 max-w-[70ch] whitespace-pre-wrap wrap-anywhere';
-      paragraph.textContent = message;
-      body.append(heading, timestamp, paragraph);
-      article.append(avatar, body);
-      item.append(article);
-      replies.append(item);
-      document.querySelector('#reply-count').textContent = replies.children.length;
-      reply.value = '';
-      reply.focus();
-      document.querySelector('#reply-feedback').textContent = 'Balasan contoh ditambahkan. Jumlah balasan: ' + replies.children.length + '.';
-    });
-    replyForm.addEventListener('input', () => {
-      reply.removeAttribute('aria-invalid');
-      replyError.hidden = true;
-      document.querySelector('#reply-feedback').textContent = '';
+    if (variant === 'dihapus') {
+      document.querySelector('#job').remove();
+      document.querySelector('#removed').hidden = false;
+      document.title = 'Lowongan tidak tersedia | IKASI Universitas Widyatama';
+    } else if (variant === 'kedaluwarsa') {
+      field('closes').textContent = '30 November 2026';
+      field('closes').setAttribute('datetime', '2026-11-30');
+      field('posted').textContent = '2 November 2026';
+      field('posted').setAttribute('datetime', '2026-11-02');
+      markClosed('Ditutup 30 November 2026. Lamaran tidak lagi diterima lewat halaman ini.');
+    } else if (variant === 'milik') {
+      document.title = 'Staf Dukungan Aplikasi | IKASI Universitas Widyatama';
+      field('logo').src = '../../assets/companies/sagara.svg';
+      field('title').textContent = 'Staf Dukungan Aplikasi';
+      field('org').textContent = 'Sagara Layanan Informatika';
+      field('place').textContent = 'Bandung · Di kantor';
+      field('closes').textContent = '18 Desember 2026';
+      field('closes').setAttribute('datetime', '2026-12-18');
+      field('posted').textContent = '18 November 2026';
+      field('posted').setAttribute('datetime', '2026-11-18');
+      field('description').innerHTML = '<p>Membantu pengguna internal saat aplikasi operasional bermasalah, mencatat laporan, dan meneruskannya ke tim pengembang dengan langkah reproduksi yang jelas.</p><p><strong>Kualifikasi</strong></p><ul><li>Sabar menjelaskan</li><li>Teliti mencatat</li><li>Memahami dasar basis data</li></ul>';
+      field('sharer-initials').textContent = 'AL';
+      document.querySelector('#sharer').replaceWith('Anda (Aditya Lazuardi)');
+      document.querySelector('#apply-title').textContent = 'Lowongan Anda';
+      document.querySelector('#state').innerHTML = '<span class="status bg-success-surface text-success"><i class="ph ph-check-circle" aria-hidden="true"></i> Tayang</span>';
+      document.querySelector('#state-note').textContent = 'Ditutup 18 Desember 2026, 14 hari lagi.';
+      applyBox.remove();
+      document.querySelector('#owner').hidden = false;
+      document.querySelector('[data-save]').remove();
+      document.querySelector('#report-row').remove();
+    }
+
+    const save = document.querySelector('[data-save]');
+    save?.addEventListener('click', () => {
+      const saved = save.getAttribute('aria-pressed') !== 'true';
+      save.setAttribute('aria-pressed', saved);
+      save.querySelector('[data-save-label]').textContent = saved ? 'Tersimpan' : 'Simpan lowongan';
+      showToast(saved ? 'Lowongan disimpan (simulasi).' : 'Lowongan dihapus dari tersimpan (simulasi).');
     });
 
-    document.querySelector('#thread-actions').hidden = false;
-    replyForm.hidden = false;
+    const reportDialog = document.querySelector('#report-dialog');
+    document.querySelector('#report')?.addEventListener('click', () => { reportDialog.returnValue = ''; reportDialog.showModal(); });
+    reportDialog.addEventListener('close', () => {
+      if (reportDialog.returnValue === 'report') showToast('Laporan contoh dikirim ke moderator. Tidak ada data yang terkirim.');
+    });
+
+    const closeDialog = document.querySelector('#close-dialog');
+    document.querySelector('#close-job')?.addEventListener('click', () => { closeDialog.returnValue = ''; closeDialog.showModal(); });
+    closeDialog.addEventListener('close', () => {
+      if (closeDialog.returnValue !== 'close') return;
+      markClosed('Anda menutup lowongan ini.');
+      document.querySelector('#owner').remove();
+      showToast('Lowongan ditutup (simulasi).');
+      document.querySelector('#main').focus();
+    });
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>Beranda | IKASI Universitas Widyatama</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,39 +11,37 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
   <style>
-    /* One hover transition, and the brand surface of the header, navigation and hero. */
+    /* One hover transition, and the brand surfaces. The header has no pattern. */
     a, button, summary, input, select, textarea, tr {
       transition-property: color, background-color, border-color, box-shadow, opacity;
       transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
     }
-    .app-header, .app-nav, .hero {
-      --dark-end: #222327;
-      --arc: light-dark(rgb(255 255 255 / 0.08), transparent);
-      --gradient: linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, var(--dark-end)));
-      background-color: light-dark(#26166c, #222327);
+    .band, .site-footer { background-color: #26166c; background-image: linear-gradient(90deg, #25156b, #263770); }
+    .app-header { background: transparent; }
+    .app-header::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #25156b, #263770);
+      transition: opacity 160ms cubic-bezier(0.2, 0, 0, 1);
     }
-    .app-header, .app-nav {
-      --arc-x: calc(100% - 232px); --arc-y: 100%;
-      background-image: radial-gradient(circle at var(--arc-x) var(--arc-y), transparent 43px, var(--arc) 44px 45px, transparent 46px 77px, var(--arc) 78px 79px, transparent 80px 111px, var(--arc) 112px 113px, transparent 114px 145px, var(--arc) 146px 147px, transparent 148px 179px, var(--arc) 180px 181px, transparent 182px), var(--gradient);
-      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    .app-header.is-top::before { opacity: 0; }
+    .band {
+      background-image: radial-gradient(circle at 82% 100%, transparent 79px, rgb(255 255 255 / 0.08) 80px 81px, transparent 82px 139px, rgb(255 255 255 / 0.08) 140px 141px, transparent 142px), linear-gradient(90deg, #25156b, #263770);
     }
-    .app-nav { --arc-y: 0px; }
-    @media (max-width: 767px) { .app-header, .app-nav { --arc-x: 100%; } }
-    .hero {
-      --dark-end: #272a3d;
-      --arc: light-dark(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.05));
-      background-image: radial-gradient(circle at 62% 100%, transparent 79px, var(--arc) 80px 81px, transparent 82px 139px, var(--arc) 140px 141px, transparent 142px 199px, var(--arc) 200px 201px, transparent 202px 259px, var(--arc) 260px 261px, transparent 262px 319px, var(--arc) 320px 321px, transparent 322px), var(--gradient);
+    /* the first section of each page runs underneath the header */
+    .page-top { padding-top: 5rem; }
+    @media (min-width: 1024px) { .page-top { padding-top: 5.5rem; } }
+    .hero { min-height: clamp(640px, 100svh, 900px); background-color: #25156b; }
+    .hero-shade {
+      background-image: linear-gradient(rgb(37 21 107 / 0.55), transparent 180px),
+        linear-gradient(90deg, rgb(37 21 107 / 0.95) 0%, rgb(37 21 107 / 0.85) 45%, rgb(38 55 112 / 0.62) 100%);
+    }
+    @media (max-width: 767px) {
+      .hero-shade { background-image: linear-gradient(rgb(37 21 107 / 0.9), rgb(38 55 112 / 0.86)); }
     }
   </style>
+  <noscript><style>.app-header.is-top::before { opacity: 1; }</style></noscript>
   <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
-  <script>
-    const requestedTheme = new URLSearchParams(location.search).get('tema');
-    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
-  </script>
   <style>
-    :root { color-scheme: light dark; }
-    :root[data-theme="terang"] { color-scheme: light; }
-    :root[data-theme="gelap"] { color-scheme: dark; }
+    :root { color-scheme: light; }
   </style>
   <style type="text/tailwindcss">
     @theme {
@@ -109,22 +107,13 @@
       .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
       .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
       .app-header { @apply relative z-40 bg-header text-white; }
-      .app-nav { @apply sticky top-0 z-30 border-t border-white/12 bg-header text-white; }
       .app-header :focus-visible, .app-nav :focus-visible { outline-color: #fff; }
       .app-header .menu-panel :focus-visible { outline-color: var(--color-ring); }
-      .masthead { @apply flex h-16 items-center gap-2 lg:h-22; }
       .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
       .brand img { @apply h-auto w-28 lg:w-40; }
-      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block lg:text-[15px] lg:leading-5; }
-      .top-link { @apply flex h-14 items-center gap-2 px-3.5 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
-      .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
-      .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
-      .top-link:focus-visible { outline-offset: -4px; }
       .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
       .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
       .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
-      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/35 px-4 text-sm font-semibold hover:border-white/60 hover:bg-white/10 active:bg-white/20; }
-      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
       .menu { @apply relative; }
       .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
       .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
@@ -141,6 +130,7 @@
       :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
       .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
       .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
       .panel-title { @apply text-base leading-6 font-semibold; }
       .row { @apply px-4 py-4 md:px-5; }
       .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
@@ -173,159 +163,334 @@
       .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
       .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
       .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+      .app-header { @apply fixed inset-x-0 top-0; }
+      .topbar { @apply flex h-20 items-center gap-2 lg:grid lg:h-22 lg:grid-cols-[1fr_auto_1fr] lg:gap-4; }
+      .nav-link { @apply flex min-h-11 items-center rounded-sm px-3 text-sm font-medium whitespace-nowrap text-white/85 hover:bg-white/10 hover:text-white active:bg-white/20; }
+      .nav-link[aria-current] { @apply font-semibold text-[#ffb066] hover:text-[#ffb066]; }
+      .menu-panel .side-link[aria-current] { box-shadow: none; }
+      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/45 px-5 text-sm font-semibold hover:border-white/70 hover:bg-white/10 active:bg-white/20; }
+      [id] { scroll-margin-top: 6.5rem; }
+      .on-brand { @apply text-white; }
+      .on-brand h1, .on-brand h2, .on-brand h3 { @apply text-white; }
+      .on-brand :focus-visible { outline-color: #fff; }
+      .button-light { @apply bg-white text-brand-primary hover:bg-white/90 active:bg-white/80; }
+      .button-ghost { @apply border border-white/45 text-white hover:border-white/70 hover:bg-white/10 active:bg-white/20; }
+      .button-large { @apply min-h-12 px-5 text-[15px]; }
+      .section { @apply py-12 md:py-20; }
+      .section-title { @apply text-[24px] leading-8 font-bold tracking-[-0.02em] md:text-[32px] md:leading-10; }
+      .section-intro { @apply mt-2 max-w-[60ch] text-base leading-7; }
+      .section-head { @apply mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2; }
+      .more-link { @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-text hover:text-brand-text-hover; }
+      .card-link { @apply relative flex flex-col overflow-hidden rounded-lg border border-border bg-card hover:border-input; }
+      .stretch { @apply after:absolute after:inset-0; }
+      .tag { @apply inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 text-xs leading-5 font-semibold text-foreground; }
+      .logo-tile { @apply grid size-12 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white text-sm font-semibold text-brand-primary; }
+      .logo-tile img { @apply size-10 object-contain; }
+      .kicker { @apply text-[13px] leading-5 font-semibold text-accent-foreground; }
+      .rich { @apply max-w-[68ch] space-y-4; }
+      .rich h2 { @apply pt-4 text-xl leading-7 font-semibold; }
+      .rich h3 { @apply pt-2 text-base leading-6 font-semibold; }
+      .rich ul { @apply list-disc space-y-1 pl-5; }
+      .rich ol { @apply list-decimal space-y-1 pl-5; }
+      .rich a { @apply font-semibold text-brand-text; }
+      .tab { @apply inline-flex min-h-11 items-center gap-2 px-4 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border; }
+      .tab[aria-pressed="true"] { @apply text-foreground; box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .tab:focus-visible { outline-offset: -4px; }
+      .footer-link { @apply inline-flex min-h-11 min-w-11 items-center text-sm text-header-muted hover:text-white; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
-  <header class="app-header max-md:sticky max-md:top-0">
-    <div class="wrap masthead">
-      <a class="brand" href="home.html">
+  <header class="app-header is-top z-40 text-white">
+    <div class="wrap topbar">
+      <a class="brand lg:justify-self-start" href="home.html">
         <img src="../assets/widyatama-logo-white.png" width="1810" height="552" alt="IKASI Universitas Widyatama">
-        <span class="brand-context">Alumni<br>Sistem Informasi</span>
       </a>
-      <div class="ml-auto flex items-center gap-1 sm:gap-2">
-        <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
-          <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
-        </button>
-        <details class="menu md:hidden">
+      <nav aria-label="Navigasi publik" class="hidden lg:flex">
+        <a class="nav-link" href="home.html" aria-current="page">Beranda</a>
+        <a class="nav-link" href="about.html">Tentang Kami</a>
+        <a class="nav-link" href="events.html">Kegiatan</a>
+        <a class="nav-link" href="careers.html">Lowongan</a>
+        <a class="nav-link" href="news.html">Berita</a>
+      </nav>
+      <div class="ml-auto flex items-center gap-1 sm:gap-2 lg:ml-0 lg:justify-self-end">
+        <a class="header-button" href="../auth/login.html">Masuk</a>
+        <details class="menu lg:hidden">
           <summary class="icon-button" aria-label="Menu situs"><i class="ph ph-list icon" aria-hidden="true"></i></summary>
-          <nav aria-label="Menu publik" class="menu-panel w-52">
-            <a class="menu-item" href="home.html" aria-current="page">Beranda</a>
-            <a class="menu-item" href="#tentang">Tentang Kami</a>
-            <a class="menu-item" href="#kegiatan">Kegiatan</a>
-            <a class="menu-item" href="#berita">Berita</a>
+          <nav aria-label="Menu publik" class="menu-panel w-56">
+            <a class="side-link" href="home.html" aria-current="page">Beranda</a>
+            <a class="side-link" href="about.html">Tentang Kami</a>
+            <a class="side-link" href="events.html">Kegiatan</a>
+            <a class="side-link" href="careers.html">Lowongan</a>
+            <a class="side-link" href="news.html">Berita</a>
+            <a class="side-link" href="help.html">Bantuan</a>
           </nav>
         </details>
-        <a class="header-button" href="../auth/login.html">Masuk</a>
       </div>
     </div>
   </header>
-  <nav aria-label="Navigasi publik" class="app-nav hidden md:block">
-    <div class="wrap">
-      <div class="-ml-3.5 flex">
-        <a class="top-link" href="home.html" aria-current="page"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
-        <a class="top-link" href="#tentang"><i class="ph ph-info icon" aria-hidden="true"></i>Tentang Kami</a>
-        <a class="top-link" href="#kegiatan"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i>Kegiatan</a>
-        <a class="top-link" href="#berita"><i class="ph ph-newspaper icon" aria-hidden="true"></i>Berita</a>
-      </div>
-    </div>
-  </nav>
 
   <main id="main" tabindex="-1">
-    <section class="hero bg-header text-white" aria-labelledby="hero-title">
-      <div class="wrap grid gap-8 pt-8 pb-10 md:pt-12 md:pb-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-14">
-        <div>
-          <h1 id="hero-title" class="max-w-[22ch] text-[30px] leading-[38px] font-bold tracking-[-0.03em] text-white md:text-[40px] md:leading-[48px]">Ikatan Alumni Sistem Informasi Universitas Widyatama</h1>
-          <p class="mt-4 max-w-[56ch] text-base leading-7 text-header-muted">Ruang bagi lulusan Sistem Informasi untuk saling menemukan, bertukar pengalaman kerja, dan menyusun kegiatan bersama.</p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a class="button bg-white text-brand-primary hover:bg-white/90 active:bg-white/80 focus-visible:outline-white" href="../auth/login.html">Masuk ke ruang anggota</a>
-            <a class="button border border-white/35 hover:border-white/60 hover:bg-white/10 active:bg-white/20 focus-visible:outline-white" href="#bergabung">Cara bergabung</a>
-          </div>
+    <section class="hero page-top relative isolate flex flex-col overflow-hidden text-white on-brand" aria-labelledby="hero-title">
+      <!-- TODO: ganti dengan foto kegiatan alumni, minimal 2400 x 1350 (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+      <img src="../assets/communities/cohort-2017.webp" width="1200" height="480" alt="" class="absolute inset-0 -z-20 size-full object-cover" fetchpriority="high">
+      <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true"></div>
+      <div class="wrap flex flex-1 flex-col justify-center py-14 md:py-20">
+        <h1 id="hero-title" class="text-[clamp(26px,8.4vw,56px)] leading-[1.14] font-bold tracking-[-0.035em]"><span class="block">Ikatan Alumni</span> <span class="block">Sistem Informasi</span> <span class="block">Universitas Widyatama</span></h1>
+        <p class="mt-5 max-w-[54ch] text-base leading-7 text-header-muted md:text-lg md:leading-8">Wadah bagi lulusan Sistem Informasi untuk tetap terhubung: berbagi pengalaman kerja, membuka peluang, dan menyusun kegiatan bersama.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="button button-large button-light" href="#bergabung">Cara bergabung</a>
+          <a class="button button-large button-ghost" href="about.html">Tentang IKASI</a>
         </div>
-
-        <section id="kegiatan" aria-labelledby="event-title" class="panel">
-          <div class="panel-head">
-            <h2 id="event-title" class="panel-title">Kegiatan mendatang</h2>
-            <span class="meta">Jadwal contoh</span>
-          </div>
-          <ul class="divide-y divide-border">
-            <li class="row flex items-start gap-4">
-              <time datetime="2026-12-12T09:30:00+07:00" class="date-tile"><span class="block text-lg leading-6 font-bold text-foreground">12</span><span class="block text-xs font-semibold text-accent-foreground">Des</span></time>
-              <div><h3 class="item-title">Klinik portofolio analis data</h3><p class="meta mt-0.5">Sabtu, 09.30 WIB <span aria-hidden="true">·</span> Bandung</p></div>
-            </li>
-            <li class="row flex items-start gap-4">
-              <time datetime="2026-12-19T10:00:00+07:00" class="date-tile"><span class="block text-lg leading-6 font-bold text-foreground">19</span><span class="block text-xs font-semibold text-accent-foreground">Des</span></time>
-              <div><h3 class="item-title">Temu alumni lintas angkatan</h3><p class="meta mt-0.5">Sabtu, 10.00 WIB <span aria-hidden="true">·</span> Bandung</p></div>
-            </li>
-          </ul>
-        </section>
+      </div>
+      <div class="wrap pb-8">
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/25 pt-6 md:grid-cols-4">
+            <div class="flex flex-col-reverse justify-end"><dt class="text-sm text-header-muted">alumni terverifikasi</dt><dd class="font-heading text-[26px] leading-8 font-bold tabular-nums md:text-[32px] md:leading-10">124</dd></div>
+            <div class="flex flex-col-reverse justify-end"><dt class="text-sm text-header-muted">angkatan terwakili</dt><dd class="font-heading text-[26px] leading-8 font-bold tabular-nums md:text-[32px] md:leading-10">2014–2023</dd></div>
+            <div class="flex flex-col-reverse justify-end"><dt class="text-sm text-header-muted">komunitas aktif</dt><dd class="font-heading text-[26px] leading-8 font-bold tabular-nums md:text-[32px] md:leading-10">4</dd></div>
+            <div class="flex flex-col-reverse justify-end"><dt class="text-sm text-header-muted">kegiatan sejak September</dt><dd class="font-heading text-[26px] leading-8 font-bold tabular-nums md:text-[32px] md:leading-10">4</dd></div>
+        </dl>
+        <p class="mt-3 text-[13px] leading-5 text-header-muted">Angka contoh per 3 Desember 2026.</p>
       </div>
     </section>
 
-    <div class="wrap grid items-start gap-5 py-6 md:py-8 lg:grid-cols-[minmax(0,1fr)_400px]">
-      <div class="space-y-5">
-        <section id="berita" aria-labelledby="news-title" class="panel">
-          <div class="panel-head"><h2 id="news-title" class="panel-title">Berita dan cerita alumni</h2></div>
-          <article class="row grid gap-4 sm:grid-cols-[220px_minmax(0,1fr)]">
-            <!-- TODO: ganti dengan <img> foto asli peninjauan stok, 1200 x 800 -->
-            <div class="photo-slot aspect-[3/2]"><i class="ph ph-image icon" aria-hidden="true"></i><span>Foto cerita alumni<br>1200 × 800</span></div>
-            <div>
-              <p class="text-[13px] leading-5 font-semibold text-accent-foreground">Cerita alumni</p>
-              <h3 class="mt-1 text-lg leading-[26px] font-semibold"><a href="article-detail.html" class="title-link">Membuat data berguna di lantai gudang</a></h3>
-              <p class="mt-1 text-muted-foreground">Dari mencatat selisih stok hingga menyusun dasbor harian, Nara Prabaswari belajar mengawali analisis dengan mendengar tim operasional.</p>
-              <p class="meta mt-2">Redaksi IKASI <span aria-hidden="true">·</span> <time datetime="2026-11-26">26 November 2026</time></p>
-            </div>
-          </article>
-        </section>
-
-        <section id="tentang" aria-labelledby="about-title" class="panel">
-          <div class="panel-head"><h2 id="about-title" class="panel-title">Tentang Kami</h2></div>
-          <div class="row">
-            <p class="max-w-[68ch]">IKASI mewadahi lulusan Sistem Informasi Universitas Widyatama. Keanggotaan diverifikasi oleh pengelola program studi sebelum seseorang dapat masuk ke ruang anggota.</p>
-          </div>
-          <dl class="divide-y divide-border border-t border-border">
-            <div class="row grid gap-1 sm:grid-cols-[160px_minmax(0,1fr)]"><dt class="font-semibold text-foreground">Direktori alumni</dt><dd>Cari rekan berdasarkan angkatan, pekerjaan, dan keahlian yang mereka bagikan.</dd></div>
-            <div class="row grid gap-1 sm:grid-cols-[160px_minmax(0,1fr)]"><dt class="font-semibold text-foreground">Forum</dt><dd>Tanyakan hal teknis dan bagikan praktik kerja bersama sesama alumni.</dd></div>
-            <div class="row grid gap-1 sm:grid-cols-[160px_minmax(0,1fr)]"><dt class="font-semibold text-foreground">Kegiatan</dt><dd>Usulkan pertemuan, lalu pengurus meninjaunya sebelum dipublikasikan.</dd></div>
-          </dl>
-        </section>
-      </div>
-
-      <section id="bergabung" aria-labelledby="join-title" class="panel">
-        <div class="panel-head"><h2 id="join-title" class="panel-title">Cara menjadi anggota</h2></div>
-        <ol class="row list-decimal space-y-3 pl-9 marker:font-semibold marker:text-brand-text md:pl-10">
-          <li><strong class="font-semibold">Daftar</strong> dan verifikasi alamat email.</li>
-          <li><strong class="font-semibold">Ajukan identitas akademik</strong>: nama, program studi, angkatan, dan tahun lulus.</li>
-          <li><strong class="font-semibold">Pengelola meninjau</strong> pengajuan secara manual dan dapat meminta perbaikan.</li>
-          <li><strong class="font-semibold">Masuk ke ruang anggota</strong> setelah pengajuan disetujui.</li>
-        </ol>
-        <div class="row border-t border-border">
-          <button type="button" class="button button-primary w-full" data-planned="Pendaftaran alumni">Daftar sebagai alumni (segera)</button>
-          <p class="meta mt-2 text-center">Sudah punya akun? <a class="inline-flex min-h-11 min-w-11 items-center justify-center text-link" href="../auth/login.html">Masuk</a></p>
+    <section class="section bg-card" aria-labelledby="profile-title">
+      <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 id="profile-title" class="section-title">Mengenal IKASI</h2>
+          <p class="mt-4 text-base leading-7">IKASI mewadahi lulusan Program Studi Sistem Informasi Universitas Widyatama dari berbagai angkatan. Anggotanya bekerja di bidang analisis data, pengembangan produk, pengujian, konsultasi sistem, dan lainnya.</p>
+          <p class="mt-3 text-base leading-7">Informasi di halaman ini terbuka untuk siapa saja. Direktori, diskusi, dan komunitas hanya bisa dibuka alumni yang sudah diverifikasi.</p>
+          <a class="more-link mt-3" href="about.html">Profil, visi, dan pengurus <i class="ph ph-arrow-right icon icon-inline" aria-hidden="true"></i></a>
         </div>
-      </section>
-    </div>
+        <dl class="divide-y divide-border">
+            <div class="py-4 first:pt-0 last:pb-0"><dt class="text-base font-semibold text-foreground">Direktori alumni</dt><dd class="mt-1">Temukan rekan lewat angkatan, pekerjaan, dan keahlian yang mereka bagikan.</dd></div>
+            <div class="py-4 first:pt-0 last:pb-0"><dt class="text-base font-semibold text-foreground">Diskusi dan komunitas</dt><dd class="mt-1">Bertanya soal pekerjaan dan berkumpul dalam komunitas sesuai minat.</dd></div>
+            <div class="py-4 first:pt-0 last:pb-0"><dt class="text-base font-semibold text-foreground">Kegiatan</dt><dd class="mt-1">Ikuti temu alumni dan lokakarya, atau usulkan kegiatan sendiri.</dd></div>
+            <div class="py-4 first:pt-0 last:pb-0"><dt class="text-base font-semibold text-foreground">Lowongan dan mentoring</dt><dd class="mt-1">Bagikan peluang kerja dan minta pendampingan dari alumni yang bersedia.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="events-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="events-title" class="section-title">Kegiatan mendatang</h2>
+            <p class="section-intro">Pertemuan dan sesi berbagi yang terbuka untuk dilihat publik.</p>
+          </div>
+          <a class="more-link" href="events.html">Semua kegiatan <i class="ph ph-arrow-right icon icon-inline" aria-hidden="true"></i></a>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+            <article class="card-link">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/portfolio-clinic.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 items-start gap-4 p-4 md:p-5">
+                <time datetime="2026-12-12T09:30:00+07:00" class="date-tile"><span class="block text-lg leading-6 font-bold text-foreground">12</span><span class="block text-xs font-semibold text-accent-foreground">Des</span></time>
+                <div class="min-w-0">
+                  <h3 class="item-title"><a class="title-link stretch" href="event-detail.html?id=klinik">Klinik portofolio analis data</a></h3>
+                  <p class="meta mt-1">09.30–12.00 WIB <span aria-hidden="true">·</span> Bandung</p>
+                  <p class="meta">Pendaftaran dibuka</p>
+                </div>
+              </div>
+            </article><article class="card-link">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/alumni-gathering.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 items-start gap-4 p-4 md:p-5">
+                <time datetime="2026-12-19T10:00:00+07:00" class="date-tile"><span class="block text-lg leading-6 font-bold text-foreground">19</span><span class="block text-xs font-semibold text-accent-foreground">Des</span></time>
+                <div class="min-w-0">
+                  <h3 class="item-title"><a class="title-link stretch" href="event-detail.html?id=temu">Temu alumni lintas angkatan</a></h3>
+                  <p class="meta mt-1">10.00–14.00 WIB <span aria-hidden="true">·</span> Bandung</p>
+                  <p class="meta">Pendaftaran dibuka</p>
+                </div>
+              </div>
+            </article><article class="card-link">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/online-testing.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 items-start gap-4 p-4 md:p-5">
+                <time datetime="2027-01-09T19:00:00+07:00" class="date-tile"><span class="block text-lg leading-6 font-bold text-foreground">9</span><span class="block text-xs font-semibold text-accent-foreground">Jan</span></time>
+                <div class="min-w-0">
+                  <h3 class="item-title"><a class="title-link stretch" href="event-detail.html?id=uji">Obrolan daring: pengujian integrasi di tim kecil</a></h3>
+                  <p class="meta mt-1">19.00–20.30 WIB <span aria-hidden="true">·</span> Daring</p>
+                  <p class="meta">Pendaftaran belum dibuka</p>
+                </div>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-card" aria-labelledby="jobs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="jobs-title" class="section-title">Lowongan pekerjaan</h2>
+            <p class="section-intro">Peluang kerja dan magang yang dibagikan alumni dan sudah ditinjau pengelola.</p>
+          </div>
+          <a class="more-link" href="careers.html">Semua lowongan <i class="ph ph-arrow-right icon icon-inline" aria-hidden="true"></i></a>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+            <article class="card-link flex-row items-start gap-4 p-4 md:p-5" data-kind="Penuh waktu" data-search="analis data lintas reka logistik bandung · hibrida">
+              <span class="logo-tile"><img src="../assets/companies/lintas-reka.svg" width="40" height="40" alt=""></span>
+              <div class="min-w-0 flex-1">
+                <h3 class="item-title"><a class="title-link stretch" href="career-detail.html?id=analis-data">Analis Data</a></h3>
+                <p class="text-sm">Lintas Reka Logistik</p>
+                <p class="meta mt-1">Bandung · Hibrida</p>
+                <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1"><span class="tag">Penuh waktu</span><span class="meta">Ditutup <time datetime="2026-12-31">31 Desember 2026</time></span></p>
+              </div>
+            </article><article class="card-link flex-row items-start gap-4 p-4 md:p-5" data-kind="Penuh waktu" data-search="analis sistem cakrawala mitra solusi jakarta · di kantor">
+              <span class="logo-tile"><img src="../assets/companies/cakrawala-mitra.svg" width="40" height="40" alt=""></span>
+              <div class="min-w-0 flex-1">
+                <h3 class="item-title"><a class="title-link stretch" href="career-detail.html?id=analis-sistem">Analis Sistem</a></h3>
+                <p class="text-sm">Cakrawala Mitra Solusi</p>
+                <p class="meta mt-1">Jakarta · Di kantor</p>
+                <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1"><span class="tag">Penuh waktu</span><span class="meta">Ditutup <time datetime="2027-01-15">15 Januari 2027</time></span></p>
+              </div>
+            </article><article class="card-link flex-row items-start gap-4 p-4 md:p-5" data-kind="Kontrak" data-search="pengembang front-end karsa digital studio seluruh indonesia · jarak jauh">
+              <span class="logo-tile"><img src="../assets/companies/karsa-digital.svg" width="40" height="40" alt=""></span>
+              <div class="min-w-0 flex-1">
+                <h3 class="item-title"><a class="title-link stretch" href="career-detail.html?id=front-end">Pengembang Front-end</a></h3>
+                <p class="text-sm">Karsa Digital Studio</p>
+                <p class="meta mt-1">Seluruh Indonesia · Jarak jauh</p>
+                <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1"><span class="tag">Kontrak</span><span class="meta">Ditutup <time datetime="2026-12-24">24 Desember 2026</time></span></p>
+              </div>
+            </article><article class="card-link flex-row items-start gap-4 p-4 md:p-5" data-kind="Magang" data-search="magang pengujian perangkat lunak uji nusa teknologi seluruh indonesia · jarak jauh">
+              <span class="logo-tile"><img src="../assets/companies/uji-nusa.svg" width="40" height="40" alt=""></span>
+              <div class="min-w-0 flex-1">
+                <h3 class="item-title"><a class="title-link stretch" href="career-detail.html?id=magang-uji">Magang Pengujian Perangkat Lunak</a></h3>
+                <p class="text-sm">Uji Nusa Teknologi</p>
+                <p class="meta mt-1">Seluruh Indonesia · Jarak jauh</p>
+                <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1"><span class="tag">Magang</span><span class="meta">Ditutup <time datetime="2026-12-20">20 Desember 2026</time></span></p>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="news-title" class="section-title">Berita dan cerita alumni</h2>
+            <p class="section-intro">Kabar organisasi dan pengalaman kerja dari alumni.</p>
+          </div>
+          <a class="more-link" href="news.html">Semua berita <i class="ph ph-arrow-right icon icon-inline" aria-hidden="true"></i></a>
+        </div>
+        <div class="grid gap-5 lg:grid-cols-2">
+            <article class="card-link" data-kind="Berita organisasi">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/alumni-gathering.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video ">
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <p class="kicker">Berita organisasi</p>
+                <h3 class="mt-1 text-lg leading-[26px] font-semibold"><a class="title-link stretch" href="article-detail.html?id=temu">Temu alumni lintas angkatan digelar 19 Desember</a></h3>
+                <p class="mt-2 text-sm">Sabtu pagi di Bandung, dengan sesi berbagi yang topiknya diusulkan alumni.</p>
+                <p class="meta mt-auto pt-3"><time datetime="2026-12-03">3 Desember 2026</time></p>
+              </div>
+            </article>
+          <div class="flex flex-col gap-5">
+            <article class="card-link flex-1 sm:flex-row">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/dashboard-review.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video sm:aspect-auto sm:h-full sm:w-44 sm:shrink-0">
+              <div class="flex flex-col p-4 md:p-5">
+                <p class="kicker">Cerita alumni</p>
+                <h3 class="mt-1 text-base leading-6 font-semibold"><a class="title-link stretch" href="article-detail.html?id=gudang">Membuat data berguna di lantai gudang</a></h3>
+                <p class="meta mt-auto pt-3"><time datetime="2026-11-26">26 November 2026</time></p>
+              </div>
+            </article>
+            <article class="card-link flex-1 sm:flex-row">
+              <!-- TODO: ganti dengan foto asli dari tim (foto contoh Unsplash, lihat assets/CREDITS.md) -->
+<img src="../assets/events/portfolio-clinic.webp" width="1200" height="480" alt="" class="w-full object-cover aspect-video sm:aspect-auto sm:h-full sm:w-44 sm:shrink-0">
+              <div class="flex flex-col p-4 md:p-5">
+                <p class="kicker">Berita organisasi</p>
+                <h3 class="mt-1 text-base leading-6 font-semibold"><a class="title-link stretch" href="article-detail.html?id=klinik">Klinik portofolio analis data dibuka untuk 12 Desember</a></h3>
+                <p class="meta mt-auto pt-3"><time datetime="2026-11-24">24 November 2026</time></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bergabung" class="band on-brand section" aria-labelledby="join-title">
+      <div class="wrap">
+        <h2 id="join-title" class="section-title">Cara menjadi anggota</h2>
+        <p class="section-intro text-header-muted">Keanggotaan diverifikasi oleh pengelola program studi, sehingga ruang anggota hanya berisi alumni.</p>
+        <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="border-t border-white/25 pt-4">
+            <span class="text-sm font-semibold text-header-muted">1</span>
+            <h3 class="mt-1 text-base leading-6 font-semibold">Daftar</h3>
+            <p class="mt-1 text-sm text-header-muted">Buat akun dan verifikasi alamat email.</p>
+          </li>
+          <li class="border-t border-white/25 pt-4">
+            <span class="text-sm font-semibold text-header-muted">2</span>
+            <h3 class="mt-1 text-base leading-6 font-semibold">Ajukan identitas akademik</h3>
+            <p class="mt-1 text-sm text-header-muted">Isi nama, program studi, angkatan, dan tahun lulus.</p>
+          </li>
+          <li class="border-t border-white/25 pt-4">
+            <span class="text-sm font-semibold text-header-muted">3</span>
+            <h3 class="mt-1 text-base leading-6 font-semibold">Tunggu peninjauan</h3>
+            <p class="mt-1 text-sm text-header-muted">Pengelola memeriksa pengajuan secara manual dan bisa meminta perbaikan.</p>
+          </li>
+          <li class="border-t border-white/25 pt-4">
+            <span class="text-sm font-semibold text-header-muted">4</span>
+            <h3 class="mt-1 text-base leading-6 font-semibold">Masuk ke ruang anggota</h3>
+            <p class="mt-1 text-sm text-header-muted">Setelah disetujui, direktori, diskusi, dan kegiatan terbuka.</p>
+          </li>
+        </ol>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button type="button" class="button button-large button-light" data-planned="Pendaftaran alumni">Daftar sebagai alumni (segera)</button>
+          <a class="button button-large button-ghost" href="../auth/login.html">Masuk</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="border-t border-border bg-card">
-    <div class="wrap flex flex-wrap items-center justify-between gap-x-6 py-3">
-      <p class="meta">Ikatan Alumni Sistem Informasi Universitas Widyatama. Prototipe dengan data fiktif.</p>
-      <a class="inline-flex min-h-11 items-center text-sm text-link" href="../index.html">Galeri prototipe</a>
+  <footer class="site-footer on-brand">
+    <div class="wrap grid gap-8 py-10 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] md:py-14">
+      <div>
+        <img src="../assets/widyatama-logo-white.png" width="1810" height="552" alt="" class="h-auto w-36">
+        <p class="mt-4 max-w-[36ch] text-sm text-header-muted">Ikatan Alumni Sistem Informasi Universitas Widyatama.</p>
+      </div>
+        <div>
+          <h2 class="text-sm font-semibold">Jelajahi</h2>
+          <ul class="mt-1">
+            <li><a class="footer-link" href="about.html">Tentang Kami</a></li>
+            <li><a class="footer-link" href="events.html">Kegiatan</a></li>
+            <li><a class="footer-link" href="careers.html">Lowongan</a></li>
+            <li><a class="footer-link" href="news.html">Berita</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold">Bantuan</h2>
+          <ul class="mt-1">
+            <li><a class="footer-link" href="help.html">Kontak dan bantuan</a></li>
+            <li><a class="footer-link" href="privacy.html">Kebijakan privasi</a></li>
+            <li><a class="footer-link" href="terms.html">Ketentuan penggunaan</a></li>
+            <li><a class="footer-link" href="guidelines.html">Pedoman komunitas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold">Akun</h2>
+          <ul class="mt-1">
+            <li><a class="footer-link" href="../auth/login.html">Masuk</a></li>
+            <li><button type="button" class="footer-link" data-planned="Pendaftaran alumni">Daftar (segera)</button></li>
+          </ul>
+        </div>
+    </div>
+    <div class="border-t border-white/15">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-6 py-2">
+        <p class="py-2 text-[13px] leading-5 text-header-muted">Prototipe dengan nama, angka, dan data fiktif. Tidak ada data yang dikirim.</p>
+        <a class="footer-link" href="../index.html">Galeri prototipe</a>
+      </div>
     </div>
   </footer>
   <div id="toast" class="toast" role="status"></div>
 
   <script>
-    const themeRoot = document.documentElement;
-    const themeButton = document.querySelector('#theme-toggle');
-    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-    const darkIsActive = () => themeRoot.dataset.theme ? themeRoot.dataset.theme === 'gelap' : systemTheme.matches;
-    const updateThemeButton = () => themeButton.setAttribute('aria-pressed', String(darkIsActive()));
-    function applyThemeToLinks() {
-      const theme = themeRoot.dataset.theme;
-      if (!theme) return;
-      for (const link of document.querySelectorAll('a[href]')) {
-        const href = link.getAttribute('href');
-        const path = href.split(/[?#]/, 1)[0];
-        if (!path.endsWith('.html') || path.startsWith('/') || path.includes(':')) continue;
-        const destination = new URL(href, location.href);
-        destination.searchParams.set('tema', theme);
-        link.setAttribute('href', path + destination.search + destination.hash);
-      }
-    }
-    themeButton.addEventListener('click', () => {
-      themeRoot.dataset.theme = darkIsActive() ? 'terang' : 'gelap';
-      const current = new URL(location.href);
-      current.searchParams.set('tema', themeRoot.dataset.theme);
-      try { history.replaceState(history.state, '', current); } catch { /* file previews keep the theme in links */ }
-      updateThemeButton();
-      applyThemeToLinks();
-    });
-    systemTheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    applyThemeToLinks();
-    themeButton.hidden = false;
+    const siteHeader = document.querySelector('.app-header');
+    const paintHeader = () => siteHeader.classList.toggle('is-top', scrollY < 8);
+    addEventListener('scroll', paintHeader, { passive: true });
+    paintHeader();
 
     // TODO: give every data-planned control a real destination once its page exists.
     const toast = document.querySelector('#toast');

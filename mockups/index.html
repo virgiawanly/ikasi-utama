@@ -110,6 +110,7 @@
       .icon-inline { @apply size-4 text-base; }
       .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
       .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
       .panel-title { @apply text-base leading-6 font-semibold; }
       .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
       .meta { @apply text-[13px] leading-5 text-muted-foreground; }
@@ -138,19 +139,26 @@
 
   <main id="main" class="wrap py-6 md:py-8" tabindex="-1">
     <h1 class="page-title">Galeri prototipe</h1>
-    <p class="mt-1 max-w-[68ch] text-muted-foreground">Sebelas halaman untuk meninjau tata letak, bahasa, dan interaksi platform alumni. Semua contoh memakai data fiktif dan masih menunggu tinjauan.</p>
+    <p class="mt-1 max-w-[68ch] text-muted-foreground">Delapan puluh empat halaman untuk meninjau tata letak, bahasa, dan interaksi platform alumni. Semua contoh memakai data fiktif dan masih menunggu tinjauan.</p>
 
     <div class="mt-5 grid items-start gap-5 md:grid-cols-2">
       <section class="panel overflow-hidden" aria-labelledby="publik">
-        <div class="panel-head"><h2 id="publik" class="panel-title">Publik</h2><span class="meta">2 dari 11 halaman</span></div>
+        <div class="panel-head"><h2 id="publik" class="panel-title">Publik</h2><span class="meta">13 dari 13 halaman</span></div>
         <ul class="divide-y divide-border">
-          <li><a class="entry" href="public/home.html"><span class="block font-semibold">Beranda publik</span><span class="meta">Pengenalan, agenda, berita, dan cara bergabung</span></a></li>
-          <li><a class="entry" href="public/article-detail.html"><span class="block font-semibold">Detail artikel</span><span class="meta">Tata letak baca dan tempat foto</span></a></li>
+          <li><a class="entry" href="public/home.html"><span class="block font-semibold">Beranda publik</span><span class="meta">Halaman depan: profil, kegiatan, lowongan, berita</span></a></li>
+          <li><a class="entry" href="public/about.html"><span class="block font-semibold">Tentang Kami</span><span class="meta">Profil, visi dan misi, kepengurusan</span></a></li>
+          <li><a class="entry" href="public/events.html"><span class="block font-semibold">Kegiatan</span><span class="meta">Mendatang dan sebelumnya</span></a></li>
+          <li><a class="entry" href="public/event-detail.html"><span class="block font-semibold">Detail kegiatan publik</span><span class="meta">Jadwal, tempat, dan cara mendaftar</span></a></li>
+          <li><a class="entry" href="public/careers.html"><span class="block font-semibold">Lowongan</span><span class="meta">Filter jenis dan pencarian</span></a></li>
+          <li><a class="entry" href="public/career-detail.html"><span class="block font-semibold">Detail lowongan publik</span><span class="meta">Deskripsi dan lamaran eksternal</span></a></li>
+          <li><a class="entry" href="public/news.html"><span class="block font-semibold">Berita</span><span class="meta">Artikel publik menurut jenis</span></a></li>
+          <li><a class="entry" href="public/article-detail.html"><span class="block font-semibold">Detail artikel</span><span class="meta">Tata letak baca</span></a></li>
+          <li><a class="entry" href="public/alumni-profile.html"><span class="block font-semibold">Profil publik alumni</span><span class="meta">Ringkasan jika diaktifkan pemiliknya</span></a></li>
+          <li><a class="entry" href="public/help.html"><span class="block font-semibold">Kontak dan bantuan</span><span class="meta">Pertanyaan umum dan formulir</span></a></li>
+          <li><a class="entry" href="public/privacy.html"><span class="block font-semibold">Kebijakan privasi</span><span class="meta">Kerangka, menunggu naskah resmi</span></a></li>
+          <li><a class="entry" href="public/terms.html"><span class="block font-semibold">Ketentuan penggunaan</span><span class="meta">Kerangka, menunggu naskah resmi</span></a></li>
+          <li><a class="entry" href="public/guidelines.html"><span class="block font-semibold">Pedoman komunitas</span><span class="meta">Kerangka, menunggu naskah resmi</span></a></li>
         </ul>
-        <details class="group border-t border-border px-4 md:px-5">
-          <summary class="flex min-h-11 items-center gap-2 text-sm text-link"><i class="ph ph-caret-down icon icon-inline group-open:rotate-180" aria-hidden="true"></i> 9 halaman direncanakan</summary>
-          <p class="meta pb-3">Tentang Kami, Kegiatan, Detail kegiatan publik, Daftar berita, Profil publik alumni, Kontak dan bantuan, Kebijakan privasi, Ketentuan penggunaan, Pedoman komunitas.</p>
-        </details>
       </section>
 
       <section class="panel overflow-hidden" aria-labelledby="akun">
@@ -165,31 +173,85 @@
       </section>
 
       <section class="panel overflow-hidden" aria-labelledby="anggota">
-        <div class="panel-head"><h2 id="anggota" class="panel-title">Ruang anggota</h2><span class="meta">5 dari 38 halaman</span></div>
+        <div class="panel-head"><h2 id="anggota" class="panel-title">Ruang anggota</h2><span class="meta">35 dari 35 halaman</span></div>
         <ul class="divide-y divide-border">
-          <li><a class="entry" href="member/dashboard.html"><span class="block font-semibold">Beranda anggota</span><span class="meta">Feed diskusi, kotak posting, agenda, dan pengumuman</span></a></li>
+          <li><a class="entry" href="member/dashboard.html"><span class="block font-semibold">Beranda anggota</span><span class="meta">Feed diskusi, editor teks, komentar bertingkat, agenda, dan pengumuman</span></a></li>
           <li><a class="entry" href="member/alumni/index.html"><span class="block font-semibold">Direktori alumni</span><span class="meta">Pencarian, filter, kartu alumni, dan tombol Ikuti</span></a></li>
           <li><a class="entry" href="member/alumni/detail.html"><span class="block font-semibold">Profil alumni</span><span class="meta">Informasi profesional, pendidikan, dan keahlian</span></a></li>
-          <li><a class="entry" href="member/forum/index.html"><span class="block font-semibold">Forum alumni</span><span class="meta">Feed diskusi, balasan langsung, kategori, dan pengurutan</span></a></li>
-          <li><a class="entry" href="member/forum/detail.html"><span class="block font-semibold">Detail diskusi</span><span class="meta">Balasan, apresiasi, simpan, dan laporkan</span></a></li>
+          <li><a class="entry" href="member/communities/index.html"><span class="block font-semibold">Jelajahi komunitas</span><span class="meta">Pencarian, komunitas saya, gabung, dan keluar</span></a></li>
+          <li><a class="entry" href="member/communities/detail.html"><span class="block font-semibold">Detail komunitas</span><span class="meta">Diskusi, anggota, peraturan, dan variasi akses privat</span></a></li>
+          <li><a class="entry" href="member/communities/create.html"><span class="block font-semibold">Ajukan komunitas</span><span class="meta">Formulir, validasi, dan perbaikan pengajuan (usulan kebijakan)</span></a></li>
+          <li><a class="entry" href="member/communities/proposals.html"><span class="block font-semibold">Pengajuan komunitas saya</span><span class="meta">Status pengajuan dan penarikan (usulan kebijakan)</span></a></li>
+          <li><a class="entry" href="member/communities/manage.html"><span class="block font-semibold">Kelola komunitas</span><span class="meta">Permintaan, anggota, moderator, informasi, dan laporan</span></a></li>
+          <li><a class="entry" href="member/events/index.html"><span class="block font-semibold">Jelajahi kegiatan</span><span class="meta">Mendatang, sebelumnya, pencarian, dan status pendaftaran</span></a></li>
+          <li><a class="entry" href="member/events/detail.html"><span class="block font-semibold">Detail kegiatan</span><span class="meta">Informasi, daftar, batalkan, dan variasi keadaan</span></a></li>
+          <li><a class="entry" href="member/events/my-events.html"><span class="block font-semibold">Kegiatan saya</span><span class="meta">Terdaftar, selesai, dan pendaftaran dibatalkan</span></a></li>
+          <li><a class="entry" href="member/events/propose.html"><span class="block font-semibold">Ajukan kegiatan</span><span class="meta">Formulir, editor teks, gambar sampul, draf, dan perbaikan</span></a></li>
+          <li><a class="entry" href="member/events/proposals.html"><span class="block font-semibold">Pengajuan kegiatan saya</span><span class="meta">Daftar pengajuan dengan filter status</span></a></li>
+          <li><a class="entry" href="member/events/proposal-detail.html"><span class="block font-semibold">Detail pengajuan kegiatan</span><span class="meta">Catatan peninjau, riwayat, dan tindakan per status</span></a></li>
+          <li><a class="entry" href="member/events/manage.html"><span class="block font-semibold">Kelola kegiatan</span><span class="meta">Ringkasan, informasi, peserta, kehadiran, dan pembatalan</span></a></li>
+          <li><a class="entry" href="member/careers/index.html"><span class="block font-semibold">Jelajahi lowongan</span><span class="meta">Pencarian, filter, tersimpan, dan lowongan saya</span></a></li>
+          <li><a class="entry" href="member/careers/detail.html"><span class="block font-semibold">Detail lowongan</span><span class="meta">Lamar di situs eksternal, simpan, laporkan, dan variasi keadaan</span></a></li>
+          <li><a class="entry" href="member/careers/create.html"><span class="block font-semibold">Bagikan lowongan</span><span class="meta">Formulir, validasi tautan, ubah, dan perbaikan</span></a></li>
+          <li><a class="entry" href="member/mentorship/index.html"><span class="block font-semibold">Jelajahi mentor</span><span class="meta">Pencarian, bidang, dan ketersediaan</span></a></li>
+          <li><a class="entry" href="member/mentorship/mentor-detail.html"><span class="block font-semibold">Detail mentor</span><span class="meta">Profil dan dialog pengajuan</span></a></li>
+          <li><a class="entry" href="member/mentorship/requests.html"><span class="block font-semibold">Permintaan mentoring saya</span><span class="meta">Daftar dengan filter status</span></a></li>
+          <li><a class="entry" href="member/mentorship/request-detail.html"><span class="block font-semibold">Detail permintaan mentoring</span><span class="meta">Menunggu, diterima, ditolak, ditarik, selesai</span></a></li>
+          <li><a class="entry" href="member/mentorship/become-mentor.html"><span class="block font-semibold">Daftar sebagai mentor</span><span class="meta">Persetujuan, kontak privat, dan ubah profil</span></a></li>
+          <li><a class="entry" href="member/mentorship/manage.html"><span class="block font-semibold">Ruang mentor</span><span class="meta">Permintaan, aktif, riwayat, dan profil</span></a></li>
+          <li><a class="entry" href="member/profile/index.html"><span class="block font-semibold">Profil saya</span><span class="meta">Belum lengkap, lengkap, dan tampilan anggota lain</span></a></li>
+          <li><a class="entry" href="member/profile/edit.html"><span class="block font-semibold">Edit profil</span><span class="meta">Foto, keahlian, dan tautan</span></a></li>
+          <li><a class="entry" href="member/settings/account.html"><span class="block font-semibold">Pengaturan akun</span><span class="meta">Email dan penonaktifan</span></a></li>
+          <li><a class="entry" href="member/settings/security.html"><span class="block font-semibold">Keamanan</span><span class="meta">Kata sandi dan perangkat</span></a></li>
+          <li><a class="entry" href="member/settings/privacy.html"><span class="block font-semibold">Privasi</span><span class="meta">Visibilitas dan profil publik</span></a></li>
+          <li><a class="entry" href="member/settings/notifications.html"><span class="block font-semibold">Preferensi notifikasi</span><span class="meta">Di aplikasi dan email</span></a></li>
+          <li><a class="entry" href="member/settings/support.html"><span class="block font-semibold">Data dan bantuan</span><span class="meta">Salinan data, koreksi, dan bantuan</span></a></li>
+          <li><a class="entry" href="member/news/index.html"><span class="block font-semibold">Berita dan pengumuman</span><span class="meta">Jenis, akses publik atau khusus alumni</span></a></li>
+          <li><a class="entry" href="member/news/detail.html"><span class="block font-semibold">Detail artikel anggota</span><span class="meta">Apresiasi, komentar, simpan, dan bagikan</span></a></li>
+          <li><a class="entry" href="member/saved.html"><span class="block font-semibold">Tersimpan</span><span class="meta">Diskusi, artikel, dan lowongan</span></a></li>
+          <li><a class="entry" href="member/notifications.html"><span class="block font-semibold">Notifikasi</span><span class="meta">Belum dibaca dan tandai semua</span></a></li>
         </ul>
-        <details class="group border-t border-border px-4 md:px-5">
-          <summary class="flex min-h-11 items-center gap-2 text-sm text-link"><i class="ph ph-caret-down icon icon-inline group-open:rotate-180" aria-hidden="true"></i> 33 halaman direncanakan</summary>
-          <p class="meta pb-3">Buat diskusi, Jelajahi komunitas, Ajukan komunitas, Pengajuan komunitas saya, Detail komunitas, Kelola komunitas, Jelajahi kegiatan, Detail kegiatan, Kegiatan saya, Ajukan kegiatan, Pengajuan kegiatan saya, Detail pengajuan kegiatan, Kelola kegiatan, Jelajahi lowongan, Detail lowongan, Bagikan lowongan, Jelajahi mentor, Detail mentor, Permintaan mentoring saya, Detail permintaan mentoring, Daftar sebagai mentor, Ruang mentor, Berita dan pengumuman, Detail artikel anggota, Tersimpan, Notifikasi, Profil saya, Edit profil, Pengaturan akun, Keamanan, Privasi, Preferensi notifikasi, Data dan bantuan.</p>
-        </details>
       </section>
 
       <section class="panel overflow-hidden" aria-labelledby="pengelola">
-        <div class="panel-head"><h2 id="pengelola" class="panel-title">Panel pengelola</h2><span class="meta">3 dari 35 halaman</span></div>
+        <div class="panel-head"><h2 id="pengelola" class="panel-title">Panel pengelola</h2><span class="meta">35 dari 35 halaman</span></div>
         <ul class="divide-y divide-border">
           <li><a class="entry" href="admin/dashboard.html"><span class="block font-semibold">Ringkasan pengelola</span><span class="meta">Antrean, keanggotaan, dan aktivitas</span></a></li>
           <li><a class="entry" href="admin/verifications/index.html"><span class="block font-semibold">Antrean verifikasi</span><span class="meta">Tabel pengajuan dan filter status</span></a></li>
           <li><a class="entry" href="admin/verifications/detail.html"><span class="block font-semibold">Detail pengajuan verifikasi</span><span class="meta">Perbandingan referensi, riwayat, dan dialog keputusan</span></a></li>
+          <li><a class="entry" href="admin/alumni/index.html"><span class="block font-semibold">Daftar alumni</span><span class="meta">Pencarian, angkatan, peran, dan status akun</span></a></li>
+          <li><a class="entry" href="admin/alumni/detail.html"><span class="block font-semibold">Detail alumni</span><span class="meta">Afiliasi, koreksi data, dan penangguhan</span></a></li>
+          <li><a class="entry" href="admin/references/index.html"><span class="block font-semibold">Data referensi</span><span class="meta">Keterkaitan, duplikat, dan ekspor berizin</span></a></li>
+          <li><a class="entry" href="admin/references/detail.html"><span class="block font-semibold">Detail referensi</span><span class="meta">Perbandingan duplikat dan perubahan data</span></a></li>
+          <li><a class="entry" href="admin/references/import.html"><span class="block font-semibold">Impor CSV</span><span class="meta">Pemeriksaan per baris sebelum diimpor</span></a></li>
+          <li><a class="entry" href="admin/references/imports.html"><span class="block font-semibold">Riwayat impor</span><span class="meta">Hasil validasi tiap berkas</span></a></li>
+          <li><a class="entry" href="admin/communities/index.html"><span class="block font-semibold">Daftar komunitas</span><span class="meta">Status, moderator, dan laporan terbuka</span></a></li>
+          <li><a class="entry" href="admin/communities/proposals.html"><span class="block font-semibold">Pengajuan komunitas</span><span class="meta">Antrean menunggu keputusan</span></a></li>
+          <li><a class="entry" href="admin/communities/detail.html"><span class="block font-semibold">Detail komunitas atau pengajuan</span><span class="meta">Moderator, keputusan, dan penonaktifan</span></a></li>
+          <li><a class="entry" href="admin/events/index.html"><span class="block font-semibold">Semua kegiatan</span><span class="meta">Tayang, selesai, dan dibatalkan</span></a></li>
+          <li><a class="entry" href="admin/events/create.html"><span class="block font-semibold">Buat kegiatan</span><span class="meta">Disetujui otomatis, langsung tayang atau disimpan</span></a></li>
+          <li><a class="entry" href="admin/events/proposals.html"><span class="block font-semibold">Pengajuan kegiatan</span><span class="meta">Antrean menunggu keputusan</span></a></li>
+          <li><a class="entry" href="admin/events/proposal-detail.html"><span class="block font-semibold">Tinjau pengajuan</span><span class="meta">Setujui, minta perbaikan, atau tolak</span></a></li>
+          <li><a class="entry" href="admin/events/detail.html"><span class="block font-semibold">Detail kegiatan</span><span class="meta">Publikasi, peserta, dan kehadiran</span></a></li>
+          <li><a class="entry" href="admin/forum/index.html"><span class="block font-semibold">Daftar diskusi</span><span class="meta">Beranda, komunitas terbuka, dan tanda laporan</span></a></li>
+          <li><a class="entry" href="admin/forum/detail.html"><span class="block font-semibold">Moderasi diskusi</span><span class="meta">Sematkan, kunci, sembunyikan, dan hapus</span></a></li>
+          <li><a class="entry" href="admin/moderation/index.html"><span class="block font-semibold">Antrean laporan</span><span class="meta">Diskusi, komentar, dan lowongan</span></a></li>
+          <li><a class="entry" href="admin/moderation/detail.html"><span class="block font-semibold">Detail laporan</span><span class="meta">Pelapor, konteks, dan tindakan</span></a></li>
+          <li><a class="entry" href="admin/careers/index.html"><span class="block font-semibold">Daftar lowongan</span><span class="meta">Status, tanggal tutup, dan laporan</span></a></li>
+          <li><a class="entry" href="admin/careers/detail.html"><span class="block font-semibold">Moderasi lowongan</span><span class="meta">Setujui, minta perbaikan, atau turunkan</span></a></li>
+          <li><a class="entry" href="admin/mentorship/index.html"><span class="block font-semibold">Daftar mentor</span><span class="meta">Bidang, status, dan jumlah permintaan</span></a></li>
+          <li><a class="entry" href="admin/mentorship/detail.html"><span class="block font-semibold">Moderasi mentor</span><span class="meta">Sembunyikan atau tampilkan profil</span></a></li>
+          <li><a class="entry" href="admin/content/index.html"><span class="block font-semibold">Daftar artikel</span><span class="meta">Status, jenis, akses, tarik, dan arsip</span></a></li>
+          <li><a class="entry" href="admin/content/categories.html"><span class="block font-semibold">Kategori artikel</span><span class="meta">Tambah, ubah nama, dan hapus</span></a></li>
+          <li><a class="entry" href="admin/content/editor.html"><span class="block font-semibold">Tulis atau edit artikel</span><span class="meta">Akses publik atau khusus alumni</span></a></li>
+          <li><a class="entry" href="admin/content/preview.html"><span class="block font-semibold">Pratinjau artikel</span><span class="meta">Dilihat sebagai anggota atau publik</span></a></li>
+          <li><a class="entry" href="admin/analytics.html"><span class="block font-semibold">Analitik</span><span class="meta">Angka gabungan alumni dan kegiatan</span></a></li>
+          <li><a class="entry" href="admin/organization/index.html"><span class="block font-semibold">Organisasi</span><span class="meta">Universitas, fakultas, dan program studi</span></a></li>
+          <li><a class="entry" href="admin/access/index.html"><span class="block font-semibold">Hak akses</span><span class="meta">Pengurus, admin, dan undangan</span></a></li>
+          <li><a class="entry" href="admin/audit-logs/index.html"><span class="block font-semibold">Audit log</span><span class="meta">Tindakan istimewa yang tercatat</span></a></li>
+          <li><a class="entry" href="admin/audit-logs/detail.html"><span class="block font-semibold">Detail audit</span><span class="meta">Pelaku, alasan, dan perubahan</span></a></li>
+          <li><a class="entry" href="admin/settings/index.html"><span class="block font-semibold">Pengaturan</span><span class="meta">Aturan yang berlaku dan yang belum diputuskan</span></a></li>
         </ul>
-        <details class="group border-t border-border px-4 md:px-5">
-          <summary class="flex min-h-11 items-center gap-2 text-sm text-link"><i class="ph ph-caret-down icon icon-inline group-open:rotate-180" aria-hidden="true"></i> 32 halaman direncanakan</summary>
-          <p class="meta pb-3">Analitik, Daftar alumni, Detail alumni, Data referensi alumni, Detail referensi, Impor CSV, Riwayat dan validasi impor, Kategori forum, Daftar diskusi, Detail dan moderasi diskusi, Daftar komunitas, Pengajuan komunitas, Detail komunitas atau pengajuan, Semua kegiatan, Pengajuan kegiatan, Detail pengajuan dan persetujuan, Detail kegiatan, Daftar lowongan, Detail dan moderasi lowongan, Daftar mentor, Detail dan moderasi mentor, Daftar artikel, Kategori artikel, Tulis atau edit artikel, Pratinjau artikel, Semua laporan, Detail laporan, Manajemen organisasi, Manajemen hak akses, Catatan audit, Detail catatan audit, Pengaturan sistem.</p>
-        </details>
       </section>
     </div>
   </main>

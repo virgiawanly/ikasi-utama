@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Pengajuan komunitas | IKASI Universitas Widyatama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <style>
+    /* One hover transition, and the brand surface of the header and navigation. */
+    a, button, summary, input, select, textarea, tr {
+      transition-property: color, background-color, border-color, box-shadow, opacity;
+      transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+    .app-header, .app-nav {
+      --arc: light-dark(rgb(255 255 255 / 0.08), transparent);
+      --arc-x: calc(100% - 232px); --arc-y: 100%;
+      background-color: light-dark(#26166c, #222327);
+      background-image: radial-gradient(circle at var(--arc-x) var(--arc-y), transparent 43px, var(--arc) 44px 45px, transparent 46px 77px, var(--arc) 78px 79px, transparent 80px 111px, var(--arc) 112px 113px, transparent 114px 145px, var(--arc) 146px 147px, transparent 148px 179px, var(--arc) 180px 181px, transparent 182px), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    }
+    .app-nav { --arc-y: 0px; }
+    @media (max-width: 767px) { .app-header, .app-nav { --arc-x: 100%; } }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script>
+    const requestedTheme = new URLSearchParams(location.search).get('tema');
+    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="terang"] { color-scheme: light; }
+    :root[data-theme="gelap"] { color-scheme: dark; }
+  </style>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-heading: "Instrument Sans", var(--font-sans);
+      --color-brand-primary: #26166c;
+      --color-brand-secondary: #df731a;
+      --color-brand-gold: #cba661;
+      --color-header: #26166c;
+      --color-header-muted: #d3cdef;
+      --color-background: light-dark(#f4f4f7, #18191c);
+      --color-foreground: light-dark(#1b1a22, #ededf0);
+      --color-body: light-dark(#4a4855, #c2c3ca);
+      --color-card: light-dark(#ffffff, #222327);
+      --color-card-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-popover: light-dark(#ffffff, #2a2b30);
+      --color-popover-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-primary: light-dark(#26166c, #4b38ad);
+      --color-primary-foreground: #ffffff;
+      --color-brand-text: light-dark(#26166c, #aea4e6);
+      --color-brand-text-hover: light-dark(#5a43c4, #d0caf5);
+      --color-secondary: light-dark(#edebf7, #2e2c42);
+      --color-secondary-foreground: light-dark(#26166c, #d3cdf3);
+      --color-muted: light-dark(#f1f1f5, #2c2d32);
+      --color-muted-foreground: light-dark(#696775, #a0a1aa);
+      --color-accent: light-dark(#fbefe3, #392919);
+      --color-accent-foreground: light-dark(#8a4310, #f5bd88);
+      --color-border: light-dark(#e9e8ee, #313238);
+      --color-input: light-dark(#d6d4de, #45464e);
+      --color-ring: light-dark(#5b43b5, #8f82d9);
+      --color-destructive: light-dark(#b42318, #ffb4a9);
+      --color-destructive-foreground: light-dark(#ffffff, #42120d);
+      --color-success: light-dark(#166534, #9fddb0);
+      --color-success-surface: light-dark(#e9f7ed, #203229);
+      --color-warning: light-dark(#92400e, #ffd093);
+      --color-warning-surface: light-dark(#fdf3df, #392b1d);
+      --color-info: light-dark(#1d4ed8, #b7cbff);
+      --color-info-surface: light-dark(#e8f0fe, #212b47);
+      --color-danger-surface: light-dark(#fdecec, #412723);
+      --color-scrim: light-dark(#242424, #000000);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+    @layer base {
+      body { @apply bg-background font-sans text-[15px] leading-[23px] text-body; }
+      h1, h2, h3, h4 { @apply font-heading text-foreground; }
+      strong { color: var(--color-foreground); }
+      a[href], button:enabled, select:enabled, summary, label[for] { cursor: pointer; }
+      a[href]:active, button:enabled:active, summary:active { opacity: 0.7; }
+      a[href]:has(> img):hover { opacity: 0.85; }
+      button:disabled { cursor: not-allowed; }
+      :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+      [hidden] { display: none !important; }
+      [id] { scroll-margin-top: 5rem; }
+      summary { list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      }
+    }
+    @layer components {
+      .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
+      .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
+      .app-header { @apply sticky top-0 z-30 bg-header text-white; }
+      .app-header :focus-visible { outline-color: #fff; }
+      .app-header .menu-panel :focus-visible { outline-color: var(--color-ring); }
+      .topbar { @apply flex h-18 items-center gap-2 px-4 md:px-6; }
+      .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
+      .brand img { @apply h-auto w-28 lg:w-36; }
+      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block; }
+      .top-link { @apply flex h-16 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
+      .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
+      .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .top-link:focus-visible { outline-offset: -4px; }
+      .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
+      .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
+      .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
+      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/35 px-4 text-sm font-semibold hover:border-white/60 hover:bg-white/10 active:bg-white/20; }
+      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
+      .menu { @apply relative; }
+      .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
+      .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
+      .side-link { @apply flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-medium text-foreground hover:bg-muted active:bg-border; }
+      .side-link[data-planned] { @apply text-muted-foreground; }
+      .side-link[aria-current] { @apply bg-secondary font-semibold text-secondary-foreground; box-shadow: inset 3px 0 0 var(--color-brand-secondary); }
+      .side-group { @apply flex items-center px-3 pt-4 pb-1 text-xs font-semibold text-muted-foreground; }
+      .bottom-link { @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 font-medium text-muted-foreground hover:bg-muted active:bg-border; }
+      .bottom-link[aria-current] { @apply font-semibold text-brand-text; box-shadow: inset 0 3px 0 var(--color-brand-secondary); }
+      .icon { @apply inline-grid size-5 shrink-0 place-items-center text-[20px] leading-none; }
+      .icon-inline { @apply size-4 text-base; }
+      .icon-state > .ph-fill { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
+      .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
+      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
+      .panel-title { @apply text-base leading-6 font-semibold; }
+      .row { @apply px-4 py-4 md:px-5; }
+      .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
+      .item-title { @apply text-base leading-6 font-semibold; }
+      .meta { @apply text-[13px] leading-5 text-muted-foreground; }
+      .text-link { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .title-link { @apply hover:text-brand-text-hover; }
+      .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-sm leading-5 font-semibold; }
+      .button-primary { @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80; }
+      .button-outline { @apply border border-input bg-card text-foreground hover:bg-muted active:bg-border; }
+      .button-quiet { @apply text-foreground hover:bg-muted active:bg-border; }
+      .button:disabled { @apply bg-muted text-muted-foreground; }
+      .label { @apply mb-1.5 block text-[13px] leading-5 font-semibold text-foreground; }
+      .field { @apply min-h-11 w-full rounded-md border border-input bg-card px-3 py-2 text-sm leading-5 text-foreground; }
+      .field::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+      .field:enabled:hover { border-color: var(--color-muted-foreground); }
+      .field:focus { border-color: var(--color-brand-text); outline: 2px solid var(--color-ring); outline-offset: 0; }
+      .field[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .field:disabled { color: var(--color-muted-foreground); }
+      .search-field, .select-field { @apply relative; }
+      .search-field > .icon, .select-field > .icon { @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground; }
+      .search-field > .field { @apply pl-9; }
+      .search-field > .icon { @apply left-3; }
+      .select-field > .field { @apply appearance-none pr-9; }
+      .select-field > .icon { @apply right-3; }
+      .avatar { @apply inline-grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground; }
+      .status { @apply inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs leading-5 font-semibold; }
+      .date-tile { @apply block w-12 shrink-0 rounded-sm border border-t-3 border-border border-t-brand-secondary py-1 text-center; }
+      .photo-slot { @apply flex flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-input bg-muted p-3 text-center text-[13px] leading-5 text-muted-foreground; }
+      .tag { @apply inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 text-xs leading-5 font-semibold text-foreground; }
+      .tab { @apply inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-selected:text-brand-text aria-pressed:text-brand-text; }
+      .tab[aria-selected="true"], .tab[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .tab:focus-visible { outline-offset: -4px; }
+      .rich { @apply wrap-anywhere; }
+      .rich > * + * { margin-top: 0.75rem; }
+      .rich ul { @apply list-disc pl-5; }
+      .rich ol { @apply list-decimal pl-5; }
+      .rich blockquote { @apply border-l-2 border-input pl-3 text-muted-foreground; }
+      .rich a { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .dialog { @apply m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55; }
+      input[type="radio"], input[type="checkbox"] { accent-color: var(--color-primary); }
+      .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
+      .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
+      .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="app-header">
+    <div class="topbar">
+      <button type="button" class="icon-button -ml-2 lg:hidden" data-open-sheet="admin-drawer" aria-haspopup="dialog" aria-label="Buka menu pengelola"><i class="ph ph-list icon" aria-hidden="true"></i></button>
+      <a class="brand" href="../dashboard.html">
+        <img src="../../assets/widyatama-logo-white.png" width="1810" height="552" alt="IKASI Universitas Widyatama">
+        <span class="brand-context">Panel<br>pengelola</span>
+      </a>
+      <div class="ml-auto flex items-center gap-1 sm:gap-3">
+        <p class="hidden text-[13px] text-header-muted md:block">Cakupan: <strong class="font-semibold text-white">Sistem Informasi</strong></p>
+        <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
+          <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
+        </button>
+        <a class="header-button hidden sm:inline-flex" href="../../member/dashboard.html">Ruang anggota</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <aside class="hidden border-r border-border bg-card lg:block">
+      <nav aria-label="Navigasi pengelola" class="sticky top-18 max-h-[calc(100dvh-4.5rem)] overflow-y-auto p-3">
+        <a class="side-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-bar"></i><i class="ph-fill ph-chart-bar"></i></span> Ringkasan</a>
+        <a class="side-link" href="../analytics.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-line-up"></i><i class="ph-fill ph-chart-line-up"></i></span> Analitik</a>
+        <p class="side-group">Keanggotaan</p>
+        <a class="side-link" href="../verifications/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-shield-check"></i><i class="ph-fill ph-shield-check"></i></span> Verifikasi alumni</a>
+        <a class="side-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span> Alumni</a>
+        <a class="side-link" href="../references/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-database"></i><i class="ph-fill ph-database"></i></span> Data referensi</a>
+        <p class="side-group">Aktivitas</p>
+        <a class="side-link" href="../forum/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chat-circle-text"></i><i class="ph-fill ph-chat-circle-text"></i></span> Diskusi</a>
+        <a class="side-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span> Komunitas</a>
+        <a class="side-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span> Kegiatan</a>
+        <a class="side-link" href="../careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span> Karier</a>
+        <a class="side-link" href="../mentorship/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-handshake"></i><i class="ph-fill ph-handshake"></i></span> Mentoring</a>
+        <p class="side-group">Konten dan tata kelola</p>
+        <a class="side-link" href="../content/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-newspaper"></i><i class="ph-fill ph-newspaper"></i></span> Konten</a>
+        <a class="side-link" href="../moderation/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-flag"></i><i class="ph-fill ph-flag"></i></span> Laporan</a>
+        <a class="side-link" href="../organization/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-tree-structure"></i><i class="ph-fill ph-tree-structure"></i></span> Organisasi</a>
+        <a class="side-link" href="../access/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-key"></i><i class="ph-fill ph-key"></i></span> Hak akses</a>
+        <a class="side-link" href="../audit-logs/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-clock-counter-clockwise"></i><i class="ph-fill ph-clock-counter-clockwise"></i></span> Audit log</a>
+        <a class="side-link" href="../settings/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-gear"></i><i class="ph-fill ph-gear"></i></span> Pengaturan</a>
+      </nav>
+    </aside>
+
+    <div class="min-w-0">
+      <main id="main" class="max-w-[1120px] px-4 py-4 md:px-6 lg:px-8" tabindex="-1">
+        <nav aria-label="Jejak navigasi" class="flex flex-wrap items-center gap-x-2 text-sm">
+          <a href="../dashboard.html" class="inline-flex min-h-11 items-center text-link">Ringkasan</a><span aria-hidden="true">/</span><a href="index.html" class="inline-flex min-h-11 items-center text-link">Komunitas</a><span aria-hidden="true">/</span><span class="inline-flex min-h-11 items-center" aria-current="page">Pengajuan</span>
+        </nav>
+        <h1 class="page-title">Pengajuan komunitas</h1>
+        <p class="mt-1 max-w-[68ch] text-muted-foreground">Komunitas yang diajukan alumni. Komunitas baru bisa diikuti setelah pengajuannya disetujui.</p>
+        <div class="panel mt-5 overflow-hidden">
+          <form id="filters" class="border-b border-border p-4 md:px-5" role="search" aria-label="Saring pengajuan">
+            <fieldset disabled class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_200px_220px]">
+              <div class="sm:col-span-2 lg:col-span-1">
+                <label class="label" for="query">Cari nama atau pengusul</label>
+                <div class="search-field"><input class="field" id="query" type="search" autocomplete="off"><i class="ph ph-magnifying-glass icon icon-inline" aria-hidden="true"></i></div>
+              </div>
+              <div><label class="label" for="visibility">Visibilitas</label><div class="select-field"><select class="field" id="visibility"><option value="">Semua visibilitas</option><option value="open">Terbuka</option><option value="private">Privat</option></select><i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i></div></div><div><label class="label" for="state">Status</label><div class="select-field"><select class="field" id="state"><option value="">Semua status</option><option value="pending" selected>Menunggu peninjauan</option><option value="changes">Perbaikan diminta</option><option value="approved">Disetujui</option><option value="rejected">Ditolak</option></select><i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i></div></div>
+            </fieldset>
+            <div class="mt-2 flex min-h-6 flex-wrap items-center justify-between gap-x-4">
+              <p class="meta" id="count" role="status">2 pengajuan</p>
+              <button class="min-h-11 text-sm text-link" type="reset" id="reset" hidden>Atur ulang filter</button>
+            </div>
+          </form>
+          <table class="w-full table-fixed text-left text-sm leading-5 tabular-nums">
+            <thead class="border-b border-border bg-muted text-xs text-muted-foreground"><tr><th scope="col" class="px-4 py-2 font-semibold md:px-5">Pengajuan</th><th scope="col" class="hidden w-40 px-3 py-2 font-semibold md:table-cell">Diajukan</th><th scope="col" class="hidden w-52 px-3 py-2 font-semibold md:table-cell">Status</th></tr></thead>
+            <tbody id="rows" class="divide-y divide-border align-top [&_th]:text-foreground">
+              <tr data-state="pending" data-visibility="private" data-search="keamanan informasi yoga pranadipa" class="hover:bg-muted/50">
+                <th scope="row" class="relative px-4 py-3 font-normal md:px-5"><a class="block w-fit font-semibold text-link wrap-anywhere after:absolute after:inset-0" href="detail.html?pengajuan=keamanan">Keamanan Informasi</a><span class="meta block">Yoga Pranadipa <span aria-hidden="true">·</span> Privat <span aria-hidden="true">·</span> Bidang minat</span><span class="meta block md:hidden">Diajukan 3 Desember 2026</span><span class="mt-1 block md:hidden"><span class="status bg-info-surface text-info"><i class="ph ph-clock" aria-hidden="true"></i> Menunggu peninjauan</span></span></th>
+                <td class="hidden px-3 py-3 md:table-cell"><time datetime="2026-12-03">3 Desember 2026</time></td>
+                <td class="hidden px-3 py-3 md:table-cell"><span class="status bg-info-surface text-info"><i class="ph ph-clock" aria-hidden="true"></i> Menunggu peninjauan</span></td>
+              </tr>
+              <tr data-state="pending" data-visibility="open" data-search="wirausaha digital aditya lazuardi" class="hover:bg-muted/50">
+                <th scope="row" class="relative px-4 py-3 font-normal md:px-5"><a class="block w-fit font-semibold text-link wrap-anywhere after:absolute after:inset-0" href="detail.html?pengajuan=wirausaha">Wirausaha Digital</a><span class="meta block">Aditya Lazuardi <span aria-hidden="true">·</span> Terbuka <span aria-hidden="true">·</span> Bidang minat</span><span class="meta block md:hidden">Diajukan 1 Desember 2026</span><span class="mt-1 block md:hidden"><span class="status bg-info-surface text-info"><i class="ph ph-clock" aria-hidden="true"></i> Menunggu peninjauan</span></span></th>
+                <td class="hidden px-3 py-3 md:table-cell"><time datetime="2026-12-01">1 Desember 2026</time></td>
+                <td class="hidden px-3 py-3 md:table-cell"><span class="status bg-info-surface text-info"><i class="ph ph-clock" aria-hidden="true"></i> Menunggu peninjauan</span></td>
+              </tr>
+              <tr data-state="changes" data-visibility="open" data-search="rekayasa data aditya lazuardi" class="hover:bg-muted/50">
+                <th scope="row" class="relative px-4 py-3 font-normal md:px-5"><a class="block w-fit font-semibold text-link wrap-anywhere after:absolute after:inset-0" href="detail.html?pengajuan=rekayasa">Rekayasa Data</a><span class="meta block">Aditya Lazuardi <span aria-hidden="true">·</span> Terbuka <span aria-hidden="true">·</span> Bidang minat</span><span class="meta block md:hidden">Diajukan 24 November 2026</span><span class="mt-1 block md:hidden"><span class="status bg-warning-surface text-warning"><i class="ph ph-warning" aria-hidden="true"></i> Perbaikan diminta</span></span></th>
+                <td class="hidden px-3 py-3 md:table-cell"><time datetime="2026-11-24">24 November 2026</time></td>
+                <td class="hidden px-3 py-3 md:table-cell"><span class="status bg-warning-surface text-warning"><i class="ph ph-warning" aria-hidden="true"></i> Perbaikan diminta</span></td>
+              </tr>
+              <tr data-state="approved" data-visibility="private" data-search="data dan analitik aditya lazuardi" class="hover:bg-muted/50">
+                <th scope="row" class="relative px-4 py-3 font-normal md:px-5"><a class="block w-fit font-semibold text-link wrap-anywhere after:absolute after:inset-0" href="detail.html?pengajuan=data">Data dan Analitik</a><span class="meta block">Aditya Lazuardi <span aria-hidden="true">·</span> Privat <span aria-hidden="true">·</span> Bidang minat</span><span class="meta block md:hidden">Diajukan 8 September 2026</span><span class="mt-1 block md:hidden"><span class="status bg-success-surface text-success"><i class="ph ph-check-circle" aria-hidden="true"></i> Disetujui</span></span></th>
+                <td class="hidden px-3 py-3 md:table-cell"><time datetime="2026-09-08">8 September 2026</time></td>
+                <td class="hidden px-3 py-3 md:table-cell"><span class="status bg-success-surface text-success"><i class="ph ph-check-circle" aria-hidden="true"></i> Disetujui</span></td>
+              </tr>
+              <tr data-state="rejected" data-visibility="open" data-search="jual beli alumni aditya lazuardi" class="hover:bg-muted/50">
+                <th scope="row" class="relative px-4 py-3 font-normal md:px-5"><a class="block w-fit font-semibold text-link wrap-anywhere after:absolute after:inset-0" href="detail.html?pengajuan=jual-beli">Jual Beli Alumni</a><span class="meta block">Aditya Lazuardi <span aria-hidden="true">·</span> Terbuka <span aria-hidden="true">·</span> Bidang minat</span><span class="meta block md:hidden">Diajukan 19 Agustus 2026</span><span class="mt-1 block md:hidden"><span class="status bg-danger-surface text-destructive"><i class="ph ph-x-circle" aria-hidden="true"></i> Ditolak</span></span></th>
+                <td class="hidden px-3 py-3 md:table-cell"><time datetime="2026-08-19">19 Agustus 2026</time></td>
+                <td class="hidden px-3 py-3 md:table-cell"><span class="status bg-danger-surface text-destructive"><i class="ph ph-x-circle" aria-hidden="true"></i> Ditolak</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="empty" class="row py-10 text-center" hidden>
+            <p class="item-title">Tidak ada pengajuan</p>
+            <p class="mt-1 text-muted-foreground">Coba kata kunci lain atau atur ulang filter.</p>
+          </div>
+        </div>
+      </main>
+      <footer class="max-w-[1120px] px-4 pb-4 md:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 border-t border-border">
+          <p class="meta py-3">Prototipe dengan data fiktif. Setiap keputusan komunitas dicatat di audit log.</p>
+          <a class="inline-flex min-h-11 items-center text-sm text-link" href="../../index.html">Galeri prototipe</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="admin-drawer" aria-labelledby="drawer-title" class="m-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto border-r border-border bg-popover p-3 text-popover-foreground backdrop:bg-scrim/55">
+    <form method="dialog" class="flex items-center justify-between pl-3">
+      <h2 id="drawer-title" class="panel-title">Menu pengelola</h2>
+      <button class="button button-quiet">Tutup</button>
+    </form>
+    <p class="meta px-3 pb-2">Cakupan: Sistem Informasi</p>
+    <nav aria-label="Menu pengelola">
+      <a class="side-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-bar"></i><i class="ph-fill ph-chart-bar"></i></span> Ringkasan</a>
+      <a class="side-link" href="../analytics.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-line-up"></i><i class="ph-fill ph-chart-line-up"></i></span> Analitik</a>
+      <p class="side-group">Keanggotaan</p>
+      <a class="side-link" href="../verifications/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-shield-check"></i><i class="ph-fill ph-shield-check"></i></span> Verifikasi alumni</a>
+      <a class="side-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span> Alumni</a>
+      <a class="side-link" href="../references/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-database"></i><i class="ph-fill ph-database"></i></span> Data referensi</a>
+      <p class="side-group">Aktivitas</p>
+      <a class="side-link" href="../forum/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chat-circle-text"></i><i class="ph-fill ph-chat-circle-text"></i></span> Diskusi</a>
+      <a class="side-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span> Komunitas</a>
+      <a class="side-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span> Kegiatan</a>
+      <a class="side-link" href="../careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span> Karier</a>
+      <a class="side-link" href="../mentorship/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-handshake"></i><i class="ph-fill ph-handshake"></i></span> Mentoring</a>
+      <p class="side-group">Konten dan tata kelola</p>
+      <a class="side-link" href="../content/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-newspaper"></i><i class="ph-fill ph-newspaper"></i></span> Konten</a>
+      <a class="side-link" href="../moderation/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-flag"></i><i class="ph-fill ph-flag"></i></span> Laporan</a>
+      <a class="side-link" href="../organization/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-tree-structure"></i><i class="ph-fill ph-tree-structure"></i></span> Organisasi</a>
+        <a class="side-link" href="../access/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-key"></i><i class="ph-fill ph-key"></i></span> Hak akses</a>
+      <a class="side-link" href="../audit-logs/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-clock-counter-clockwise"></i><i class="ph-fill ph-clock-counter-clockwise"></i></span> Audit log</a>
+      <a class="side-link" href="../settings/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-gear"></i><i class="ph-fill ph-gear"></i></span> Pengaturan</a>
+      <a class="side-link mt-2 border-t border-border" href="../../member/dashboard.html"><i class="ph ph-arrow-left icon" aria-hidden="true"></i> Ruang anggota</a>
+    </nav>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const themeRoot = document.documentElement;
+    const themeButton = document.querySelector('#theme-toggle');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const darkIsActive = () => themeRoot.dataset.theme ? themeRoot.dataset.theme === 'gelap' : systemTheme.matches;
+    const updateThemeButton = () => themeButton.setAttribute('aria-pressed', String(darkIsActive()));
+    function applyThemeToLinks() {
+      const theme = themeRoot.dataset.theme;
+      if (!theme) return;
+      for (const link of document.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href');
+        const path = href.split(/[?#]/, 1)[0];
+        if (!path.endsWith('.html') || path.startsWith('/') || path.includes(':')) continue;
+        const destination = new URL(href, location.href);
+        destination.searchParams.set('tema', theme);
+        link.setAttribute('href', path + destination.search + destination.hash);
+      }
+    }
+    themeButton.addEventListener('click', () => {
+      themeRoot.dataset.theme = darkIsActive() ? 'terang' : 'gelap';
+      const current = new URL(location.href);
+      current.searchParams.set('tema', themeRoot.dataset.theme);
+      try { history.replaceState(history.state, '', current); } catch { /* file previews keep the theme in links */ }
+      updateThemeButton();
+      applyThemeToLinks();
+    });
+    systemTheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    applyThemeToLinks();
+    themeButton.hidden = false;
+
+    // TODO: give every data-planned control a real destination once its page exists.
+    const toast = document.querySelector('#toast');
+    let toastTimer;
+    document.addEventListener('click', (event) => {
+      const planned = event.target.closest('[data-planned]');
+      if (!planned) return;
+      planned.closest('dialog')?.close();
+      toast.textContent = planned.dataset.planned + ' belum tersedia di prototipe ini.';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    });
+    document.querySelectorAll('[data-open-sheet]').forEach((trigger) => {
+      const sheet = document.getElementById(trigger.dataset.openSheet);
+      trigger.addEventListener('click', () => sheet.showModal());
+      sheet.addEventListener('click', (event) => { if (event.target === sheet) sheet.close(); });
+    });
+  </script>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    let noticeTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    }
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function check(field, problem) {
+      field.setAttribute('aria-invalid', Boolean(problem));
+      const error = byId(field.id + '-error');
+      error.textContent = problem;
+      error.hidden = !problem;
+      return !problem;
+    }
+    // Opens a dialog; validate() returns false to keep it open, done() runs after a confirmed close.
+    function ask(dialog, done, validate) {
+      const form = dialog.querySelector('form');
+      form.reset();
+      form.querySelectorAll('[aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
+      form.querySelectorAll('[id$="-error"]').forEach((error) => { error.hidden = true; });
+      form.onsubmit = (event) => {
+        if (event.submitter?.value === 'yes' && validate && !validate()) event.preventDefault();
+      };
+      dialog.onclose = () => { if (dialog.returnValue === 'yes') done(); };
+      dialog.returnValue = '';
+      dialog.showModal();
+    }
+    const noun = "pengajuan";
+    const filters = byId('filters');
+    const rows = [...byId('rows').rows];
+    const selects = [...filters.querySelectorAll('select')];
+    const initial = (field) => field.querySelector('option[selected]')?.value ?? '';
+    function applyFilters() {
+      const search = byId('query').value.trim().toLocaleLowerCase('id');
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = !row.dataset.search.includes(search)
+          || selects.some((field) => field.value !== '' && !row.dataset[field.id].split(' ').includes(field.value));
+        count += Number(!row.hidden);
+      }
+      const active = Number(Boolean(search)) + selects.filter((field) => field.value !== initial(field)).length;
+      byId('count').textContent = count + ' ' + noun + (active ? ' · ' + active + ' filter aktif' : '');
+      byId('empty').hidden = count !== 0;
+      byId('reset').hidden = active === 0 && document.activeElement !== byId('reset');
+    }
+    filters.addEventListener('submit', (event) => event.preventDefault());
+    filters.addEventListener('input', applyFilters);
+    filters.addEventListener('reset', () => requestAnimationFrame(() => { byId('query').focus(); applyFilters(); }));
+    filters.querySelector('fieldset').disabled = false;
+    applyFilters();
+  </script>
+</body>
+</html>
