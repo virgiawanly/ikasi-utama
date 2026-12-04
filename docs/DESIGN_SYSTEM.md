@@ -6,94 +6,114 @@
 
 ## 1. Design direction
 
-Build a credible, modern editorial community rather than a generic SaaS dashboard. Take inspiration from Medium and Substack for content hierarchy, spacing, reading rhythm, restrained navigation and editorial composition; take inspiration from LinkedIn for professional identity and discussion patterns. Do not reproduce their branding, layouts or assets.
+**Campus portal.** A working portal for graduates and program staff of one university program, not a marketing site and not a generic SaaS dashboard. Confirmed by human review in December 2026, replacing the earlier editorial baseline.
 
-The visual language is calm, mature, warm and academically credible. Typography and meaningful content should lead the page. The university identity is expressed through restrained violet accents, occasional orange highlights, and a consistent institutional signature.
+- Dials: ENERGY 1 (quiet), RHYTHM 2 (public pages vary, workspaces stay consistent), MOTION 1 (control feedback only).
+- A branded header identifies the institution on every page: in light mode a left-to-right gradient from violet `#25156B` to blue `#263770` with fine concentric arcs echoing the rings of the emblem; in dark mode the flat card color. Content sits in white panels on a soft grey canvas.
+- Violet carries primary actions. Orange appears only as an active marker (current navigation, auth and decision panel top edge) and on date tiles.
+- Lines are soft: panel edges, dividers, fields and outline buttons stay quiet so content leads.
+- Headings, names and labels use `foreground`; reading text uses the lighter `body`; metadata uses `muted-foreground`.
+- Member discussion pages read as feeds and the alumni directory as a card grid. Admin work stays dense: titled panels, divided lists and tables.
+- Photographs are real campus and alumni photos supplied by the team. Until one arrives, show a labeled placeholder with its expected size and leave a `TODO` comment. Do not generate imagery.
+- Prototype explanations live in the footer strip or a dashed "Catatan prototipe" block, never inside product content.
 
-Avoid serif headings, gradient backgrounds, glassmorphism, excessive cards, large rounded containers, gratuitous badges, decorative charts, emoji icons, excessive borders, huge hero copy, generic marketing slogans, and AI-generated placeholder content. Do not turn every section into a card. Prefer whitespace, flat lists and dividers.
+Avoid serif headings, gradients and background patterns outside the header and public hero, glassmorphism, glow, pill buttons, large rounded containers, eyebrow labels above headings, decorative stripes and dots, decorative charts, emoji, generic marketing slogans and AI-generated placeholder content. A panel must group real content; do not wrap every line in its own card.
 
 ## 2. Color system
 
-Brand values are inherited from the PRD. Other values below are proposed semantic defaults; review with real pages before freezing. Use light mode only during the prototype phase. Use semantic classes instead of repeating hex values throughout markup.
+Use semantic classes in both themes. Follow the system preference on first open and include a keyboard-accessible theme toggle in each header. An explicit selection travels in the `tema=terang` or `tema=gelap` parameter on relative HTML links so it also works when browsing local files directly.
 
-| Token | Value | Role |
-|---|---|---|
-| `brand-primary` | `#26166C` | University identity |
-| `brand-secondary` | `#DF731A` | Orange brand highlight, decorative or verified contrast use |
-| `brand-gold` | `#CBA661` | Optional rare accent |
-| `background` | `#FFFFFF` | Default reading canvas |
-| `foreground` | `#242424` | Primary text |
-| `card` / `popover` | `#FFFFFF` | Surface |
-| `card-foreground` / `popover-foreground` | `#242424` | Surface text |
-| `primary` | `#26166C` | Primary action and active emphasis |
-| `primary-foreground` | `#FFFFFF` | Primary action text |
-| `secondary` | `#F4F2FA` | Quiet secondary surface |
-| `secondary-foreground` | `#26166C` | Secondary action text |
-| `muted` | `#F7F6F3` | Warm neutral surface |
-| `muted-foreground` | `#626262` | Secondary text, metadata |
-| `accent` | `#F8F1E9` | Restrained warm highlight |
-| `accent-foreground` | `#85420F` | Accessible orange-toned foreground |
-| `border` | `#E6E5E2` | Separators and nonessential boundaries |
-| `input` | `#858585` | Visible form control boundary |
-| `ring` | `#6148B5` | Keyboard focus |
-| `destructive` | `#B42318` | Destructive text or action |
-| `destructive-foreground` | `#FFFFFF` | Destructive button text |
-| `success` / `success-surface` | `#166534` / `#F0FDF4` | Approved / successful |
-| `warning` / `warning-surface` | `#92400E` / `#FFFBEB` | Attention / correction |
-| `info` / `info-surface` | `#1D4ED8` / `#EFF6FF` | Informational status |
-| `danger-surface` | `#FEF2F2` | Error background |
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `brand-primary` | `#26166C` | `#26166C` | University identity |
+| `brand-secondary` | `#DF731A` | `#DF731A` | Active marker and date tiles |
+| `brand-gold` | `#CBA661` | `#CBA661` | Reserved, currently unused |
+| `header` / `header-muted` | `#26166C` / `#D3CDEF` | `#222327` / `#D3CDEF` | Header and hero base / inactive header links. The dark value is applied by the brand surface rule in section 8 |
+| `background` | `#F4F4F7` | `#18191C` | Page canvas |
+| `foreground` | `#1B1A22` | `#EDEDF0` | Headings, names, labels, field values |
+| `body` | `#4A4855` | `#C2C3CA` | Reading text |
+| `card` / `popover` | `#FFFFFF` / `#FFFFFF` | `#222327` / `#2A2B30` | Panel / overlay surface |
+| `card-foreground` / `popover-foreground` | `#4A4855` | `#C2C3CA` | Surface text |
+| `primary` / `primary-foreground` | `#26166C` / `#FFFFFF` | `#4B38AD` / `#FFFFFF` | Filled action / action text |
+| `brand-text` / `brand-text-hover` | `#26166C` / `#5A43C4` | `#AEA4E6` / `#D0CAF5` | Links, selected actions, follow button |
+| `secondary` / `secondary-foreground` | `#EDEBF7` / `#26166C` | `#2E2C42` / `#D3CDF3` | Selected side link, avatar, card cover |
+| `muted` / `muted-foreground` | `#F1F1F5` / `#696775` | `#2C2D32` / `#A0A1AA` | Hover, table head, reply bubble / metadata and placeholder |
+| `accent` / `accent-foreground` | `#FBEFE3` / `#8A4310` | `#392919` / `#F5BD88` | Warm highlight and text |
+| `border` | `#E9E8EE` | `#313238` | Panel edges and dividers |
+| `input` | `#D6D4DE` | `#45464E` | Field and outline button border |
+| `ring` | `#5B43B5` | `#8F82D9` | Keyboard focus (white inside the header) |
+| `destructive` / `destructive-foreground` | `#B42318` / `#FFFFFF` | `#FFB4A9` / `#42120D` | Destructive action or text / action text |
+| `success` / `success-surface` | `#166534` / `#E9F7ED` | `#9FDDB0` / `#203229` | Approved / successful |
+| `warning` / `warning-surface` | `#92400E` / `#FDF3DF` | `#FFD093` / `#392B1D` | Attention / correction |
+| `info` / `info-surface` | `#1D4ED8` / `#E8F0FE` | `#B7CBFF` / `#212B47` | Informational status |
+| `danger-surface` | `#FDECEC` | `#412723` | Error background |
+| `scrim` | `#242424` | `#000000` | Dialog backdrop base |
 
-Use violet for actions, not all headings. Orange and gold are accents, not default text colors or white-text button backgrounds. Neutral gray is for metadata, not low-opacity text. State meaning must be conveyed by labels/icons as well as color. Verify 4.5:1 text contrast (3:1 large text) and 3:1 meaningful non-text control boundaries against adjacent backgrounds where required. A faint divider does not serve as the sole input boundary.
+**Brand surface.** Light mode gradient, left to right: `#25156B` to `#263770` (colors chosen by the human reviewer), with 1px arcs in white at 8%. In dark mode the header and navigation are flat `#222327` with a hairline below, and the public hero keeps a faint tint from `#222327` to `#272A3D` with arcs at 5%.
+
+The header is dark enough in both themes for the [white logo](../mockups/assets/widyatama-logo-white.png). The [full-color logo](../mockups/assets/widyatama-logo.png) is for light surfaces outside the header. Keep the original aspect ratio and give the linked brand an accessible name.
+
+Use violet for actions, not all headings. Orange and gold are accents, not default text colors or white-text button backgrounds. Neutral gray is for metadata, not low-opacity text. State meaning must be conveyed by labels/icons as well as color. Verify 4.5:1 text contrast (3:1 large text). Dark mode uses neutral charcoal surfaces; do not tint them violet or use a bright lavender for filled actions.
+
+**Known accessibility deviation (human decision, December 2026).** The soft `input` border measures about 1.5:1 in light and 1.7:1 in dark against its panel, below the 3:1 that WCAG 2.2 SC 1.4.11 asks of a boundary needed to identify a control. It was chosen for a quieter, more professional look. Every field keeps a persistent visible label, text buttons keep readable labels, and focus keeps a 2px ring of at least 3:1. Revisit before claiming AA conformance.
 
 ## 3. Typography
 
-**Use Inter throughout.** This is a proposed open-source sans-serif baseline, selected for strong headings, clean interface labels and readable editorial text. The editorial impression comes from type hierarchy, tight heading tracking, clear weights and line length, not serif fonts. Use Inter variable weights 400–700; fallback to `ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`. No serif font imports or `font-serif` classes. Do not mimic Medium's proprietary font. A future official institutional font may replace Inter after review, provided heading typography remains sans-serif.
+Use **Instrument Sans for headings** and **Inter for body text, metadata, and UI labels**. Instrument Sans gives titles an institutional voice distinct from interface text, and Inter keeps dense lists and tables readable. Load both in variable weights 400–700.
 
 | Role | Desktop size / line height | Mobile size / line height | Weight | Tracking |
 |---|---|---|---|---|
-| Public hero heading | 48 / 54 px | 36 / 42 px | 700 | -0.04em |
-| Article headline | 40 / 48 px | 30 / 37 px | 700 | -0.035em |
-| Page title | 32 / 40 px | 26 / 34 px | 700 | -0.03em |
-| Section heading | 24 / 32 px | 21 / 28 px | 650 | -0.025em |
-| Item / card heading | 18 / 26 px | 18 / 26 px | 600 | -0.015em |
-| Editorial article body | 18 / 30 px | 17 / 28 px | 400 | normal |
-| Standard body | 15 / 24 px | 15 / 24 px | 400 | normal |
+| Public hero heading | 40 / 48 px | 30 / 38 px | 700 | -0.03em |
+| Article headline | 36 / 44 px | 28 / 36 px | 700 | -0.03em |
+| Page title | 26 / 34 px | 22 / 30 px | 700 | -0.02em |
+| Article section heading | 24 / 32 px | 21 / 28 px | 600 | normal |
+| Panel and item title | 16 / 24 px | 16 / 24 px | 600 | normal |
+| Article body | 18 / 30 px | 17 / 28 px | 400 | normal |
+| Standard body | 15 / 23 px | 15 / 23 px | 400 | normal |
 | UI labels / buttons | 14 / 20 px | 14 / 20 px | 500–600 | normal |
-| Metadata | 13 / 20 px | 13 / 20 px | 400–500 | normal |
-| Caption | 12 / 18 px | 12 / 18 px | 400–500 | normal |
+| Metadata and field label | 13 / 20 px | 13 / 20 px | 400–600 | normal |
+| Table head and status | 12 / 20 px | 12 / 20 px | 600 | normal |
 
-Use one meaningful H1 per page. Use semantic H2/H3 hierarchy; visual size does not change semantic level. Avoid excessive uppercase, all-bold paragraphs, and tiny text for important content. Use tabular numerals for operational tables. Allow wrapping for long Indonesian names, titles and program labels. Use 65–75 characters per line as a reading target, never truncate meaningful article titles just to align cards.
+Use one meaningful H1 per page and a semantic H2/H3 hierarchy. Do not use uppercase tracked labels. Use tabular numerals for counts and operational tables. Allow wrapping for long Indonesian names, titles and program labels, and never truncate meaningful titles to align panels.
 
 ## 4. Layout, spacing and shape
 
-Use a 4px spacing foundation: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96. Favor 16px mobile gutters, 24px tablet, 32px desktop. Use 16–24px within forms/cards, 24–32px between related sections, 48–80px between editorial sections. Avoid arbitrary one-off spacing.
+Use a 4px spacing foundation: 16px page gutters on mobile and 24px from `md`, 20px between panels, 16px inside panel rows (20px from `md`). The public hero is the only place with large vertical space.
 
-| Layout | Proposed dimensions and behavior |
+| Layout | Dimensions and behavior |
 |---|---|
-| Public shell | Header 64px; content max 1200px; hero and article listings use asymmetry and clear editorial rhythm |
-| Auth shell | Centered 400–480px form; optional restrained institutional context on desktop; no gratuitous decorative split panel |
-| Member shell | Desktop left rail 224–240px, header 64px, central content flexible; contextual right rail 280–320px only where useful |
-| Discussion reading | Main thread 680–760px; use author row, body, actions and replies rather than nested cards |
-| Article reading | Content max 680–720px; images may extend when intentional; clear byline and date |
-| Directory and events | Adaptive list/grid; 1 column mobile, 2–3 desktop depending on content |
-| Admin shell | Left navigation 248px, header 64px; full-width content up to available viewport; data tables with sensible minimum widths |
-| Settings | Section navigation and form max 720px; stack on mobile |
+| Public shell | Two branded rows from `md`: masthead (64px, 88px from `lg`) with brand, theme and Masuk, then a 56px sticky row of icon navigation. Below `md`: sticky masthead with a menu. Wrapper max 1200px. Home has a branded hero band with an events panel beside the title; remaining sections are panels |
+| Auth shell | Centered form panel, max 452px including gutters, orange top edge, prototype note below |
+| Member shell | Two branded rows from `lg`: 88px masthead with the logo, header search, theme, notifications and account menu, then a 56px sticky row with an icon beside each of Beranda, Alumni, Forum, Komunitas, Kegiatan and Lainnya. Below `lg`: sticky 64px masthead, fixed bottom navigation (Beranda, Alumni, Forum, Komunitas, Lainnya) and a bottom sheet. The directory page has its own search, so it omits the header search |
+| Auth and gallery header | One branded row, 64px, 88px from `lg` |
+| Admin shell | Full-width top bar 72px with scope indicator; 248px grouped sidebar from `lg`, drawer below it; content max 1120px, left aligned |
+| Member content | One column, or main column plus 280–320px aside from `lg` |
+| Member feed | Dashboard: profile 240px (from `xl`), feed, aside 300px. Forum: filters 280px plus feed, max 980px |
+| Alumni grid | Filter panel above a card grid: 2 columns, 3 from `md`, 4 from `lg` |
+| Article reading | Max 800px wrapper with a single reading panel |
+| Queues | Toolbar and rows inside one panel. Columns collapse into the first cell on mobile instead of scrolling sideways |
 
-Breakpoints: default mobile first; `sm` 640px, `md` 768px, `lg` 1024px, `xl` 1280px, `2xl` 1536px. Collapse admin/member sidebars to accessible drawers or member bottom navigation below the chosen desktop breakpoint. Show contextual right rail only if reading space remains sufficient (usually xl or larger). No global horizontal scrolling; tables may scroll within a labeled container. Bottom navigation must respect safe-area insets and not cover content.
-
-Corner radius: 4px for compact controls, 6px default buttons/inputs, 8px for panels, 12px maximum for ordinary feature surfaces. Full radius only for avatars, switches and small status pills when justified. Prefer borders and whitespace over shadow. Subtle elevation only for menus, popovers and dialogs. Animation 120–200ms, reduced motion honored.
+Radius: 4px for tags, tiles and menu items; 6px for buttons and fields; 8px for panels and dialogs. Full radius only for avatars. Panels are flat with a 1px border; shadows are reserved for menus, dialogs and toasts. Every link, button, summary, field and table row shares one hover transition: color, background, border, shadow and opacity over 160ms with `cubic-bezier(0.2, 0, 0, 1)`. Do not animate size or position on hover. Honor reduced motion. No page-level horizontal scrolling. Bottom navigation must respect safe-area insets and not cover content.
 
 ## 5. Components and interaction patterns
 
 | Component | Design contract |
 |---|---|
-| Button | Primary violet fill, secondary light neutral or outline, ghost text for low emphasis, destructive only for irreversible actions. Height 40–44px normally. One dominant action per section. |
-| Input / select | Persistent label, visible border, placeholder only as example, helper/error adjacent, explicit required indication. Do not use placeholder as label. |
-| Navigation | Clear label and active state; icons support text; `aria-current` for current page. Keep member primary vs secondary sections consistent. |
-| Search / filters | Search input with label, compact filter controls, active filter count and reset, result count, URL-compatible state concept. |
-| Avatar | 32px metadata, 40px discussion, 48px directory, 80–96px profile; initials fallback, decorative alt if adjacent name. |
+| Button | Primary violet fill, bordered outline for secondary, quiet for low emphasis. 6px radius, minimum height 44px. No pill buttons. |
+| Input / select | Persistent label above a boxed field with a 1px `input` border and 6px radius; helper or error text below. Focus adds a ring. Prefer native select for short lists, a searchable combobox for long ones. |
+| Navigation | Header links pair a 20px icon with a label and show the current page with a 3px orange underline and a filled icon; sidebar links with a tinted background and orange inset edge; bottom navigation with an orange top edge. Use `aria-current` and a filled icon where there is an icon. Unbuilt destinations stay visible, labeled `Segera`, and explain themselves in a toast. |
+| Panel | White surface with an optional titled header row (`panel-head`) holding at most one link or note. Rows are separated by dividers. |
+| Date tile | 48px tile with an orange top edge, day number and short month. For events only. |
+| Photo placeholder | Dashed muted box stating the intended subject and pixel size, with a `TODO` comment in the markup. |
+| Links | No underlines. Standalone links are semibold `brand-text`; titles and names change to `brand-text-hover` on hover; all show a pointer. A linked name inside a table adds a small caret so it reads as openable. Keep visible focus. |
+| Feed post | One panel per discussion: author row, date and category, title, full text, reaction and reply counts, then `Apresiasi`, `Balas`, `Simpan`. Replies expand in place with a labeled reply field; report sits in the post menu. |
+| Composer | A prompt button above the feed opens title, text and category fields with inline errors. A prototype post lasts while the page is open. |
+| Alumni card | Tinted cover, centered avatar, name, role and industry, cohort, city, skills, and a full-width `Ikuti` / `Mengikuti` button. |
+| Follow | One-way, immediate, no approval step and no public follower or following counts. It does not unlock hidden fields or messaging. |
+| Search / filters | Labeled boxed search and selects in a toolbar at the top of the result panel, with result count, active filter count, reset and URL-compatible state. |
+| Avatar | 36px header and replies, 40px composer and default, 48px post author, 72px directory card, 80px profile; initials fallback, decorative alt if adjacent name. |
 | List / article row | Strong title, readable excerpt, useful metadata, optional thumbnail; horizontal dividers; no entire-card button when nested links are present. |
-| Status indicator | Compact localized label; color is supplementary. Map states consistently; distinguish event approval from registration. |
+| Status indicator | Compact 4px-radius label with text; color is supplementary. Map states consistently; distinguish event approval from registration. |
 | Tabs | Underline or compact segmented control only when appropriate; keyboard interaction, visible selected state; do not imitate tabs with unrelated navigation. |
 | Dropdown / popover | Clear trigger, escape and outside dismissal, keyboard support, restrained shadow. |
 | Dialog | Clear title and consequence, cancel and confirm, focus trap/return if modal; native `dialog` preferred for prototype. |
@@ -104,27 +124,27 @@ Corner radius: 4px for compact controls, 6px default buttons/inputs, 8px for pan
 | Loading | Stable layout skeleton or clear progress indicator, no permanent fake loading. |
 | Error / restricted | Clear next step, retry where useful, no sensitive error details. |
 
-Icons: use a consistent Lucide-style outline set (20px standard, 16px inline, 24px navigation). Inline SVG is preferred for independent files; use `aria-hidden="true"` on decorative icons and accessible names for icon-only controls. Avoid emoji as UI icons. Maintain consistent stroke and alignment.
+Use the [Phosphor web icon font](https://github.com/phosphor-icons/web) with regular and fill weights, 20px for navigation and 16px inline. Fill distinguishes selected destinations and toggled actions alongside accessible state. Hide decorative glyphs from assistive technology with `aria-hidden="true"` and provide accessible names for icon-only controls.
 
 ## 6. Page archetypes
 
 | Area | Visual direction | Reference patterns |
 |---|---|---|
-| Public home | Institutional editorial landing page, clear introduction and joining CTA, editorial sections, authentic image or neutral fallback | Hero, approved aggregate metrics, event/news lists, footer |
-| Public news | Editorial lists and large readable headlines without serif | Lead article, category filters, byline, article reading view |
+| Public home | Institutional portal front page: program name, joining and sign-in actions, upcoming events, news, about and joining steps | Branded hero band, event panel, news list, ordered steps, footer |
+| Public news | Readable lists and headlines without serif | Lead article, category filters, byline, article reading view |
 | Authentication | Quiet, focused forms | Brand, heading, short guidance, labeled fields, recovery link |
 | Verification | Trust and clarity over decoration | Step indicator, identity form, privacy explanation, review summary, status timeline |
-| Member dashboard | Useful orientation, not vanity analytics | Profile completion, recent discussions, upcoming events, relevant announcements |
-| Alumni directory | Professional, searchable identity | Compact filters, avatars, names, academic/professional summary, paginated results |
-| Forum | Content-first professional discussion | Author row, title, excerpt, tags, replies/reactions, readable detail, composer |
+| Member dashboard | Useful orientation, not vanity analytics | Composer and discussion feed, profile card, upcoming events, relevant announcements |
+| Alumni directory | Professional, searchable identity | Compact filters, card grid with academic/professional summary and `Ikuti`, paginated results |
+| Forum | Content-first professional discussion | Composer, feed of full posts, in-place replies and reactions, filters, optional discussion page |
 | Community | Distinct group identity with restrained cover | Membership status, tabs, shared forum thread design, rules and moderator actions |
 | Events | Clear dates, eligibility and next action | Event row/card, registration status, proposal form, participant table |
 | Career | Structured job board | Job title, organization, location, employment type, expiry, external application label |
 | Mentoring | Expertise and consent | Mentor profile, availability, request dialog, request management, external coordination |
 | Profile/settings | Human identity and controlled disclosure | Profile header, sections, edit form, visibility controls and previews |
-| Admin | Efficient operational workspace | Queue counts, scoped tables, status filters, detail/review panels, decision dialog and audit history |
+| Admin | Efficient operational workspace that opens on pending decisions | Queue counts, scoped tables, status filters, detail/review panels, decision dialog and audit history |
 
-Do not add direct messaging, follows, student accounts, internal job applications, video conferencing or unsupported event features to fill empty space. Avoid showing private or invented institutional data. Use mock labels for provisional policy flows.
+Feeds stay bounded and chronological or member-sorted: no algorithmic ranking, no forced infinite scroll, no engagement prompts. Do not add direct messaging, student accounts, internal job applications, video conferencing or unsupported event features to fill empty space. Avoid showing private or invented institutional data. Use mock labels for provisional policy flows.
 
 ## 7. Content and accessibility
 
@@ -139,76 +159,215 @@ Do not add direct messaging, follows, student accounts, internal job application
 
 Every mockup is one full HTML5 file with its own document head, Tailwind browser CDN, theme tokens, complete markup and optional inline vanilla JavaScript. It must be understandable independently, with no imported shared layout, CSS, JS or component files. Repetition is intentional during design exploration. Static images and font resources may be referenced; keep them optional or provide reliable fallbacks. Do not use a bundler, npm, React, Next.js, templating, database, authentication, API requests, local credentials or production secrets.
 
-Use the same baseline head/theme in every file. The CDN below is a proposed Tailwind v4 prototype dependency, not a production dependency. Internet access is required for CDN styling and hosted fonts; the fallback font remains usable if the font fails, but styling requires Tailwind to load. For a later offline review, use an approved local or embedded compiled CSS alternative without shared imports. Use consistent CDN version across files and freeze it after validation. Inter is available under the SIL Open Font License; verify license and self-host or use `next/font` in production. The Google Fonts link below is optional for prototypes.
+Use the same baseline head and theme in every file. The prototype loads Tailwind CSS and Phosphor from pinned CDNs and Instrument Sans and Inter from Google Fonts. Internet access is required to reproduce the intended appearance. For offline review, use an approved local or embedded compiled CSS alternative without shared imports.
 
 ```html
 <!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <title>Nama Halaman | IKASI Universitas Widyatama</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <style>
+    /* One hover transition, and the brand surface of the header, navigation and hero.
+       Plain CSS on purpose, so it takes precedence over the layered Tailwind styles.
+       Pages without a hero omit the .hero parts. */
+    a, button, summary, input, select, textarea, tr {
+      transition-property: color, background-color, border-color, box-shadow, opacity;
+      transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+    .app-header, .app-nav, .hero {
+      --dark-end: #222327;
+      --arc: light-dark(rgb(255 255 255 / 0.08), transparent);
+      --gradient: linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, var(--dark-end)));
+      background-color: light-dark(#26166c, #222327);
+    }
+    .app-header, .app-nav {
+      --arc-x: calc(100% - 232px); --arc-y: 100%;
+      background-image: radial-gradient(circle at var(--arc-x) var(--arc-y), transparent 43px, var(--arc) 44px 45px, transparent 46px 77px, var(--arc) 78px 79px, transparent 80px 111px, var(--arc) 112px 113px, transparent 114px 145px, var(--arc) 146px 147px, transparent 148px 179px, var(--arc) 180px 181px, transparent 182px), var(--gradient);
+      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    }
+    .app-nav { --arc-y: 0px; }
+    @media (max-width: 767px) { .app-header, .app-nav { --arc-x: 100%; } }
+    .hero {
+      --dark-end: #272a3d;
+      --arc: light-dark(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.05));
+      background-image: radial-gradient(circle at 62% 100%, transparent 79px, var(--arc) 80px 81px, transparent 82px 139px, var(--arc) 140px 141px, transparent 142px 199px, var(--arc) 200px 201px, transparent 202px 259px, var(--arc) 260px 261px, transparent 262px 319px, var(--arc) 320px 321px, transparent 322px), var(--gradient);
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script>
+    const requestedTheme = new URLSearchParams(location.search).get('tema');
+    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="terang"] { color-scheme: light; }
+    :root[data-theme="gelap"] { color-scheme: dark; }
+  </style>
   <style type="text/tailwindcss">
     @theme {
       --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-heading: "Instrument Sans", var(--font-sans);
       --color-brand-primary: #26166c;
       --color-brand-secondary: #df731a;
       --color-brand-gold: #cba661;
-      --color-background: #ffffff;
-      --color-foreground: #242424;
-      --color-card: #ffffff;
-      --color-card-foreground: #242424;
-      --color-popover: #ffffff;
-      --color-popover-foreground: #242424;
-      --color-primary: #26166c;
+      --color-header: #26166c;
+      --color-header-muted: #d3cdef;
+      --color-background: light-dark(#f4f4f7, #18191c);
+      --color-foreground: light-dark(#1b1a22, #ededf0);
+      --color-body: light-dark(#4a4855, #c2c3ca);
+      --color-card: light-dark(#ffffff, #222327);
+      --color-card-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-popover: light-dark(#ffffff, #2a2b30);
+      --color-popover-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-primary: light-dark(#26166c, #4b38ad);
       --color-primary-foreground: #ffffff;
-      --color-secondary: #f4f2fa;
-      --color-secondary-foreground: #26166c;
-      --color-muted: #f7f6f3;
-      --color-muted-foreground: #626262;
-      --color-accent: #f8f1e9;
-      --color-accent-foreground: #85420f;
-      --color-border: #e6e5e2;
-      --color-input: #858585;
-      --color-ring: #6148b5;
-      --color-destructive: #b42318;
-      --color-destructive-foreground: #ffffff;
-      --color-success: #166534;
-      --color-success-surface: #f0fdf4;
-      --color-warning: #92400e;
-      --color-warning-surface: #fffbeb;
-      --color-info: #1d4ed8;
-      --color-info-surface: #eff6ff;
-      --color-danger-surface: #fef2f2;
+      --color-brand-text: light-dark(#26166c, #aea4e6);
+      --color-brand-text-hover: light-dark(#5a43c4, #d0caf5);
+      --color-secondary: light-dark(#edebf7, #2e2c42);
+      --color-secondary-foreground: light-dark(#26166c, #d3cdf3);
+      --color-muted: light-dark(#f1f1f5, #2c2d32);
+      --color-muted-foreground: light-dark(#696775, #a0a1aa);
+      --color-accent: light-dark(#fbefe3, #392919);
+      --color-accent-foreground: light-dark(#8a4310, #f5bd88);
+      --color-border: light-dark(#e9e8ee, #313238);
+      --color-input: light-dark(#d6d4de, #45464e);
+      --color-ring: light-dark(#5b43b5, #8f82d9);
+      --color-destructive: light-dark(#b42318, #ffb4a9);
+      --color-destructive-foreground: light-dark(#ffffff, #42120d);
+      --color-success: light-dark(#166534, #9fddb0);
+      --color-success-surface: light-dark(#e9f7ed, #203229);
+      --color-warning: light-dark(#92400e, #ffd093);
+      --color-warning-surface: light-dark(#fdf3df, #392b1d);
+      --color-info: light-dark(#1d4ed8, #b7cbff);
+      --color-info-surface: light-dark(#e8f0fe, #212b47);
+      --color-danger-surface: light-dark(#fdecec, #412723);
+      --color-scrim: light-dark(#242424, #000000);
       --radius-sm: 4px;
       --radius-md: 6px;
       --radius-lg: 8px;
-      --radius-xl: 12px;
     }
     @layer base {
-      body { @apply bg-background font-sans text-foreground text-[15px] leading-6; }
-      :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 3px; }
+      body { @apply bg-background font-sans text-[15px] leading-[23px] text-body; }
+      h1, h2, h3, h4 { @apply font-heading text-foreground; }
+      strong { color: var(--color-foreground); }
+      a[href], button:enabled, select:enabled, summary, label[for] { cursor: pointer; }
+      a[href]:active, button:enabled:active, summary:active { opacity: 0.7; }
+      a[href]:has(> img):hover { opacity: 0.85; }
+      button:disabled { cursor: not-allowed; }
+      :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+      [hidden] { display: none !important; }
+      [id] { scroll-margin-top: 5rem; }
+      summary { list-style: none; }
+      summary::-webkit-details-marker { display: none; }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
       }
     }
+    @layer components {
+      .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
+      .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
+      .app-header { @apply relative z-40 bg-header text-white; }
+      .app-nav { @apply sticky top-0 z-30 border-t border-white/12 bg-header text-white; }
+      .app-header :focus-visible, .app-nav :focus-visible { outline-color: #fff; }
+      .app-header .menu-panel :focus-visible, .app-nav .menu-panel :focus-visible { outline-color: var(--color-ring); }
+      .masthead { @apply flex h-16 items-center gap-2 lg:h-22; }
+      .topbar { @apply flex h-18 items-center gap-2 px-4 md:px-6; }
+      .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
+      .brand img { @apply h-auto w-28 lg:w-40; }
+      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block lg:text-[15px] lg:leading-5; }
+      .header-search { @apply h-11 w-64 rounded-md border border-white/20 bg-white/10 pr-3 pl-9 text-sm placeholder:text-header-muted hover:border-white/40 lg:w-80; }
+      .top-link { @apply flex h-14 items-center gap-2 px-3.5 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
+      .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
+      .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .top-link:focus-visible { outline-offset: -4px; }
+      .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
+      .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
+      .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
+      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/35 px-4 text-sm font-semibold hover:border-white/60 hover:bg-white/10 active:bg-white/20; }
+      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
+      .menu { @apply relative; }
+      .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
+      .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
+      .side-link { @apply flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-medium text-foreground hover:bg-muted active:bg-border; }
+      .side-link[data-planned] { @apply text-muted-foreground; }
+      .side-link[aria-current] { @apply bg-secondary font-semibold text-secondary-foreground; box-shadow: inset 3px 0 0 var(--color-brand-secondary); }
+      .side-group { @apply flex items-center px-3 pt-4 pb-1 text-xs font-semibold text-muted-foreground; }
+      .bottom-link { @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 font-medium text-muted-foreground hover:bg-muted active:bg-border; }
+      .bottom-link[aria-current] { @apply font-semibold text-brand-text; box-shadow: inset 0 3px 0 var(--color-brand-secondary); }
+      .icon { @apply inline-grid size-5 shrink-0 place-items-center text-[20px] leading-none; }
+      .icon-inline { @apply size-4 text-base; }
+      .icon-state > .ph-fill { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
+      .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
+      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-title { @apply text-base leading-6 font-semibold; }
+      .row { @apply px-4 py-4 md:px-5; }
+      .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
+      .item-title { @apply text-base leading-6 font-semibold; }
+      .meta { @apply text-[13px] leading-5 text-muted-foreground; }
+      .text-link { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .title-link { @apply hover:text-brand-text-hover; }
+      .follow-button { @apply inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-md border border-brand-text/45 px-3 text-sm font-semibold text-brand-text hover:border-brand-text hover:bg-secondary active:bg-secondary data-following:border-input data-following:bg-muted data-following:text-foreground; }
+      .post-icon { @apply grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border; }
+      .post-action { @apply inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-pressed:text-brand-text aria-expanded:text-brand-text; }
+      .reply-bubble { @apply min-w-0 flex-1 rounded-md bg-muted px-3 py-2 text-sm leading-[21px]; }
+      .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-sm leading-5 font-semibold; }
+      .button-primary { @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80; }
+      .button-outline { @apply border border-input bg-card text-foreground hover:bg-muted active:bg-border; }
+      .button-quiet { @apply text-foreground hover:bg-muted active:bg-border; }
+      .button:disabled { @apply bg-muted text-muted-foreground; }
+      .label { @apply mb-1.5 block text-[13px] leading-5 font-semibold text-foreground; }
+      .field { @apply min-h-11 w-full rounded-md border border-input bg-card px-3 py-2 text-sm leading-5 text-foreground; }
+      .field::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+      .field:enabled:hover { border-color: var(--color-muted-foreground); }
+      .field:focus { border-color: var(--color-brand-text); outline: 2px solid var(--color-ring); outline-offset: 0; }
+      .field[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .field:disabled { color: var(--color-muted-foreground); }
+      .search-field, .select-field { @apply relative; }
+      .search-field > .icon, .select-field > .icon { @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground; }
+      .search-field > .field { @apply pl-9; }
+      .search-field > .icon { @apply left-3; }
+      .select-field > .field { @apply appearance-none pr-9; }
+      .select-field > .icon { @apply right-3; }
+      .avatar { @apply inline-grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground; }
+      .status { @apply inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs leading-5 font-semibold; }
+      .date-tile { @apply block w-12 shrink-0 rounded-sm border border-t-3 border-border border-t-brand-secondary py-1 text-center; }
+      .photo-slot { @apply flex flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-input bg-muted p-3 text-center text-[13px] leading-5 text-muted-foreground; }
+      .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
+      .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
+      .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+    }
   </style>
 </head>
 <body>
-  <a href="#main" class="sr-only focus:not-sr-only">Lewati ke konten utama</a>
-  <main id="main" class="mx-auto max-w-[1200px] px-4 py-8 md:px-6 lg:px-8">
-    <h1 class="text-[26px] leading-[34px] font-bold tracking-[-0.03em] md:text-[32px] md:leading-10">Judul Halaman</h1>
-    <!-- Replace with the actual page markup. -->
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="app-header max-lg:sticky max-lg:top-0">
+    <div class="wrap masthead"><!-- brand, search and account controls --></div>
+  </header>
+  <nav aria-label="Navigasi anggota" class="app-nav hidden lg:block">
+    <div class="wrap"><div class="-ml-3.5 flex"><!-- icon and label links --></div></div>
+  </nav>
+  <main id="main" class="wrap py-6" tabindex="-1">
+    <h1 class="page-title">Judul Halaman</h1>
+    <section class="panel mt-5" aria-labelledby="judul-panel">
+      <div class="panel-head"><h2 id="judul-panel" class="panel-title">Judul panel</h2></div>
+      <!-- Replace with the actual page markup. -->
+    </section>
   </main>
 </body>
 </html>
 ```
 
-This is a starting convention, not a page template to import. Inline CSS may be added only where Tailwind utilities are insufficient. Use relative links to existing mockups. Mock buttons may simulate form validation, dialog, tab, filter, menu or simple local state; do not pretend to perform real registration, upload or approval. Avoid transmitting any form data; prevent default submit and use fictional inputs. Do not rely on cross-page localStorage or hidden dependencies. Provide a useful default state with JavaScript disabled where feasible.
+This is a starting convention, not a page template to import. Copy the shell markup and the shared end-of-body script from the closest reference page. Inline CSS may be added only where Tailwind utilities are insufficient. Use relative links to existing mockups. Mock buttons may simulate form validation, dialog, tab, filter, menu or simple local state; do not pretend to perform real registration, upload or approval. Avoid transmitting any form data; prevent default submit and use fictional inputs. Do not rely on cross-page localStorage or hidden dependencies. Provide a useful default state with JavaScript disabled where feasible.
 
 ## 9. Visual consistency and review
 
@@ -220,8 +379,8 @@ A mockup is ready for human review when:
 
 - [ ] The corresponding page is listed in `SITEMAP.md` and gallery navigation works.
 - [ ] The file opens independently with its declared external resources; no shared code imports or backend.
-- [ ] Visual hierarchy, Inter typography, semantic colors and shell match established reference pages.
-- [ ] Mobile and desktop layouts are usable without page-level overflow; key content is not clipped.
+- [ ] Visual hierarchy, Instrument Sans headings, Inter body text, semantic colors, and shell match the established reference pages.
+- [ ] Both themes have legible text, controls, status colors, and the correct logo. Mobile and desktop layouts keep key content visible without page-level overflow.
 - [ ] Core interactions and relevant empty, error, loading, restricted or status states are represented.
 - [ ] Text is Indonesian, realistic and fictional; sensitive information is not present.
 - [ ] Keyboard focus, headings, form labels, icons and basic contrast are reviewed.

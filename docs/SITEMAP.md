@@ -323,7 +323,7 @@ Paths below are relative to `mockups/`. Each row represents one unique HTML temp
 | Member | Beranda, Alumni, Forum, Komunitas, Kegiatan | Karier, Mentoring, Berita, Tersimpan; notification and profile menus |
 | Admin | Ringkasan, Keanggotaan, Aktivitas, Konten, Tata Kelola, Sistem | Scope indicator, breadcrumbs, back to member platform if eligible |
 
-Desktop member navigation may use a left rail with primary/secondary links and a compact top header. On mobile, use Beranda, Alumni, Forum, Komunitas, Lainnya as the proposed bottom navigation, with Kegiatan and secondary modules reachable from Lainnya; include an event shortcut on the dashboard. Admin mobile navigation uses a drawer and compact header rather than a second bottom bar. All navigation must indicate the current location and support keyboard use.
+Desktop member navigation uses a two-row top bar: logo, search, notifications and the account menu above; primary links with icons and a Lainnya menu for secondary modules below. Public pages use the same two rows. Following another member is an action on directory cards and profiles, not a separate page. Desktop admin navigation uses a grouped sidebar under a top bar. On mobile, use Beranda, Alumni, Forum, Komunitas, Lainnya as the proposed bottom navigation, with Kegiatan and secondary modules reachable from Lainnya; include an event shortcut on the dashboard. Admin mobile navigation uses a drawer and compact header rather than a second bottom bar. All navigation must indicate the current location and support keyboard use.
 
 ## 5. Access and visibility
 

@@ -114,6 +114,7 @@ Requirement IDs are stable references for implementation and acceptance testing.
 - **ALUM-04:** Show public-safe profile summaries only where the user explicitly opts in; full directory is member-only.
 - **ALUM-05:** Support incomplete-profile prompts without blocking core membership features.
 - **ALUM-06:** Protect directory access against bulk scraping, unbounded exports, and exposure of hidden fields.
+- **ALUM-07:** Verified members can follow and unfollow other verified members from the directory and profile. Following is one-way, takes effect without approval, shows no public follower or following counts, and grants no access to hidden fields. What a follow changes in feeds or notifications is not yet decided.
 
 ### 5.3 Forums and discussions
 
@@ -124,6 +125,7 @@ Requirement IDs are stable references for implementation and acceptance testing.
 - **FORUM-05:** Members can report inappropriate content; moderators can review, hide, restore, lock, or remove content with reasons.
 - **FORUM-06:** Sanitize rich text, validate uploads/links, and prevent unauthorized editing of other members' content.
 - **FORUM-07:** Prefer a professional discussion model over infinite viral feeds, public follower counts, or engagement bait.
+- **FORUM-08:** The member dashboard and forum present discussions as a feed: members read the full post, react, save, reply and start a discussion without opening a detail page. The feed stays paginated and sorted by member choice, with no algorithmic ranking. A discussion page remains available for direct links.
 
 ### 5.4 Communities and groups
 
@@ -196,7 +198,7 @@ Landing page → registration → email verification → academic identity submi
 
 ### 6.2 Discover and connect
 
-Dashboard/directory → search/filter alumni → view permitted profile → visit professional link or engage through a shared discussion/community. Direct messaging is not a required feature.
+Dashboard/directory → search/filter alumni → view permitted profile → follow, visit professional link or engage through a shared discussion/community. Direct messaging is not a required feature.
 
 ### 6.3 Join a discussion
 
@@ -302,11 +304,11 @@ Navigation should prioritize **Dashboard, Alumni, Forum, Communities, Events**. 
 
 ### 10.1 Visual direction
 
-**Style:** Modern editorial, clean, professional, warm, credible, and quietly premium. Inspiration: Substack/Medium for typography, reading rhythm, whitespace, and content hierarchy; LinkedIn for professional identity, forum interaction, and network-oriented content. Do not clone any source site's proprietary branding or layout.
+**Style:** Campus portal: institutional, clean, professional and credible, with a violet-to-blue branded header (flat card color in dark mode), content in white panels on a soft grey canvas, and readable article pages. Inspiration: LinkedIn for professional identity, forum interaction, and network-oriented content. Do not clone any source site's proprietary branding or layout.
 
 **Avoid:** Generic AI-generated SaaS aesthetics, excessive gradients, glowing backgrounds, oversized pill-shaped everything, glassmorphism, gratuitous floating cards, arbitrary blobs, emoji-heavy navigation, decorative dashboards without information value, and overly saturated accent usage.
 
-**Design vocabulary:** Strong typographic hierarchy; readable content columns; restrained dividers; considered whitespace; editorial article layouts; structured lists; useful metadata; modest card usage; subtle interaction states; minimal but distinctive university branding.
+**Design vocabulary:** Clear typographic hierarchy; titled panels; divided lists and tables; boxed form fields; small corners; readable article columns; useful metadata; subtle interaction states; minimal but distinctive university branding.
 
 ### 10.2 Brand palette
 
@@ -315,8 +317,8 @@ Navigation should prioritize **Dashboard, Alumni, Forum, Communities, Events**. 
 | Brand primary | `#26166C` | Main identity, navigation emphasis, primary actions |
 | Brand secondary | `#DF731A` | Select highlights, active accents, event/community details |
 | Premium accent (optional) | `#CBA661` | Rare decorative/editorial accent; never a default text color on light surfaces |
-| Background | Warm off-white / neutral | Comfortable editorial reading |
-| Surface | White / subtle neutral | Content surfaces and forms |
+| Background | Soft grey in light mode, charcoal in dark mode | Page canvas behind content panels |
+| Surface | Theme-aware surfaces and state colors | Content surfaces and forms |
 | Text | Near-black neutral | Primary reading text |
 | Muted text | Accessible neutral gray | Metadata and supporting copy |
 | Border | Low-contrast neutral | Dividers and structure |
@@ -325,18 +327,18 @@ Define semantic tokens using CSS variables and Tailwind/shadcn conventions (`bac
 
 ### 10.3 Typography
 
-Use an entirely sans-serif typographic system for headings, article titles, body text, navigation, and UI. Achieve a Medium-inspired editorial character through strong font weight, restrained negative tracking, generous whitespace, and comfortable reading rhythm rather than serif typography. The recommended baseline is Inter for all text roles, with system sans-serif fallbacks. Follow `DESIGN_SYSTEM.md` for the exact scale, font sourcing, line height, and layout rules. No serif display headings.
+Use Instrument Sans for headings and Inter for body text, navigation, and UI labels, with system sans-serif fallbacks. Use strong hierarchy, restrained negative tracking, generous whitespace, and a comfortable reading rhythm. Follow `DESIGN_SYSTEM.md` for the exact scale, font sourcing, line height, and layout rules.
 
 ### 10.4 Layout and components
 
 - Build on **shadcn/ui primitives** and **Tailwind CSS**; customize via semantic tokens rather than one-off styles.
 - Use responsive grid and generous but disciplined spacing; reading-focused content should have a comfortable maximum line length.
-- Forum layout should emphasize author identity, discussion content, reply context, and clear interaction affordances; avoid mimicking an infinite engagement feed.
+- Forum layout is a readable feed that emphasizes author identity, discussion content, reply context, and clear interaction affordances; avoid infinite scrolling and engagement-driven ranking.
 - Prefer clear lists and tables for administration; cards only when they improve scanning.
 - Use consistent page headers, breadcrumbs where useful, empty states, loading/skeleton states, error states, confirmations, and pagination.
 - Forms require persistent labels, validation messages, keyboard accessibility, and clear success/failure feedback.
 - Use minimal animation, respect reduced-motion preferences, and avoid layout shifts.
-- Support light mode as the baseline. Dark mode is optional and must not compromise contrast or brand coherence.
+- Support light and dark mode with coherent brand treatment and accessible contrast in both.
 
 ### 10.5 Content and language
 
@@ -513,7 +515,7 @@ A capability is acceptable when its key flow works end-to-end, unauthorized acce
 - Events: all verified alumni may propose; officers approve before publication.
 - PRD covers careers, mentorship, news, and notifications as well as core networking features.
 - UI language: Indonesian; PRD language: English.
-- Design: clean editorial inspiration from Substack/Medium; professional discussion cues from LinkedIn; all headings and body text use sans-serif typography.
+- Design: campus portal direction (violet-to-blue header, content panels, boxed fields, small corners); professional discussion cues from LinkedIn; all headings and body text use sans-serif typography.
 - Brand: primary `#26166C`, secondary `#DF731A`, optional gold `#CBA661`.
 - Tech: Better-T-Stack scaffold with Next.js self backend, oRPC, Better Auth, PostgreSQL, Drizzle, pnpm, Biome, Turborepo, Tailwind, shadcn/ui.
 - Architecture: one Next.js application, feature-oriented modular monolith; avoid splitting app-specific logic into many packages.
@@ -529,7 +531,7 @@ These are not blockers to using this PRD, but should not be silently invented by
 - Which officer positions may approve events, verify alumni, or moderate content?
 - Are event waitlists, RSVP deadlines, and attendance certificates required?
 - What data retention, deletion, and appeals policies are approved by the institution?
-- Is there an official university brand/font usage guide that overrides proposed editorial styling?
+- Is there an official university brand/font usage guide that overrides the proposed styling?
 
 When an open policy affects security or privacy, implement the safer restricted default and document the assumption for human review.
 
