@@ -232,6 +232,7 @@
           <header class="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1 class="page-title wrap-anywhere" id="title">Pengajuan kegiatan</h1>
             <span id="badge"></span>
+            <span id="access-tag"></span>
           </header>
           <p class="meta mt-1" id="subtitle"></p>
           <div class="mt-5 grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
@@ -259,6 +260,21 @@
                   <button type="button" class="button button-primary mt-3 w-full" id="publish" hidden>Publikasikan kegiatan</button>
                 </div>
               </section>
+              <section class="panel" id="access-panel" aria-labelledby="access-title" hidden>
+                <div class="panel-head gap-y-1 py-3"><h2 class="panel-title" id="access-title">Siapa yang bisa melihat</h2><span class="tag">Usulan kebijakan</span></div>
+                <fieldset class="space-y-2 p-4" aria-describedby="access-help">
+                  <legend class="sr-only">Akses kegiatan</legend>
+                  <label class="flex items-start gap-3 rounded-md border border-border p-3 text-sm has-checked:border-primary">
+                    <input type="radio" class="mt-0.5 size-4 shrink-0" name="access" value="members" checked>
+                    <span><span class="block font-semibold text-foreground">Khusus alumni</span><span class="meta block">Hanya alumni terverifikasi dan akun berwenang.</span></span>
+                  </label>
+                  <label class="flex items-start gap-3 rounded-md border border-border p-3 text-sm has-checked:border-primary">
+                    <input type="radio" class="mt-0.5 size-4 shrink-0" name="access" value="public">
+                    <span><span class="block font-semibold text-foreground">Publik</span><span class="meta block">Siapa pun di internet, dan bisa muncul di mesin pencari.</span></span>
+                  </label>
+                  <p class="meta" id="access-help">Berlaku saat kegiatan dipublikasikan. Halaman publik tidak menampilkan nama pengusul, peserta, tautan pertemuan, atau data anggota lain.</p>
+                </fieldset>
+              </section>
               <section class="panel" aria-labelledby="proposer-title">
                 <div class="panel-head"><h2 class="panel-title" id="proposer-title">Pengusul</h2></div>
                 <div class="row text-sm"><p class="font-semibold text-foreground" id="who"></p><p class="meta" id="who-cohort"></p><a class="inline-flex min-h-11 items-center text-link" id="who-link" href="../alumni/detail.html">Buka detail alumni</a></div>
@@ -270,6 +286,7 @@
             </div>
           </div>
         </div>
+        <p class="proto-note mt-4">Catatan prototipe: pengaturan akses publik masih usulan kebijakan. Pilihannya muncul setelah pengajuan disetujui, dan pengusul tidak bisa menentukannya untuk pengajuan sendiri. <a class="inline-flex min-h-11 items-center text-link" href="proposal-detail.html?id=buku">Contoh pengajuan disetujui</a></p>
         <div class="panel row mt-3 py-10 text-center" id="missing" hidden>
           <h1 class="item-title">Pengajuan tidak ditemukan</h1>
           <p class="mt-1 text-muted-foreground">Data contoh ini tidak tersedia.</p>
@@ -333,7 +350,7 @@
   <dialog id="publish-dialog" class="dialog" aria-labelledby="publish-dialog-title">
     <form method="dialog" novalidate>
       <h2 class="text-lg font-semibold" id="publish-dialog-title">Publikasikan kegiatan?</h2>
-      <p class="mt-2 text-sm">Kegiatan tampil di ruang anggota. Pendaftaran mengikuti masa yang diajukan.</p>
+      <p class="mt-2 text-sm" id="publish-audience"></p>
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
         <button type="submit" value="yes" class="button button-primary">Publikasikan</button>
@@ -425,6 +442,8 @@
       dialog.showModal();
     }
     const proposals = {"riset": {"key": "riset", "title": "Lokakarya riset pengguna untuk tim kecil", "image": "sql-workshop", "state": "pending", "who": "lintang", "name": "Lintang Ayuningtyas", "cohort": 2017, "submitted": ["2026-12-03", "3 Desember 2026"], "when": "27 Februari 2027, 09.00–12.00 WIB", "place": "Ruang serbaguna, Bandung", "capacity": 24, "window": "25 Januari – 24 Februari 2027", "html": "<p>Latihan menyusun wawancara singkat dan merangkum temuannya.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Menyusun pertanyaan<\/p><\/li><li><p>Latihan berpasangan<\/p><\/li><li><p>Merangkum temuan<\/p><\/li><\/ul>", "history": [["Dikirim untuk ditinjau", "3 Desember 2026"]], "note": ""}, "magang": {"key": "magang", "title": "Obrolan karier: dari magang ke analis", "image": "career-sharing", "state": "pending", "who": "aditya", "name": "Aditya Lazuardi", "cohort": 2017, "submitted": ["2026-12-02", "2 Desember 2026"], "when": "30 Januari 2027, 13.00–15.00 WIB", "place": "Ruang serbaguna, Bandung", "capacity": 30, "window": "28 Desember 2026 – 27 Januari 2027", "html": "<p>Obrolan santai tentang peralihan dari magang menjadi analis tetap.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Menyusun portofolio<\/p><\/li><li><p>Menghadapi wawancara<\/p><\/li><li><p>Bulan pertama bekerja<\/p><\/li><\/ul>", "history": [["Dikirim untuk ditinjau", "2 Desember 2026"]], "note": ""}, "dasbor-pemula": {"key": "dasbor-pemula", "title": "Lokakarya dasbor untuk pemula", "image": "dashboard-review", "state": "changes", "who": "aditya", "name": "Aditya Lazuardi", "cohort": 2017, "submitted": ["2026-11-27", "27 November 2026"], "when": "6 Februari 2027, 09.00–12.00 WIB", "place": "Bandung", "capacity": 25, "window": "4 Januari – 3 Februari 2027", "html": "<p>Latihan menyusun dasbor pertama dari data contoh, dipandu rekan alumni.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Memilih metrik<\/p><\/li><li><p>Menata tampilan<\/p><\/li><li><p>Memberi dan menerima masukan<\/p><\/li><\/ul>", "history": [["Pengurus meminta perbaikan", "30 November 2026"], ["Dikirim untuk ditinjau", "27 November 2026"]], "note": "Cantumkan nama ruangan dan pastikan kapasitasnya sesuai dengan ruang tersebut."}, "buku": {"key": "buku", "title": "Diskusi buku: data untuk keputusan", "image": "alumni-breakfast", "state": "approved", "who": "aditya", "name": "Aditya Lazuardi", "cohort": 2017, "submitted": ["2026-11-20", "20 November 2026"], "when": "13 Februari 2027, 09.00–11.00 WIB", "place": "Perpustakaan lantai 2, Bandung", "capacity": 15, "window": "11 Januari – 10 Februari 2027", "html": "<p>Membahas satu buku tentang pengambilan keputusan berbasis data.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Pokok gagasan buku<\/p><\/li><li><p>Penerapan di tempat kerja<\/p><\/li><\/ul>", "history": [["Disetujui pengurus", "26 November 2026"], ["Dikirim untuk ditinjau", "20 November 2026"]], "note": ""}, "bazar": {"key": "bazar", "title": "Bazar produk alumni", "image": "alumni-gathering", "state": "rejected", "who": "aditya", "name": "Aditya Lazuardi", "cohort": 2017, "submitted": ["2026-11-09", "9 November 2026"], "when": "26 Desember 2026, 09.00–15.00 WIB", "place": "Halaman kampus, Bandung", "capacity": 100, "window": "30 November – 20 Desember 2026", "html": "<p>Alumni menawarkan produk usaha masing-masing.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Stan produk<\/p><\/li><li><p>Sesi perkenalan usaha<\/p><\/li><\/ul>", "history": [["Ditolak pengurus", "13 November 2026"], ["Dikirim untuk ditinjau", "9 November 2026"]], "note": "Platform belum mendukung kegiatan yang melibatkan transaksi jual beli."}};
+    const accessTags = { true: '<span class="tag"><i class="ph ph-globe" aria-hidden="true"></i> Publik</span>', false: '<span class="tag"><i class="ph ph-lock-simple" aria-hidden="true"></i> Khusus alumni</span>' };
+    const chosenPublic = () => document.querySelector('input[name="access"]:checked').value === 'public';
     const badges = {"pending": "<span class=\"status bg-info-surface text-info\"><i class=\"ph ph-clock\" aria-hidden=\"true\"><\/i> Menunggu peninjauan<\/span>", "changes": "<span class=\"status bg-warning-surface text-warning\"><i class=\"ph ph-warning\" aria-hidden=\"true\"><\/i> Perbaikan diminta<\/span>", "approved": "<span class=\"status bg-success-surface text-success\"><i class=\"ph ph-check-circle\" aria-hidden=\"true\"><\/i> Disetujui, belum tayang<\/span>", "rejected": "<span class=\"status bg-danger-surface text-destructive\"><i class=\"ph ph-x-circle\" aria-hidden=\"true\"><\/i> Ditolak<\/span>", "published": "<span class=\"status bg-success-surface text-success\"><i class=\"ph ph-broadcast\" aria-hidden=\"true\"><\/i> Tayang<\/span>", "completed": "<span class=\"status bg-muted text-muted-foreground\"><i class=\"ph ph-flag-checkered\" aria-hidden=\"true\"><\/i> Selesai<\/span>", "cancelled": "<span class=\"status bg-danger-surface text-destructive\"><i class=\"ph ph-prohibit\" aria-hidden=\"true\"><\/i> Dibatalkan<\/span>"};
     const TODAY = '4 Desember 2026';
     function log(title, detail, date = TODAY) {
@@ -445,12 +464,14 @@
       const waiting = proposal.state === 'pending';
       byId('decide').hidden = !waiting || own;
       byId('publish').hidden = proposal.state !== 'approved' || own;
+      byId('access-panel').hidden = byId('publish').hidden;
+      byId('access-tag').innerHTML = proposal.state === 'published' ? accessTags[proposal.public] : '';
       const text = {
         pending: 'Setujui, minta perbaikan, atau tolak.',
         changes: 'Menunggu perbaikan dari pengusul. ' + proposal.note,
         approved: 'Disetujui. Kegiatan belum tampil sampai dipublikasikan.',
         rejected: 'Ditolak. ' + proposal.note,
-        published: 'Sudah tayang di ruang anggota.',
+        published: proposal.public ? 'Sudah tayang di ruang anggota dan halaman publik. Akses diubah dari detail kegiatan.' : 'Sudah tayang di ruang anggota saja. Akses diubah dari detail kegiatan.',
       }[proposal.state];
       byId('decision-text').textContent = own && (waiting || proposal.state === 'approved')
         ? 'Anda yang mengajukan kegiatan ini. Pengurus lain harus meninjaunya.' : text.trim();
@@ -488,14 +509,21 @@
         const b = check(byId('note'), choice && choice !== 'approved' && !byId('note').value.trim() ? 'Tulis catatan untuk pengusul.' : '');
         return a && b;
       }));
-      byId('publish').addEventListener('click', () => ask(byId('publish-dialog'), () => {
-        proposal.state = 'published';
-        log('Dipublikasikan', '');
-        show();
-        // the event pages show stored sample data, so they do not reflect this change
-        showToast('Kegiatan contoh dipublikasikan.');
-        focusTitle();
-      }));
+      byId('publish').addEventListener('click', () => {
+        const next = chosenPublic();
+        byId('publish-audience').textContent = next
+          ? 'Kegiatan tampil di ruang anggota dan halaman publik, bisa dilihat siapa pun di internet. Pendaftaran tetap hanya untuk alumni terverifikasi.'
+          : 'Kegiatan tampil di ruang anggota saja, tidak di halaman publik. Pendaftaran mengikuti masa yang diajukan.';
+        ask(byId('publish-dialog'), () => {
+          proposal.state = 'published';
+          proposal.public = next;
+          log('Dipublikasikan', next ? 'Akses publik' : 'Khusus alumni');
+          show();
+          // the event pages show stored sample data, so they do not reflect this change
+          showToast('Kegiatan contoh dipublikasikan.');
+          focusTitle();
+        });
+      });
       applyThemeToLinks();
     }
   </script>

@@ -269,6 +269,23 @@
                   <button type="button" class="button button-quiet w-full text-destructive" id="take-down" hidden>Turunkan lowongan</button>
                 </div>
               </section>
+              <section class="panel" id="access-panel" aria-labelledby="access-title" hidden>
+                <div class="panel-head gap-y-1 py-3"><h2 class="panel-title" id="access-title">Siapa yang bisa melihat</h2><span class="tag">Usulan kebijakan</span></div>
+                <fieldset class="space-y-2 p-4" aria-describedby="access-help">
+                  <legend class="sr-only">Akses lowongan</legend>
+                  <label class="flex items-start gap-3 rounded-md border border-border p-3 text-sm has-checked:border-primary">
+                    <input type="radio" class="mt-0.5 size-4 shrink-0" name="access" value="members" checked>
+                    <span><span class="block font-semibold text-foreground">Khusus alumni</span><span class="meta block">Hanya alumni terverifikasi dan akun berwenang.</span></span>
+                  </label>
+                  <label class="flex items-start gap-3 rounded-md border border-border p-3 text-sm has-checked:border-primary">
+                    <input type="radio" class="mt-0.5 size-4 shrink-0" name="access" value="public">
+                    <span><span class="block font-semibold text-foreground">Publik</span><span class="meta block">Siapa pun di internet, dan bisa muncul di mesin pencari.</span></span>
+                  </label>
+                  <p class="meta" id="access-help">Halaman publik tidak menampilkan siapa yang membagikan lowongan atau kontak anggota. Tautan lamaran tetap tampil. Sebelum memilih Publik, pastikan deskripsi tidak memuat data pribadi.</p>
+                  <p class="text-sm text-warning" id="access-warning" role="status"></p>
+                  <button type="button" class="button button-outline w-full" id="access-save" hidden>Simpan akses</button>
+                </fieldset>
+              </section>
               <section class="panel" aria-labelledby="history-title">
                 <div class="panel-head"><h2 class="panel-title" id="history-title">Riwayat</h2></div>
                 <ol class="divide-y divide-border" id="history"></ol>
@@ -276,6 +293,7 @@
             </div>
           </div>
         </div>
+        <p class="proto-note mt-4">Catatan prototipe: pengaturan akses publik masih usulan kebijakan. Hanya pengurus berwenang dan administrator program yang bisa mengubahnya, tidak untuk lowongan yang mereka bagikan sendiri.</p>
         <div class="panel row mt-3 py-10 text-center" id="missing" hidden>
           <h1 class="item-title">Lowongan tidak ditemukan</h1>
           <p class="mt-1 text-muted-foreground">Data contoh ini tidak tersedia.</p>
@@ -324,9 +342,20 @@
     <form method="dialog" novalidate>
       <h2 class="text-lg font-semibold" id="approve-dialog-title">Tayangkan lowongan?</h2>
       <p class="mt-2 text-sm">Pastikan tautan lamaran bisa dibuka dan tidak meminta biaya.</p>
+      <p class="mt-2 text-sm" id="approve-audience"></p>
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
         <button type="submit" value="yes" class="button button-primary">Tayangkan</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="access-dialog" class="dialog" aria-labelledby="access-dialog-title">
+    <form method="dialog" novalidate>
+      <h2 class="text-lg font-semibold" id="access-dialog-title">Jadikan publik?</h2>
+      <p class="mt-2 text-sm">Siapa pun di internet bisa membaca lowongan ini dan membuka tautan lamarannya. Nama pembagi dan kontak anggota tetap tidak ditampilkan.</p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
+        <button type="submit" value="yes" class="button button-primary">Jadikan publik</button>
       </div>
     </form>
   </dialog>
@@ -467,6 +496,10 @@
       dialog.showModal();
     }
     const jobs = {"kualitas": {"key": "kualitas", "title": "Analis Kualitas Data", "org": "Sagara Layanan Informatika", "initials": "SL", "logo": "sagara", "kind": "Penuh waktu", "place": "Bandung · Hibrida", "closes": ["2027-01-08", "8 Januari 2027"], "who": "aditya", "by": "Aditya Lazuardi", "posted": ["2026-12-03", "3 Desember 2026"], "state": "pending", "html": "<p>Menjaga kualitas data transaksi yang dipakai tim layanan.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menyusun aturan pemeriksaan data<\/p><\/li><li><p>Menelusuri sumber data yang tidak sesuai<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Terbiasa menulis kueri SQL<\/p><\/li><li><p>Teliti mencatat temuan<\/p><\/li><\/ul>", "history": [["Dikirim untuk ditinjau", "3 Desember 2026", ""]], "reports": [], "link": "https://example.com/karier/kualitas", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/sagara.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "erp-junior": {"key": "erp-junior", "title": "Konsultan ERP Junior", "org": "Mitra Proses Nusantara", "initials": "MP", "logo": "", "kind": "Kontrak", "place": "Jakarta · Di kantor", "closes": ["2027-01-04", "4 Januari 2027"], "who": "ayudia", "by": "Ayudia Kirana", "posted": ["2026-12-02", "2 Desember 2026"], "state": "pending", "html": "<p>Mendampingi penerapan ERP di perusahaan ritel.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Mencatat kebutuhan pengguna<\/p><\/li><li><p>Membantu uji coba modul<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Memahami proses persediaan<\/p><\/li><li><p>Bersedia bekerja di lokasi klien<\/p><\/li><\/ul>", "history": [["Dikirim untuk ditinjau", "2 Desember 2026", ""]], "reports": [], "link": "https://example.com/karier/erp-junior", "mark": "<span class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-muted font-heading text-xs font-bold text-foreground\" aria-hidden=\"true\">MP<\/span>"}, "analis-data": {"key": "analis-data", "title": "Analis Data", "org": "Lintas Reka Logistik", "initials": "LR", "logo": "lintas-reka", "kind": "Penuh waktu", "place": "Bandung · Hibrida", "closes": ["2026-12-31", "31 Desember 2026"], "who": "nara", "by": "Nara Prabaswari", "posted": ["2026-12-01", "1 Desember 2026"], "state": "published", "html": "<p>Membantu tim operasional memahami selisih stok dan keterlambatan pengiriman.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menyusun definisi metrik bersama tim gudang<\/p><\/li><li><p>Merawat dasbor harian<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Terbiasa menulis kueri SQL<\/p><\/li><li><p>Mampu menjelaskan temuan kepada orang nonteknis<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "1 Desember 2026", ""], ["Dikirim untuk ditinjau", "1 Desember 2026", ""]], "reports": [], "link": "https://example.com/karier/analis-data", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/lintas-reka.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "magang-produk": {"key": "magang-produk", "title": "Magang Analis Produk", "org": "Ruang Produk Kolektif", "initials": "RP", "logo": "ruang-produk", "kind": "Magang", "place": "Bandung · Di kantor", "closes": ["2026-12-10", "10 Desember 2026"], "who": "lintang", "by": "Lintang Ayuningtyas", "posted": ["2026-11-30", "30 November 2026"], "state": "published", "html": "<p>Belajar riset pengguna dan analisis produk bersama tim kecil.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Merangkum hasil wawancara<\/p><\/li><li><p>Membantu menyusun laporan pemakaian<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Nyaman menulis<\/p><\/li><li><p>Tertarik pada riset pengguna<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "30 November 2026", ""], ["Dikirim untuk ditinjau", "30 November 2026", ""]], "reports": [["L-006", "Tautan lamaran rusak atau mencurigakan"]], "link": "https://example.com/karier/magang-produk", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/ruang-produk.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "analis-sistem": {"key": "analis-sistem", "title": "Analis Sistem", "org": "Cakrawala Mitra Solusi", "initials": "CM", "logo": "cakrawala-mitra", "kind": "Penuh waktu", "place": "Jakarta · Di kantor", "closes": ["2027-01-15", "15 Januari 2027"], "who": "bima", "by": "Bima Reksanata", "posted": ["2026-11-28", "28 November 2026"], "state": "published", "html": "<p>Menerjemahkan kebutuhan unit bisnis menjadi rancangan sistem.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Memetakan proses<\/p><\/li><li><p>Menulis dokumen kebutuhan<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Memahami pemodelan proses<\/p><\/li><li><p>Pengalaman minimal satu tahun<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "28 November 2026", ""], ["Dikirim untuk ditinjau", "28 November 2026", ""]], "reports": [], "link": "https://example.com/karier/analis-sistem", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/cakrawala-mitra.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "front-end": {"key": "front-end", "title": "Pengembang Front-end", "org": "Karsa Digital Studio", "initials": "KD", "logo": "karsa-digital", "kind": "Kontrak", "place": "Seluruh Indonesia · Jarak jauh", "closes": ["2026-12-24", "24 Desember 2026"], "who": "lintang", "by": "Lintang Ayuningtyas", "posted": ["2026-11-25", "25 November 2026"], "state": "published", "html": "<p>Membangun antarmuka web untuk beberapa klien studio.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menyusun komponen antarmuka<\/p><\/li><li><p>Memeriksa aksesibilitas<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Menguasai HTML, CSS, dan JavaScript<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "25 November 2026", ""], ["Dikirim untuk ditinjau", "25 November 2026", ""]], "reports": [], "link": "https://example.com/karier/front-end", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/karsa-digital.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "magang-uji": {"key": "magang-uji", "title": "Magang Pengujian Perangkat Lunak", "org": "Uji Nusa Teknologi", "initials": "UN", "logo": "uji-nusa", "kind": "Magang", "place": "Seluruh Indonesia · Jarak jauh", "closes": ["2026-12-20", "20 Desember 2026"], "who": "ratri", "by": "Ratri Tirtaningsih", "posted": ["2026-11-20", "20 November 2026"], "state": "published", "html": "<p>Membantu menyusun dan menjalankan kasus uji.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menulis kasus uji<\/p><\/li><li><p>Mencatat temuan<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Mahir mencatat dengan rapi<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "20 November 2026", ""], ["Dikirim untuk ditinjau", "20 November 2026", ""]], "reports": [], "link": "https://example.com/karier/magang-uji", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/uji-nusa.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "dukungan": {"key": "dukungan", "title": "Staf Dukungan Aplikasi", "org": "Sagara Layanan Informatika", "initials": "SL", "logo": "sagara", "kind": "Penuh waktu", "place": "Bandung · Di kantor", "closes": ["2026-12-18", "18 Desember 2026"], "who": "aditya", "by": "Aditya Lazuardi", "posted": ["2026-11-18", "18 November 2026"], "state": "published", "html": "<p>Membantu pengguna aplikasi layanan dan meneruskan kendala ke tim pengembang.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menjawab laporan pengguna<\/p><\/li><li><p>Mencatat kendala berulang<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Sabar menjelaskan<\/p><\/li><li><p>Memahami dasar basis data<\/p><\/li><\/ul>", "history": [["Disetujui dan ditayangkan", "18 November 2026", ""], ["Dikirim untuk ditinjau", "18 November 2026", ""]], "reports": [], "link": "https://example.com/karier/dukungan", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/sagara.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "dokumentasi": {"key": "dokumentasi", "title": "Magang Dokumentasi Sistem", "org": "Sagara Layanan Informatika", "initials": "SL", "logo": "sagara", "kind": "Magang", "place": "Bandung · Di kantor", "closes": ["2026-12-31", "31 Desember 2026"], "who": "aditya", "by": "Aditya Lazuardi", "posted": ["2026-11-27", "27 November 2026"], "state": "changes", "html": "<p>Menyusun dokumentasi sistem internal.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menulis panduan pengguna<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Nyaman menulis<\/p><\/li><\/ul>", "history": [["Perbaikan diminta", "29 November 2026", "Cantumkan durasi magang dan tautan lamaran yang bisa dibuka."], ["Dikirim untuk ditinjau", "27 November 2026", ""]], "reports": [], "link": "https://example.com/karier/dokumentasi", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/sagara.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "basis-data": {"key": "basis-data", "title": "Admin Basis Data", "org": "Sagara Layanan Informatika", "initials": "SL", "logo": "sagara", "kind": "Penuh waktu", "place": "Bandung · Di kantor", "closes": ["2026-11-30", "30 November 2026"], "who": "aditya", "by": "Aditya Lazuardi", "posted": ["2026-11-02", "2 November 2026"], "state": "expired", "html": "<p>Merawat basis data aplikasi layanan.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Mengatur cadangan data<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Berpengalaman mengelola basis data relasional<\/p><\/li><\/ul>", "history": [["Berakhir sesuai tanggal tutup", "30 November 2026", ""], ["Disetujui dan ditayangkan", "2 November 2026", ""], ["Dikirim untuk ditinjau", "2 November 2026", ""]], "reports": [], "link": "https://example.com/karier/basis-data", "mark": "<img class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-white\" src=\"../../assets/companies/sagara.svg\" width=\"40\" height=\"40\" alt=\"\">"}, "media-sosial": {"key": "media-sosial", "title": "Admin Media Sosial", "org": "Peluang Cepat Karier", "initials": "PC", "logo": "", "kind": "Kontrak", "place": "Seluruh Indonesia · Jarak jauh", "closes": ["2026-12-15", "15 Desember 2026"], "who": "galih", "by": "Galih Prameswara", "posted": ["2026-11-26", "26 November 2026"], "state": "removed", "html": "<p>Mengelola unggahan harian.<\/p><p><strong>Tanggung jawab<\/strong><\/p><ul><li><p>Menjadwalkan unggahan<\/p><\/li><\/ul><p><strong>Kualifikasi<\/strong><\/p><ul><li><p>Aktif di media sosial<\/p><\/li><\/ul>", "history": [["Diturunkan", "29 November 2026", "Pelamar diminta membayar biaya pendaftaran."], ["Disetujui dan ditayangkan", "26 November 2026", ""], ["Dikirim untuk ditinjau", "26 November 2026", ""]], "reports": [], "link": "https://example.com/karier/media-sosial", "mark": "<span class=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-muted font-heading text-xs font-bold text-foreground\" aria-hidden=\"true\">PC<\/span>"}};
+    // sample postings already listed on the public pages; every other record stays member-only
+    for (const key of ['analis-data', 'analis-sistem', 'front-end', 'magang-uji']) jobs[key].public = true;
+    const accessTags = { true: '<span class="tag"><i class="ph ph-globe" aria-hidden="true"></i> Publik</span>', false: '<span class="tag"><i class="ph ph-lock-simple" aria-hidden="true"></i> Khusus alumni</span>' };
+    const chosenPublic = () => document.querySelector('input[name="access"]:checked').value === 'public';
     const badges = {"pending": "<span class=\"status bg-info-surface text-info\"><i class=\"ph ph-clock\" aria-hidden=\"true\"><\/i> Menunggu peninjauan<\/span>", "changes": "<span class=\"status bg-warning-surface text-warning\"><i class=\"ph ph-warning\" aria-hidden=\"true\"><\/i> Perbaikan diminta<\/span>", "published": "<span class=\"status bg-success-surface text-success\"><i class=\"ph ph-broadcast\" aria-hidden=\"true\"><\/i> Tayang<\/span>", "rejected": "<span class=\"status bg-danger-surface text-destructive\"><i class=\"ph ph-x-circle\" aria-hidden=\"true\"><\/i> Ditolak<\/span>", "expired": "<span class=\"status bg-muted text-muted-foreground\"><i class=\"ph ph-flag-checkered\" aria-hidden=\"true\"><\/i> Kedaluwarsa<\/span>", "removed": "<span class=\"status bg-danger-surface text-destructive\"><i class=\"ph ph-prohibit\" aria-hidden=\"true\"><\/i> Diturunkan<\/span>"};
     function log(title, detail, date = '4 Desember 2026') {
       const entry = el('li', 'px-4 py-3 md:px-5');
@@ -484,7 +517,7 @@
     const job = Object.hasOwn(jobs, wanted) ? jobs[wanted] : null;
     const mine = params.get('lihat') === 'milik-sendiri';
     function show() {
-      byId('badges').innerHTML = badges[job.state];
+      byId('badges').innerHTML = badges[job.state] + (job.state === 'published' ? accessTags[Boolean(job.public)] : '');
       const pending = job.state === 'pending' && !mine;
       for (const id of ['approve', 'changes', 'reject']) byId(id).hidden = !pending;
       for (const id of ['close-job', 'take-down']) byId(id).hidden = job.state !== 'published';
@@ -496,6 +529,28 @@
         expired: 'Tanggal tutup sudah lewat. Tidak ada tindakan lain.',
         removed: 'Lowongan sudah diturunkan. Tidak ada tindakan lain.',
       }[job.state];
+      showAccess();
+    }
+    // a pending posting applies the choice on approval; a live one saves it on its own
+    function showAccess() {
+      byId('access-panel').hidden = mine || (job.state !== 'pending' && job.state !== 'published');
+      document.querySelector('input[name="access"][value="' + (job.public ? 'public' : 'members') + '"]').checked = true;
+      byId('access-save').hidden = job.state !== 'published';
+      warnAccess();
+    }
+    function warnAccess() {
+      const next = chosenPublic();
+      let warning = '';
+      if (job.state === 'pending') warning = next ? 'Akses publik berlaku jika lowongan disetujui.' : '';
+      else if (next && !job.public) warning = 'Setelah disimpan, siapa pun di internet bisa membaca lowongan ini.';
+      else if (!next && job.public) warning = 'Lowongan ini pernah publik. Salinannya bisa masih muncul di mesin pencari untuk sementara.';
+      byId('access-warning').textContent = warning;
+    }
+    function saveAccess(next) {
+      job.public = next;
+      log('Akses diubah', next ? 'Publik' : 'Khusus alumni');
+      show();
+      showToast('Akses contoh disimpan.');
     }
     function decide(state, title, detail, message) {
       job.state = state;
@@ -533,7 +588,23 @@
       byId('no-reports').hidden = job.reports.length > 0;
       for (const [title, date, detail] of [...job.history].reverse()) log(title, detail, date);
       show();
-      byId('approve').addEventListener('click', () => ask(byId('approve-dialog'), () => decide('published', 'Disetujui dan ditayangkan', '', 'Lowongan contoh ditayangkan.')));
+      byId('approve').addEventListener('click', () => {
+        const next = chosenPublic();
+        byId('approve-audience').textContent = next
+          ? 'Lowongan tampil di ruang anggota dan halaman publik, bisa dibaca siapa pun di internet.'
+          : 'Lowongan tampil di ruang anggota saja, tidak di halaman publik.';
+        ask(byId('approve-dialog'), () => {
+          job.public = next;
+          decide('published', 'Disetujui dan ditayangkan', next ? 'Akses publik' : 'Khusus alumni', 'Lowongan contoh ditayangkan.');
+        });
+      });
+      document.querySelectorAll('input[name="access"]').forEach((radio) => radio.addEventListener('change', warnAccess));
+      byId('access-save').addEventListener('click', () => {
+        const next = chosenPublic();
+        if (next === Boolean(job.public)) { showToast('Belum ada perubahan.'); return; }
+        if (next) ask(byId('access-dialog'), () => saveAccess(true));
+        else saveAccess(false);
+      });
       byId('changes').addEventListener('click', () => askReason('changes-dialog', (reason) => decide('changes', 'Perbaikan diminta', reason, 'Catatan contoh dikirim.')));
       byId('reject').addEventListener('click', () => askReason('reject-dialog', (reason) => decide('rejected', 'Ditolak', reason, 'Lowongan contoh ditolak.')));
       byId('close-job').addEventListener('click', () => ask(byId('close-dialog'), () => decide('expired', 'Ditandai sudah ditutup', '', 'Lowongan contoh ditutup.')));

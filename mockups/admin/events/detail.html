@@ -232,6 +232,7 @@
           <header class="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1 class="page-title wrap-anywhere" id="title">Kegiatan</h1>
             <span id="badge"></span>
+            <span id="access-tag"></span>
           </header>
           <p class="meta mt-1" id="subtitle"></p>
           <p class="mt-3 rounded-md bg-danger-surface px-4 py-3 text-sm text-destructive" id="cancel-note" hidden></p>
@@ -281,6 +282,23 @@
                   <a class="inline-flex min-h-11 items-center text-sm text-link" id="public-link" href="../../member/events/detail.html" hidden>Lihat contoh di ruang anggota</a>
                 </div>
               </section>
+              <section class="panel" aria-labelledby="access-title">
+                <div class="panel-head gap-y-1 py-3"><h2 class="panel-title" id="access-title">Siapa yang bisa melihat</h2><span class="tag">Usulan kebijakan</span></div>
+                <fieldset class="space-y-2 p-4" aria-describedby="access-help">
+                  <legend class="sr-only">Akses kegiatan</legend>
+                  <label class="flex items-start gap-3 rounded-md border border-border p-3 text-sm has-checked:border-primary">
+                    <input type="radio" class="mt-0.5 size-4 shrink-0" name="access" value="members" checked>
+                    <span><span class="block font-semibold text-foreground">Khusus alumni</span><span class="meta block">Hanya alumni terverifikasi dan akun berwenang.</span></span>
+                  </label>
+                  <label class="flex items-start gap-3 rounded-md border border-border p-3 text-sm has-checked:border-primary">
+                    <input type="radio" class="mt-0.5 size-4 shrink-0" name="access" value="public">
+                    <span><span class="block font-semibold text-foreground">Publik</span><span class="meta block">Siapa pun di internet, dan bisa muncul di mesin pencari.</span></span>
+                  </label>
+                  <p class="meta" id="access-help">Halaman publik tidak menampilkan peserta, tautan pertemuan, atau data anggota, termasuk nama alumni penyelenggara.</p>
+                  <p class="text-sm text-warning" id="access-warning" role="status"></p>
+                  <button type="button" class="button button-outline w-full" id="access-save" hidden>Simpan akses</button>
+                </fieldset>
+              </section>
               <section class="panel" aria-labelledby="history-title">
                 <div class="panel-head"><h2 class="panel-title" id="history-title">Riwayat</h2></div>
                 <ol class="divide-y divide-border" id="history"></ol>
@@ -288,6 +306,7 @@
             </div>
           </div>
         </div>
+        <p class="proto-note mt-4">Catatan prototipe: pengaturan akses publik masih usulan kebijakan. Hanya pengurus berwenang dan administrator program yang bisa mengubahnya, dan setiap perubahan dicatat di audit log.</p>
         <div class="panel row mt-3 py-10 text-center" id="missing" hidden>
           <h1 class="item-title">Kegiatan tidak ditemukan</h1>
           <p class="mt-1 text-muted-foreground">Data contoh ini tidak tersedia.</p>
@@ -335,10 +354,20 @@
   <dialog id="publish-dialog" class="dialog" aria-labelledby="publish-dialog-title">
     <form method="dialog" novalidate>
       <h2 class="text-lg font-semibold" id="publish-dialog-title">Publikasikan kegiatan?</h2>
-      <p class="mt-2 text-sm">Kegiatan tampil di ruang anggota. Pendaftaran mengikuti masa yang diajukan.</p>
+      <p class="mt-2 text-sm" id="publish-audience"></p>
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
         <button type="submit" value="yes" class="button button-primary">Publikasikan</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="access-dialog" class="dialog" aria-labelledby="access-dialog-title">
+    <form method="dialog" novalidate>
+      <h2 class="text-lg font-semibold" id="access-dialog-title">Jadikan publik?</h2>
+      <p class="mt-2 text-sm">Siapa pun di internet bisa melihat informasi kegiatan ini. Peserta, tautan pertemuan, dan data anggota tetap tidak ditampilkan.</p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
+        <button type="submit" value="yes" class="button button-primary">Jadikan publik</button>
       </div>
     </form>
   </dialog>
@@ -454,6 +483,10 @@
       dialog.showModal();
     }
     const events = {"klinik": {"key": "klinik", "title": "Klinik portofolio analis data", "image": "portfolio-clinic", "state": "published", "date": ["2026-12-12", "12 Desember 2026"], "time": "09.30–12.00 WIB", "place": "Ruang diskusi lantai 2, Bandung", "format": "Tatap muka", "organizer": "Pengurus IKASI", "capacity": 30, "registered": 18, "window": "25 November – 10 Desember 2026", "html": "<p>Bawa satu proyek portofolio. Rekan alumni memberi masukan dalam kelompok kecil.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Pembagian kelompok<\/p><\/li><li><p>Bedah portofolio<\/p><\/li><li><p>Rangkuman masukan<\/p><\/li><\/ul>", "history": [["Dipublikasikan", "24 November 2026"], ["Dibuat oleh pengurus, disetujui otomatis", "24 November 2026"]], "cancelled": 1, "reg": "Pendaftaran dibuka"}, "temu": {"key": "temu", "title": "Temu alumni lintas angkatan", "image": "alumni-gathering", "state": "published", "date": ["2026-12-19", "19 Desember 2026"], "time": "10.00–14.00 WIB", "place": "Bandung", "format": "Tatap muka", "organizer": "Pengurus IKASI", "capacity": 120, "registered": 64, "window": "20 November – 16 Desember 2026", "html": "<p>Sabtu pagi untuk berkenalan lintas angkatan, dengan sesi berbagi yang topiknya diusulkan alumni.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Perkenalan<\/p><\/li><li><p>Sesi berbagi<\/p><\/li><li><p>Obrolan bebas<\/p><\/li><\/ul>", "history": [["Dipublikasikan", "19 November 2026"], ["Dibuat oleh pengurus, disetujui otomatis", "19 November 2026"]], "cancelled": 3, "reg": "Pendaftaran dibuka"}, "uji": {"key": "uji", "title": "Obrolan daring: pengujian integrasi di tim kecil", "image": "online-testing", "state": "published", "date": ["2027-01-09", "9 Januari 2027"], "time": "19.00–20.30 WIB", "place": "Daring", "format": "Daring", "organizer": "Pengurus IKASI", "capacity": 50, "registered": 0, "window": "14 Desember 2026 – 7 Januari 2027", "html": "<p>Berbagi cara menguji integrasi ketika tim hanya beberapa orang.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Contoh kasus<\/p><\/li><li><p>Tanya jawab<\/p><\/li><\/ul>", "history": [["Dipublikasikan", "30 November 2026"], ["Dibuat oleh pengurus, disetujui otomatis", "30 November 2026"]], "cancelled": 0, "reg": "Belum dibuka"}, "dasbor": {"key": "dasbor", "title": "Bedah dasbor bersama", "image": "dashboard-review", "state": "published", "date": ["2027-01-16", "16 Januari 2027"], "time": "09.00–11.00 WIB", "place": "Bandung", "format": "Tatap muka", "organizer": "Pengurus IKASI", "capacity": 20, "registered": 20, "window": "1 Desember 2026 – 13 Januari 2027", "html": "<p>Peserta membawa dasbor dengan data tiruan, lalu dibedah bersama.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Membaca dasbor<\/p><\/li><li><p>Masukan antar peserta<\/p><\/li><\/ul>", "history": [["Dipublikasikan", "28 November 2026"], ["Dibuat oleh pengurus, disetujui otomatis", "28 November 2026"]], "cancelled": 2, "reg": "Kuota penuh"}, "kopi": {"key": "kopi", "title": "Kopi pagi alumni analis data", "image": "alumni-breakfast", "state": "published", "date": ["2027-01-23", "23 Januari 2027"], "time": "08.00–10.00 WIB", "place": "Kedai kopi dekat kampus, Bandung", "format": "Tatap muka", "organizer": "Aditya Lazuardi", "capacity": 20, "registered": 12, "window": "1 Desember 2026 – 20 Januari 2027", "html": "<p>Sarapan sambil bertukar cerita pekerjaan sebagai analis data.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Perkenalan<\/p><\/li><li><p>Cerita dari tempat kerja<\/p><\/li><li><p>Rencana pertemuan berikutnya<\/p><\/li><\/ul>", "history": [["Dipublikasikan", "24 November 2026"], ["Disetujui pengurus", "23 November 2026"], ["Dikirim untuk ditinjau", "16 November 2026"]], "cancelled": 2, "reg": "Pendaftaran dibuka", "proposer": "aditya"}, "buku": {"key": "buku", "title": "Diskusi buku: data untuk keputusan", "image": "alumni-breakfast", "state": "approved", "date": ["2027-02-13", "13 Februari 2027"], "time": "09.00–11.00 WIB", "place": "Perpustakaan lantai 2, Bandung", "format": "Tatap muka", "organizer": "Aditya Lazuardi", "capacity": 15, "registered": 0, "window": "11 Januari – 10 Februari 2027", "html": "<p>Membahas satu buku tentang pengambilan keputusan berbasis data.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Pokok gagasan buku<\/p><\/li><li><p>Penerapan di tempat kerja<\/p><\/li><\/ul>", "history": [["Disetujui pengurus", "26 November 2026"], ["Dikirim untuk ditinjau", "20 November 2026"]], "cancelled": 0, "reg": "Belum tayang", "proposer": "aditya"}, "karier": {"key": "karier", "title": "Berbagi pengalaman: pindah ke analisis data", "image": "career-sharing", "state": "completed", "date": ["2026-11-21", "21 November 2026"], "time": "10.00–12.00 WIB", "place": "Daring", "format": "Daring", "organizer": "Pengurus IKASI", "capacity": 60, "registered": 48, "window": "26 Oktober – 19 November 2026", "html": "<p>Cerita alumni yang berpindah bidang menjadi analis data.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Titik awal<\/p><\/li><li><p>Cara belajar<\/p><\/li><li><p>Tanya jawab<\/p><\/li><\/ul>", "history": [["Kegiatan selesai", "21 November 2026"], ["Dipublikasikan", "22 Oktober 2026"], ["Dibuat oleh pengurus, disetujui otomatis", "22 Oktober 2026"]], "cancelled": 2, "attended": 41, "reg": "Selesai"}, "sql": {"key": "sql", "title": "Lokakarya SQL untuk laporan operasional", "image": "sql-workshop", "state": "completed", "date": ["2026-10-17", "17 Oktober 2026"], "time": "09.00–12.00 WIB", "place": "Bandung", "format": "Tatap muka", "organizer": "Pengurus IKASI", "capacity": 30, "registered": 30, "window": "21 September – 15 Oktober 2026", "html": "<p>Latihan menyusun kueri laporan harian dari data contoh.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Penggabungan tabel<\/p><\/li><li><p>Ringkasan harian<\/p><\/li><\/ul>", "history": [["Kegiatan selesai", "17 Oktober 2026"], ["Dipublikasikan", "18 September 2026"], ["Dibuat oleh pengurus, disetujui otomatis", "18 September 2026"]], "cancelled": 1, "attended": 26, "reg": "Selesai"}, "luar-kota": {"key": "luar-kota", "title": "Obrolan daring alumni luar kota", "image": "online-testing", "state": "completed", "date": ["2026-10-03", "3 Oktober 2026"], "time": "19.00–20.30 WIB", "place": "Daring", "format": "Daring", "organizer": "Aditya Lazuardi", "capacity": 50, "registered": 14, "window": "7 September – 1 Oktober 2026", "html": "<p>Ruang berkenalan bagi alumni yang bekerja di luar Bandung.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Perkenalan<\/p><\/li><li><p>Peluang berkolaborasi<\/p><\/li><\/ul>", "history": [["Kegiatan selesai", "3 Oktober 2026"], ["Dipublikasikan", "4 September 2026"], ["Dikirim untuk ditinjau", "28 Agustus 2026"]], "cancelled": 0, "attended": 9, "reg": "Selesai", "proposer": "aditya"}, "angkatan": {"key": "angkatan", "title": "Temu angkatan 2016–2018", "image": "cohort-reunion", "state": "completed", "date": ["2026-09-12", "12 September 2026"], "time": "14.00–17.00 WIB", "place": "Bandung", "format": "Tatap muka", "organizer": "Pengurus IKASI", "capacity": 50, "registered": 38, "window": "17 Agustus – 10 September 2026", "html": "<p>Pertemuan santai untuk tiga angkatan.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Perkenalan ulang<\/p><\/li><li><p>Obrolan karier<\/p><\/li><\/ul>", "history": [["Kegiatan selesai", "12 September 2026"], ["Dipublikasikan", "14 Agustus 2026"], ["Dibuat oleh pengurus, disetujui otomatis", "14 Agustus 2026"]], "cancelled": 4, "attended": 33, "reg": "Selesai"}, "jalan": {"key": "jalan", "title": "Jalan pagi dan obrolan karier", "image": "cohort-reunion", "state": "cancelled", "date": ["2026-11-14", "14 November 2026"], "time": "07.00–09.00 WIB", "place": "Taman kota, Bandung", "format": "Tatap muka", "organizer": "Aditya Lazuardi", "capacity": 25, "registered": 11, "window": "19 Oktober – 12 November 2026", "html": "<p>Jalan santai sambil mengobrol soal pekerjaan.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Rute pendek<\/p><\/li><li><p>Obrolan kelompok<\/p><\/li><\/ul>", "history": [["Dibatalkan penyelenggara", "10 November 2026"], ["Dipublikasikan", "16 Oktober 2026"]], "cancelled": 0, "reg": "Dibatalkan", "reason": "Perkiraan cuaca buruk.", "proposer": "aditya"}, "sarapan": {"key": "sarapan", "title": "Sarapan bersama alumni Bandung", "image": "alumni-breakfast", "state": "cancelled", "date": ["2026-11-07", "7 November 2026"], "time": "07.30–09.30 WIB", "place": "Bandung", "format": "Tatap muka", "organizer": "Pengurus IKASI", "capacity": 25, "registered": 9, "window": "12 Oktober – 5 November 2026", "html": "<p>Sarapan bersama bagi alumni di Bandung.<\/p><p><strong>Yang dibahas<\/strong><\/p><ul><li><p>Perkenalan<\/p><\/li><\/ul>", "history": [["Dibatalkan penyelenggara", "5 November 2026"], ["Dipublikasikan", "9 Oktober 2026"], ["Dibuat oleh pengurus, disetujui otomatis", "9 Oktober 2026"]], "cancelled": 0, "reg": "Dibatalkan", "reason": "Lokasi tidak tersedia."}};
+    // sample events already listed on the public pages; every other record stays member-only
+    for (const key of ['klinik', 'temu', 'uji', 'karier', 'sql']) events[key].public = true;
+    const accessTags = { true: '<span class="tag"><i class="ph ph-globe" aria-hidden="true"></i> Publik</span>', false: '<span class="tag"><i class="ph ph-lock-simple" aria-hidden="true"></i> Khusus alumni</span>' };
+    const chosenPublic = () => document.querySelector('input[name="access"]:checked').value === 'public';
     const badges = {"pending": "<span class=\"status bg-info-surface text-info\"><i class=\"ph ph-clock\" aria-hidden=\"true\"><\/i> Menunggu peninjauan<\/span>", "changes": "<span class=\"status bg-warning-surface text-warning\"><i class=\"ph ph-warning\" aria-hidden=\"true\"><\/i> Perbaikan diminta<\/span>", "approved": "<span class=\"status bg-success-surface text-success\"><i class=\"ph ph-check-circle\" aria-hidden=\"true\"><\/i> Disetujui, belum tayang<\/span>", "rejected": "<span class=\"status bg-danger-surface text-destructive\"><i class=\"ph ph-x-circle\" aria-hidden=\"true\"><\/i> Ditolak<\/span>", "published": "<span class=\"status bg-success-surface text-success\"><i class=\"ph ph-broadcast\" aria-hidden=\"true\"><\/i> Tayang<\/span>", "completed": "<span class=\"status bg-muted text-muted-foreground\"><i class=\"ph ph-flag-checkered\" aria-hidden=\"true\"><\/i> Selesai<\/span>", "cancelled": "<span class=\"status bg-danger-surface text-destructive\"><i class=\"ph ph-prohibit\" aria-hidden=\"true\"><\/i> Dibatalkan<\/span>"};
     const names = [["Nara Prabaswari", 2016], ["Bima Reksanata", 2015], ["Lintang Ayuningtyas", 2017], ["Ratri Tirtaningsih", 2017], ["Dimas Kertapati", 2018], ["Sekar Maheswari", 2019], ["Galih Wicaksana", 2015], ["Wulan Prameswari", 2020], ["Raka Hadinata", 2017], ["Anindya Saraswati", 2019], ["Yoga Paramarta", 2014], ["Mira Kusumawardani", 2021]];
     const TODAY = '4 Desember 2026';
@@ -491,6 +524,28 @@
       byId('cancel-note').textContent = item.reason ? 'Dibatalkan: ' + item.reason : '';
       showStats();
       showPeople();
+      showAccess();
+    }
+    // an unpublished event applies the choice when it is published; afterwards it is saved on its own
+    function showAccess() {
+      byId('access-tag').innerHTML = accessTags[Boolean(item.public)];
+      document.querySelector('input[name="access"][value="' + (item.public ? 'public' : 'members') + '"]').checked = true;
+      byId('access-save').hidden = item.state === 'approved';
+      warnAccess();
+    }
+    function warnAccess() {
+      const next = chosenPublic();
+      let warning = '';
+      if (item.state === 'approved') warning = next ? 'Akses publik berlaku saat kegiatan dipublikasikan.' : '';
+      else if (next && !item.public) warning = 'Setelah disimpan, siapa pun di internet bisa melihat kegiatan ini.';
+      else if (!next && item.public) warning = 'Kegiatan ini pernah publik. Salinannya bisa masih muncul di mesin pencari untuk sementara.';
+      byId('access-warning').textContent = warning;
+    }
+    function saveAccess(next) {
+      item.public = next;
+      log('Akses diubah', next ? 'Publik' : 'Khusus alumni');
+      showAccess();
+      showToast('Akses contoh disimpan.');
     }
     function showPeople() {
       const list = byId('people');
@@ -559,14 +614,28 @@
         log('Kehadiran diperbarui', item.attended + ' peserta hadir');
         showToast('Kehadiran contoh disimpan.');
       });
-      byId('publish').addEventListener('click', () => ask(byId('publish-dialog'), () => {
-        item.state = 'published';
-        item.reg = 'Pendaftaran belum dibuka';
-        log('Dipublikasikan', '');
-        show();
-        showToast('Kegiatan contoh dipublikasikan.');
-        focusTitle();
-      }));
+      byId('publish').addEventListener('click', () => {
+        const next = chosenPublic();
+        byId('publish-audience').textContent = next
+          ? 'Kegiatan tampil di ruang anggota dan halaman publik, bisa dilihat siapa pun di internet. Pendaftaran tetap hanya untuk alumni terverifikasi.'
+          : 'Kegiatan tampil di ruang anggota saja, tidak di halaman publik. Pendaftaran mengikuti masa yang diajukan.';
+        ask(byId('publish-dialog'), () => {
+          item.state = 'published';
+          item.public = next;
+          item.reg = 'Pendaftaran belum dibuka';
+          log('Dipublikasikan', next ? 'Akses publik' : 'Khusus alumni');
+          show();
+          showToast('Kegiatan contoh dipublikasikan.');
+          focusTitle();
+        });
+      });
+      document.querySelectorAll('input[name="access"]').forEach((radio) => radio.addEventListener('change', warnAccess));
+      byId('access-save').addEventListener('click', () => {
+        const next = chosenPublic();
+        if (next === Boolean(item.public)) { showToast('Belum ada perubahan.'); return; }
+        if (next) ask(byId('access-dialog'), () => saveAccess(true));
+        else saveAccess(false);
+      });
       byId('resize').addEventListener('click', () => {
         byId('seats-hint').textContent = 'Paling sedikit ' + Math.max(1, item.registered) + ', sesuai jumlah yang sudah terdaftar.';
         ask(byId('resize-dialog'), () => {

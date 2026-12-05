@@ -377,6 +377,20 @@
             </div>
             </div>
           </fieldset>
+          <fieldset class="row space-y-4 border-t border-border first:border-t-0" aria-describedby="access-help">
+            <legend class="item-title float-left flex w-full flex-wrap items-center justify-between gap-2 text-foreground">Siapa yang bisa melihat <span class="tag">Usulan kebijakan</span></legend>
+            <div class="clear-both space-y-2">
+              <label class="flex items-start gap-3 rounded-md border border-border p-3 text-sm has-checked:border-primary">
+                <input type="radio" class="mt-0.5 size-4 shrink-0" name="access" value="members" checked>
+                <span><span class="block font-semibold text-foreground">Khusus alumni</span><span class="meta block">Hanya alumni terverifikasi dan akun berwenang.</span></span>
+              </label>
+              <label class="flex items-start gap-3 rounded-md border border-border p-3 text-sm has-checked:border-primary">
+                <input type="radio" class="mt-0.5 size-4 shrink-0" name="access" value="public">
+                <span><span class="block font-semibold text-foreground">Publik</span><span class="meta block">Siapa pun di internet, dan bisa muncul di mesin pencari.</span></span>
+              </label>
+              <p class="meta" id="access-help">Halaman publik tidak menampilkan peserta, tautan pertemuan, atau data anggota, termasuk nama alumni penyelenggara. Sebelum memilih Publik, pastikan judul, deskripsi, dan gambar tidak memuat data pribadi.</p>
+            </div>
+          </fieldset>
           <div class="row flex flex-wrap justify-end gap-2 border-t border-border">
                 <a class="button button-quiet mr-auto" href="index.html">Batal</a>
                 <button type="submit" class="button button-outline" value="approved">Simpan, belum tayang</button>
@@ -385,14 +399,14 @@
             </fieldset>
           </form>
           <section id="done" class="panel row mt-4" tabindex="-1" aria-labelledby="done-title" hidden>
-            <span id="done-badge"></span>
+            <p class="flex flex-wrap items-center gap-2"><span id="done-badge"></span><span id="done-access"></span></p>
             <h2 class="item-title mt-2 wrap-anywhere" id="done-title"></h2>
             <p class="meta" id="done-when"></p>
             <p class="mt-2 text-sm" id="done-text"></p>
             <p class="meta mt-1">Prototipe tidak menyimpan data, sehingga daftar kegiatan tidak berubah.</p>
             <div class="mt-4 flex flex-wrap gap-2"><a class="button button-primary" href="index.html">Lihat semua kegiatan</a><a class="button button-outline" href="create.html">Buat kegiatan lain</a></div>
           </section>
-          <p class="proto-note mt-4">Catatan prototipe: pembuatan langsung dicatat di audit log. Mengubah informasi kegiatan setelah dibuat belum tersedia.</p>
+          <p class="proto-note mt-4">Catatan prototipe: pembuatan langsung dicatat di audit log. Mengubah informasi kegiatan setelah dibuat belum tersedia. Pengaturan akses publik masih usulan kebijakan: hanya pengurus berwenang dan administrator program yang bisa memilih Publik.</p>
         </div>
       </main>
       <footer class="max-w-[1120px] px-4 pb-4 md:px-6 lg:px-8">
@@ -436,7 +450,7 @@
   <dialog id="publish-dialog" class="dialog" aria-labelledby="publish-dialog-title">
     <form method="dialog" novalidate>
       <h2 class="text-lg font-semibold" id="publish-dialog-title">Publikasikan kegiatan?</h2>
-      <p class="mt-2 text-sm">Kegiatan langsung tampil di ruang anggota. Pendaftaran mengikuti masa yang Anda isi.</p>
+      <p class="mt-2 text-sm" id="publish-audience"></p>
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
         <button type="submit" value="yes" class="button button-primary">Publikasikan</button>
@@ -528,6 +542,8 @@
       dialog.showModal();
     }
     const BADGES = {"published": "<span class=\"status bg-success-surface text-success\"><i class=\"ph ph-broadcast\" aria-hidden=\"true\"><\/i> Tayang<\/span>", "approved": "<span class=\"status bg-success-surface text-success\"><i class=\"ph ph-check-circle\" aria-hidden=\"true\"><\/i> Disetujui, belum tayang<\/span>"};
+    const accessTags = { true: '<span class="tag"><i class="ph ph-globe" aria-hidden="true"></i> Publik</span>', false: '<span class="tag"><i class="ph ph-lock-simple" aria-hidden="true"></i> Khusus alumni</span>' };
+    const chosenPublic = () => document.querySelector('input[name="access"]:checked').value === 'public';
     const form = byId('event-form');
     const textarea = byId('description');
     const mode = byId('mode');
@@ -636,11 +652,13 @@
     const long = (iso) => new Intl.DateTimeFormat('id', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
     function finish(published) {
       byId('done-badge').innerHTML = published ? BADGES.published : BADGES.approved;
+      const isPublic = chosenPublic();
+      byId('done-access').innerHTML = accessTags[isPublic];
       byId('done-title').textContent = byId('title').value.trim();
       byId('done-when').textContent = long(byId('date').value) + ', ' + byId('start').value.replace(':', '.') + '–' + byId('end').value.replace(':', '.') + ' ' + byId('zone').value;
       const opens = byId('opens').value;
       byId('done-text').textContent = 'Disetujui otomatis. ' + (!published
-        ? 'Kegiatan belum tampil kepada anggota.'
+        ? 'Kegiatan belum tampil kepada anggota.' + (isPublic ? ' Akses publik berlaku saat dipublikasikan.' : '')
         : opens > today ? 'Sudah tayang. Pendaftaran dibuka ' + long(opens) + '.' : 'Sudah tayang dan pendaftaran dibuka.');
       form.hidden = true;
       byId('done').hidden = false;
@@ -658,8 +676,11 @@
         return;
       }
       // pressing Enter in a field picks the first button, which does not publish
-      if (event.submitter?.value === 'published') ask(byId('publish-dialog'), () => finish(true));
-      else finish(false);
+      if (event.submitter?.value !== 'published') { finish(false); return; }
+      byId('publish-audience').textContent = chosenPublic()
+        ? 'Kegiatan langsung tampil di ruang anggota dan halaman publik, bisa dilihat siapa pun di internet. Pendaftaran tetap hanya untuk alumni terverifikasi.'
+        : 'Kegiatan langsung tampil di ruang anggota saja, tidak di halaman publik. Pendaftaran mengikuti masa yang Anda isi.';
+      ask(byId('publish-dialog'), () => finish(true));
     });
     sync();
     byId('form-fields').disabled = false;

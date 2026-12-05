@@ -192,7 +192,7 @@ Discussions live on the member dashboard feed and inside communities. There is n
 #### Public website
 
 - **PUB-01:** The public home page is a landing page for the association: a tall introduction, a short profile, and sections with public events, job openings, and news.
-- **PUB-02 (proposed):** Events and job postings are visible to members only unless an authorized officer or administrator marks them public, as articles already are (CONTENT-06). The administration pages do not have this control for events and jobs yet.
+- **PUB-02 (proposed):** Events and job postings are visible to members only unless an authorized officer or administrator marks them public, as articles already are (CONTENT-06). New records default to members only. The administration mockups offer the choice when an event is created or published (including from an approved proposal) and when a posting is approved, and let it be changed from the event or job detail page afterwards. Assumptions pending review: nobody sets it on their own proposal or posting, and a public event page omits the name of an alumni organizer.
 - **PUB-03 (proposed):** Public pages never show who shared a job, who registered for an event, or any member contact. A public job may show its external application link.
 - **PUB-04 (proposed):** An opt-in public alumni profile shows name, study program, cohort, and the verified label only. A switched-off profile and a missing one show the same message.
 - **PUB-05 (proposed):** Public statistics are aggregate counts only.
