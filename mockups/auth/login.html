@@ -203,28 +203,33 @@
             <button id="toggle-password" type="button" class="button button-quiet absolute inset-y-0 right-0 px-3 text-xs" aria-controls="password" hidden>Tampilkan</button>
           </div>
           <p id="password-error" class="mt-1 text-sm text-destructive" hidden></p>
-          <button type="button" class="min-h-11 text-sm text-link" data-planned="Pemulihan kata sandi">Lupa kata sandi? (segera)</button>
+          <a class="inline-flex min-h-11 items-center text-sm text-link" href="forgot-password.html">Lupa kata sandi?</a>
         </div>
         <button id="submit-login" type="submit" class="button button-primary w-full" disabled>Masuk</button>
         <p id="login-result" role="status" class="rounded-md bg-success-surface px-4 py-3 text-sm text-success empty:hidden"></p>
       </form>
 
-      <p class="mt-5 border-t border-border pt-3 text-center text-sm">Belum terdaftar? <button type="button" class="min-h-11 text-link" data-planned="Pendaftaran alumni">Daftar sebagai alumni (segera)</button></p>
+      <p class="mt-5 border-t border-border pt-3 text-center text-sm">Belum terdaftar? <a class="inline-flex min-h-11 items-center text-link" href="register.html">Daftar sebagai alumni</a></p>
     </div>
 
     <aside class="proto-note mt-4" aria-label="Catatan prototipe">
       <p id="demo-note">Catatan prototipe: gunakan <strong class="text-foreground">alumni@example.com</strong> dan kata sandi fiktif minimal 8 karakter. Isian hanya diproses di halaman ini.</p>
-      <a class="inline-flex min-h-11 items-center text-link" href="../member/dashboard.html">Buka pratinjau ruang anggota</a>
+      <div class="flex flex-wrap gap-x-5">
+        <a class="inline-flex min-h-11 items-center text-link" href="../member/dashboard.html">Buka pratinjau ruang anggota</a>
+        <a class="inline-flex min-h-11 items-center text-link" href="../onboarding/status.html">Pratinjau akun yang menunggu verifikasi</a>
+      </div>
     </aside>
   </main>
 
   <footer class="border-t border-border bg-card">
     <div class="wrap flex flex-wrap items-center justify-between gap-x-6 py-3">
       <p class="meta">Ikatan Alumni Sistem Informasi Universitas Widyatama</p>
-      <a class="inline-flex min-h-11 items-center text-sm text-link" href="../index.html">Galeri prototipe</a>
+      <div class="flex gap-5">
+        <a class="inline-flex min-h-11 items-center text-sm text-link" href="../public/help.html">Bantuan</a>
+        <a class="inline-flex min-h-11 items-center text-sm text-link" href="../index.html">Galeri prototipe</a>
+      </div>
     </div>
   </footer>
-  <div id="toast" class="toast" role="status"></div>
 
   <script>
     const themeRoot = document.documentElement;
@@ -256,17 +261,6 @@
     updateThemeButton();
     applyThemeToLinks();
     themeButton.hidden = false;
-
-    // TODO: give every data-planned control a real destination once its page exists.
-    const toast = document.querySelector('#toast');
-    let toastTimer;
-    document.addEventListener('click', (event) => {
-      const planned = event.target.closest('[data-planned]');
-      if (!planned) return;
-      toast.textContent = planned.dataset.planned + ' belum tersedia di prototipe ini.';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
-    });
   </script>
   <script>
     const form = document.querySelector('#login-form');
