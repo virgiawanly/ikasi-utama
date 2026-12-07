@@ -9,12 +9,13 @@
 **Campus portal.** A working portal for graduates and program staff of one university program, not a generic SaaS dashboard. The public website is the exception: its home page is a landing page and association profile (human decision, December 2026). Confirmed by human review in December 2026, replacing the earlier editorial baseline.
 
 - Dials: ENERGY 1 (quiet), RHYTHM 2 (public pages vary, workspaces stay consistent), MOTION 1 (control feedback only).
-- A branded header identifies the institution on every page: in light mode a left-to-right gradient from violet `#25156B` to blue `#263770` with fine concentric arcs echoing the rings of the emblem; in dark mode the flat card color. Content sits in white panels on a soft grey canvas.
+- A branded header identifies the institution on every page: in light mode a left-to-right gradient from violet `#25156B` to blue `#263770` carrying a faint drawing of the campus main hall; in dark mode the flat card color. Content sits in white panels on a soft grey canvas.
 - Violet carries primary actions. Orange appears only as an active marker (current navigation, auth and decision panel top edge) and on date tiles.
 - Lines are soft: panel edges, dividers, fields and outline buttons stay quiet so content leads.
 - Headings, names and labels use `foreground`; reading text uses the lighter `body`; metadata uses `muted-foreground`.
 - Member discussion pages read as feeds and the alumni directory as a card grid. Admin work stays dense: titled panels, divided lists and tables.
-- Photographs are real campus and alumni photos supplied by the team. Until they arrive, community and event banners use licensed Unsplash photos as temporary examples (listed in `mockups/assets/CREDITS.md`), each marked with a `TODO` comment; elsewhere show a labeled placeholder with its expected size. Do not generate imagery.
+- Photographs are real campus and alumni photos supplied by the team. Until they arrive, community and event banners use licensed Unsplash photos as temporary examples (listed in `mockups/assets/CREDITS.md`), each marked with a `TODO` comment; elsewhere show a labeled placeholder with its expected size. Do not generate photographs.
+- Flat spot illustrations support a small set of moments (see Illustrations in section 5). They never stand in for a photograph.
 - Prototype explanations live in the footer strip or a dashed "Catatan prototipe" block, never inside product content.
 
 Avoid serif headings, gradients and background patterns outside the header and public hero, glassmorphism, glow, pill buttons, large rounded containers, eyebrow labels above headings, decorative stripes and dots, decorative charts, emoji, generic marketing slogans and AI-generated placeholder content. A panel must group real content; do not wrap every line in its own card.
@@ -27,7 +28,7 @@ The public website is light only: no theme toggle, `color-scheme: light`, and th
 |---|---|---|---|
 | `brand-primary` | `#26166C` | `#26166C` | University identity |
 | `brand-secondary` | `#DF731A` | `#DF731A` | Active marker and date tiles |
-| `brand-gold` | `#CBA661` | `#CBA661` | Reserved, currently unused |
+| `brand-gold` | `#CBA661` | `#CBA661` | Small accent inside illustrations only |
 | `header` / `header-muted` | `#26166C` / `#D3CDEF` | `#222327` / `#D3CDEF` | Header and hero base / inactive header links. The dark value is applied by the brand surface rule in section 8 |
 | `background` | `#F4F4F7` | `#18191C` | Page canvas |
 | `foreground` | `#1B1A22` | `#EDEDF0` | Headings, names, labels, field values |
@@ -49,7 +50,14 @@ The public website is light only: no theme toggle, `color-scheme: light`, and th
 | `danger-surface` | `#FDECEC` | `#412723` | Error background |
 | `scrim` | `#242424` | `#000000` | Dialog backdrop base |
 
-**Brand surface.** Light mode gradient, left to right: `#25156B` to `#263770` (colors chosen by the human reviewer), with 1px arcs in white at 8%. In dark mode the header and navigation are flat `#222327` with a hairline below, and the public hero keeps a faint tint from `#222327` to `#272A3D` with arcs at 5%.
+**Brand surface.** Light mode gradient, left to right: `#25156B` to `#263770` (colors chosen by the human reviewer), with the main hall drawing on top. In dark mode the header and navigation are flat `#222327` with a hairline below, with the same drawing.
+
+**Main hall background.** `mockups/assets/patterns/mainhall.svg` is a flat silhouette of the campus main hall: the wall with its curved top, and a solid side wing on each side, with a beam that sweeps up and outward and faint louvres under it, white at low opacity, three doorways cut out of it, very faint groove lines that blend into the wall, and a small university emblem drawn slightly stronger than the lines. No lettering. Proposed in December 2026, pending human review. It is decoration that keeps the brand surface from being flat, not a spot illustration.
+
+- **App header and navigation:** on the right, centered 232px from the edge. It shows at half strength so it does not compete with the controls. From 1024px one building, 132px tall, runs across the header and the navigation bar; a header on its own holds it at 80px. On phones it is 60px, with half of the right wing past the edge. It may sit behind controls.
+- **Public subpages, from 768px:** at the bottom of the violet band, right-aligned.
+- **Public subpages on phones:** the building and part of both wings fill the width of the band, behind the text.
+- The public header and the home hero, which has its own photograph, stay without it.
 
 The header is dark enough in both themes for the [white logo](../mockups/assets/widyatama-logo-white.png). The [full-color logo](../mockups/assets/widyatama-logo.png) is for light surfaces outside the header. Keep the original aspect ratio and give the linked brand an accessible name.
 
@@ -82,7 +90,7 @@ Use a 4px spacing foundation: 16px page gutters on mobile and 24px from `md`, 20
 
 | Layout | Dimensions and behavior |
 |---|---|
-| Public shell | One fixed header row, 80px, 88px from `lg`, with no arc pattern: logo without a program label on the left, text-only links (Beranda, Tentang Kami, Kegiatan, Lowongan, Berita) centered, Masuk on the right. The current link is marked by color (`#FFB066`) and weight, without an underline. No navigation icons or theme toggle. Transparent over the first section while the page is at the top, solid brand gradient once scrolled (solid without JavaScript). Below `lg` the links move into a menu. Wrapper max 1200px; brand-colored footer with link columns |
+| Public shell | One fixed header row, 80px, 88px from `lg`, with no background drawing: logo without a program label on the left, text-only links (Beranda, Tentang Kami, Kegiatan, Lowongan, Berita) centered, Masuk on the right. The current link is marked by color (`#FFB066`) and weight, without an underline. No navigation icons or theme toggle. Transparent over the first section while the page is at the top, solid brand gradient once scrolled (solid without JavaScript). Below `lg` the links move into a menu. Wrapper max 1200px; brand-colored footer with link columns |
 | Public landing | Home title on three lines (Ikatan Alumni / Sistem Informasi / Universitas Widyatama), scaling down to fit narrow screens. Hero 640–900px tall (one viewport) running under the header, with a photo under a violet shade and aggregate counts at its foot; other public pages open with a brand band under the header; sections spaced 48px, 80px from `md`, alternating canvas and white; section titles 24px, 32px from `md` |
 | Auth shell | Centered form panel, max 452px including gutters, orange top edge, prototype note below |
 | Member shell | Two branded rows from `lg`: 88px masthead with the logo, header search, theme, messages, notifications and account menu (below `sm` the search icon is hidden to make room), then a 56px sticky row with an icon beside each of Beranda, Alumni, Karier, Komunitas, Kegiatan and Lainnya. Below `lg`: sticky 64px masthead, fixed bottom navigation (Beranda, Alumni, Karier, Komunitas, Lainnya) and a bottom sheet. The directory page has its own search, so it omits the header search |
@@ -126,11 +134,44 @@ Radius: 4px for tags, tiles and menu items; 6px for buttons and fields; 8px for 
 | Pagination | Previous/next and page numbers if useful; preserve filters; no mandatory infinite scrolling. |
 | Table | Header labels, sortable column affordances where relevant, aligned values, row actions, readable responsive overflow. Do not show unbounded data. |
 | Toast / alert | Brief actionable feedback, accessible announcement, persistent inline errors for failed forms. |
-| Empty state | Plain-language explanation plus relevant action; avoid large generic illustrations. |
+| Empty state | Plain-language explanation plus relevant action. Search results and main lists add the spot illustration for their kind (see [Illustrations](#illustrations)); secondary rows inside a panel stay text only. |
 | Loading | Stable layout skeleton or clear progress indicator, no permanent fake loading. |
 | Error / restricted | Clear next step, retry where useful, no sensitive error details. |
 
 Use the [Phosphor web icon font](https://github.com/phosphor-icons/web) with regular and fill weights, 20px for navigation and 16px inline. Fill distinguishes selected destinations and toggled actions alongside accessible state. Hide decorative glyphs from assistive technology with `aria-hidden="true"` and provide accessible names for icon-only controls.
+
+### Illustrations
+
+Proposed in December 2026, pending human review.
+
+- **Where:** decided by the kind of state, so the same situation looks the same on every page. The page-by-page list is in [ILLUSTRATIONS.md](ILLUSTRATIONS.md).
+
+  | State | File | Max width |
+  |---|---|---|
+  | Search or filter with no result, on every page including admin and dialogs | `empty-search` | 224px; 160px in a side column, dialog or secondary panel |
+  | Queue or status list with nothing in it, or a step not started | `empty-list` | 224px |
+  | Community with no discussion yet | `empty-messages` | 224px |
+  | Public listing with nothing scheduled | `empty-events` | 224px |
+  | Home feed of a new member, with no post yet | `alumni-network` | 224px |
+  | Personal collection with nothing in it | `empty-messages`, `empty-saved`, `empty-notifications`, `empty-events` | 224px |
+  | Proposal or submission received | `submitted` | 224px |
+  | Email sent | `email-sent` | 256px |
+  | Step finished | `success` | 256px |
+  | Verification milestone | `verification-review`, `verification-approved` | 288px |
+  | Introduction to a feature, one spot per page | `alumni-network`, `mentoring` | as the layout needs |
+
+  At most one per view. Apart from the search state, none in the admin panel. None between the posts of a feed (a feed with no post at all is an empty state), between form fields, in toasts or inline form confirmations, on secondary rows of a detail page, or beside bad news (rejection, error, expired link, restricted or unavailable content).
+- **Subject:** objects the page is about (envelope, alumni record, graduation cap, messages, folder). Objects carry the scene; no full human figures, only simple avatar silhouettes.
+- **Style:** mostly the neutral greys of the page canvas, with brand color on one or two focal objects. No backdrop shape or scenery. Flat fills only: no drop shadow, ground shadow or ground line. A few small dots, rings or dashed trails are fine. An object that sits directly on the panel is grey, never white, so it keeps its edge without a shadow; white is for details on top of grey. No gradients, 3D, text or university logo inside the artwork.
+- **Format:** one hand-editable SVG per scene in `mockups/assets/illustrations/`, `viewBox="0 0 400 260"`, English kebab-case names. Load with `<img alt="">` and set `width` and `height`; the text beside it carries the meaning.
+- **One file for both themes:** the light objects stay as they are on dark panels. Do not add a second dark variant. Do not place these on the brand surface (violet header, hero or band).
+
+| Role | Colors |
+|---|---|
+| Neutral (dominant) | `#FFFFFF`, `#F4F4F7`, `#E9E8EE`, `#DEDDE6`, `#D6D4DE`, `#CBC9D6`, `#B9B7C6`, `#56536C` |
+| Violet (focal objects) | `#26166C`, `#3B2A91`, `#4B38AD`, `#8F82D9` |
+| Orange (one small accent) | `#DF731A`, tint `#F5BD88` |
+| Gold (graduation tassel) | `#CBA661` |
 
 ## 6. Page archetypes
 
@@ -181,30 +222,36 @@ Use the same baseline head and theme in every file. The prototype loads Tailwind
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
   <style>
-    /* One hover transition, and the brand surface of the header, navigation and hero.
+    /* One hover transition, and the brand surface of the header and navigation.
        Plain CSS on purpose, so it takes precedence over the layered Tailwind styles.
-       Pages without a hero omit the .hero parts. */
+       Adjust the relative path of the SVG to the depth of the file. */
     a, button, summary, input, select, textarea, tr {
       transition-property: color, background-color, border-color, box-shadow, opacity;
       transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
     }
-    .app-header, .app-nav, .hero {
-      --dark-end: #222327;
-      --arc: light-dark(rgb(255 255 255 / 0.08), transparent);
-      --gradient: linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, var(--dark-end)));
-      background-color: light-dark(#26166c, #222327);
-    }
+    /* The main hall of the campus decorates the right side of the brand surface. Where a
+       navigation bar follows the header, one building runs across both. The drawing is
+       2720x860, so half its width is 1.58 times its height and each wing 0.72 times. */
     .app-header, .app-nav {
-      --arc-x: calc(100% - 232px); --arc-y: 100%;
-      background-image: radial-gradient(circle at var(--arc-x) var(--arc-y), transparent 43px, var(--arc) 44px 45px, transparent 46px 77px, var(--arc) 78px 79px, transparent 80px 111px, var(--arc) 112px 113px, transparent 114px 145px, var(--arc) 146px 147px, transparent 148px 179px, var(--arc) 180px 181px, transparent 182px), var(--gradient);
+      --hall-height: 80px; --hall-x: calc(100% - 232px + var(--hall-height) * 1.58); --hall-y: 100%;
+      background-color: light-dark(#26166c, #222327);
+      /* The first layer repeats the surface color at half strength, so the building
+         stays faint behind the controls. */
+      background-image: linear-gradient(90deg, light-dark(rgb(37 21 107 / 0.5), rgb(34 35 39 / 0.5)), light-dark(rgb(38 55 112 / 0.5), rgb(34 35 39 / 0.5))), url("../assets/patterns/mainhall.svg"), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      background-repeat: no-repeat;
+      /* Paint under the divider too, so the translucent line tints what is behind it
+         instead of showing the flat violet base. */
+      background-origin: border-box;
+      background-size: 100% 100%, auto var(--hall-height), 100% 100%;
+      background-position: 0 0, var(--hall-x) var(--hall-y), 0 0;
       box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
     }
-    .app-nav { --arc-y: 0px; }
-    @media (max-width: 767px) { .app-header, .app-nav { --arc-x: 100%; } }
-    .hero {
-      --dark-end: #272a3d;
-      --arc: light-dark(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.05));
-      background-image: radial-gradient(circle at 62% 100%, transparent 79px, var(--arc) 80px 81px, transparent 82px 139px, var(--arc) 140px 141px, transparent 142px 199px, var(--arc) 200px 201px, transparent 202px 259px, var(--arc) 260px 261px, transparent 262px 319px, var(--arc) 320px 321px, transparent 322px), var(--gradient);
+    @media (max-width: 767px) {
+      .app-header { --hall-height: 60px; --hall-x: calc(100% + var(--hall-height) * 0.36); }
+    }
+    @media (min-width: 1024px) {
+      .app-header:has(+ .app-nav), .app-nav { --hall-height: 132px; }
+      .app-header:has(+ .app-nav) { --hall-y: calc(100% + 57px); }
     }
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" aria-hidden="true">
+  <!-- An alumni record being checked. Used on onboarding/status.html. -->
+
+  <!-- clipboard -->
+  <rect x="118" y="34" width="156" height="200" rx="14" fill="#d6d4de"/>
+  <rect x="130" y="50" width="132" height="172" rx="8" fill="#ffffff"/>
+  <path fill="#26166c" d="M162 34h18c0-9 7-15 16-15s16 6 16 15h18l7 22h-82z"/>
+  <circle cx="196" cy="33" r="5" fill="#ffffff"/>
+
+  <!-- identity -->
+  <rect x="144" y="70" width="38" height="42" rx="6" fill="#f4f4f7"/>
+  <circle cx="163" cy="85" r="8" fill="#b9b7c6"/>
+  <path fill="#b9b7c6" d="M149 112c0-12 6-17 14-17s14 5 14 17z"/>
+  <rect x="192" y="76" width="56" height="8" rx="4" fill="#b9b7c6"/>
+  <rect x="192" y="94" width="40" height="7" rx="3.5" fill="#e9e8ee"/>
+
+  <!-- checks: two done, one waiting -->
+  <g fill="none" stroke="#4b38ad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M147 135l6 6 11-12"/>
+    <path d="M147 165l6 6 11-12"/>
+  </g>
+  <circle cx="155" cy="197" r="6" fill="#df731a"/>
+  <g fill="#e9e8ee">
+    <rect x="176" y="131" width="72" height="8" rx="4"/>
+    <rect x="176" y="161" width="58" height="8" rx="4"/>
+    <rect x="176" y="193" width="44" height="8" rx="4"/>
+  </g>
+
+  <!-- magnifying glass -->
+  <path d="M296 188l28 28" stroke="#26166c" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="270" cy="162" r="36" fill="#f4f4f7" fill-opacity=".75" stroke="#4b38ad" stroke-width="9"/>
+  <path d="M250 150c4-8 11-12 20-12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+
+  <circle cx="88" cy="86" r="9" fill="#e9e8ee"/>
+  <circle cx="104" cy="60" r="4" fill="#d6d4de"/>
+  <circle cx="318" cy="76" r="6" fill="none" stroke="#d6d4de" stroke-width="4"/>
+</svg>

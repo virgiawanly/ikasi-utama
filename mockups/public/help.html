@@ -24,8 +24,13 @@
     }
     .app-header.is-top::before { opacity: 0; }
     .band {
-      background-image: radial-gradient(circle at 82% 100%, transparent 79px, rgb(255 255 255 / 0.08) 80px 81px, transparent 82px 139px, rgb(255 255 255 / 0.08) 140px 141px, transparent 142px), linear-gradient(90deg, #25156b, #263770);
+      background-image: url("../assets/patterns/mainhall.svg"), linear-gradient(90deg, #25156b, #263770);
+      background-repeat: no-repeat;
+      background-size: auto 220px, 100% 100%;
+      background-position: calc(100% + 24px) 100%, 0 0;
     }
+    @media (max-width: 1023px) { .band { background-size: auto 150px, 100% 100%; background-position: calc(100% + 24px) 100%, 0 0; } }
+    @media (max-width: 767px) { .band { padding-bottom: 56px; background-size: 130% auto, 100% 100%; background-position: 50% 100%, 0 0; } }
     /* the first section of each page runs underneath the header */
     .page-top { padding-top: 5rem; }
     @media (min-width: 1024px) { .page-top { padding-top: 5.5rem; } }
@@ -295,6 +300,7 @@
           <button type="submit" class="button button-primary w-full" disabled>Kirim pesan</button>
         </form>
         <div class="row" id="sent" tabindex="-1" hidden>
+          <img src="../assets/illustrations/email-sent.svg" width="400" height="260" alt="" class="mx-auto mb-3 h-auto w-full max-w-56">
           <p class="flex items-center gap-2 font-semibold text-success"><i class="ph ph-check-circle icon" aria-hidden="true"></i>Pesan contoh tersimpan</p>
           <p class="mt-2 text-sm">Di prototipe ini tidak ada pesan yang terkirim.</p>
           <button type="button" class="button button-outline mt-4" id="again">Tulis pesan lain</button>

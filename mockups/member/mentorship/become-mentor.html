@@ -16,15 +16,30 @@
       transition-property: color, background-color, border-color, box-shadow, opacity;
       transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
     }
+    /* The main hall of the campus decorates the right side of the brand surface. Where a
+       navigation bar follows the header, one building runs across both. The drawing is
+       2720x860, so half its width is 1.58 times its height and each wing 0.72 times. */
     .app-header, .app-nav {
-      --arc: light-dark(rgb(255 255 255 / 0.08), transparent);
-      --arc-x: calc(100% - 232px); --arc-y: 100%;
+      --hall-height: 80px; --hall-x: calc(100% - 232px + var(--hall-height) * 1.58); --hall-y: 100%;
       background-color: light-dark(#26166c, #222327);
-      background-image: radial-gradient(circle at var(--arc-x) var(--arc-y), transparent 43px, var(--arc) 44px 45px, transparent 46px 77px, var(--arc) 78px 79px, transparent 80px 111px, var(--arc) 112px 113px, transparent 114px 145px, var(--arc) 146px 147px, transparent 148px 179px, var(--arc) 180px 181px, transparent 182px), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      /* The first layer repeats the surface color at half strength, so the building
+         stays faint behind the controls. */
+      background-image: linear-gradient(90deg, light-dark(rgb(37 21 107 / 0.5), rgb(34 35 39 / 0.5)), light-dark(rgb(38 55 112 / 0.5), rgb(34 35 39 / 0.5))), url("../../assets/patterns/mainhall.svg"), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      background-repeat: no-repeat;
+      /* Paint under the divider too, so the translucent line tints what is behind it
+         instead of showing the flat violet base. */
+      background-origin: border-box;
+      background-size: 100% 100%, auto var(--hall-height), 100% 100%;
+      background-position: 0 0, var(--hall-x) var(--hall-y), 0 0;
       box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
     }
-    .app-nav { --arc-y: 0px; }
-    @media (max-width: 767px) { .app-header, .app-nav { --arc-x: 100%; } }
+    @media (max-width: 767px) {
+      .app-header { --hall-height: 60px; --hall-x: calc(100% + var(--hall-height) * 0.36); }
+    }
+    @media (min-width: 1024px) {
+      .app-header:has(+ .app-nav), .app-nav { --hall-height: 132px; }
+      .app-header:has(+ .app-nav) { --hall-y: calc(100% + 57px); }
+    }
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
   <script>
@@ -230,8 +245,13 @@
   <main id="main" class="wrap py-4 md:py-6" tabindex="-1">
     <div class="mx-auto max-w-[720px]">
       <a href="index.html" class="inline-flex min-h-11 items-center gap-2 text-sm text-link"><i class="ph ph-arrow-left icon icon-inline" aria-hidden="true"></i> Semua mentor</a>
-      <h1 class="page-title mt-2" id="page-title">Jadi mentor</h1>
-      <p class="mt-1 text-sm" id="page-lead">Keikutsertaan bersifat sukarela. Anda bisa menjeda atau menonaktifkan profil mentor kapan saja.</p>
+      <div class="mt-2 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <div>
+          <h1 class="page-title" id="page-title">Jadi mentor</h1>
+          <p class="mt-1 text-sm" id="page-lead">Keikutsertaan bersifat sukarela. Anda bisa menjeda atau menonaktifkan profil mentor kapan saja.</p>
+        </div>
+        <img id="intro-art" src="../../assets/illustrations/mentoring.svg" width="400" height="260" alt="" class="h-auto w-56 shrink-0 self-center sm:w-64">
+      </div>
 
       <form id="mentor-form" class="mt-4 space-y-4" novalidate>
         <section class="panel" aria-labelledby="about-title">
@@ -307,7 +327,7 @@
       </form>
 
       <section class="panel row mt-4 text-center" id="success" aria-labelledby="success-title" hidden>
-        <i class="ph ph-check-circle text-4xl text-success" aria-hidden="true"></i>
+        <img src="../../assets/illustrations/success.svg" width="400" height="260" alt="" class="mx-auto mb-3 h-auto w-full max-w-56">
         <h2 class="panel-title mt-2" id="success-title" tabindex="-1">Profil mentor aktif</h2>
         <p class="mt-1 text-sm" id="success-text">Ini contoh. Tidak ada data yang dikirim atau disimpan.</p>
         <div class="mt-3 flex flex-wrap justify-center gap-2">
@@ -480,6 +500,7 @@
         return;
       }
       form.hidden = true;
+      byId('intro-art').hidden = true;
       byId('success').hidden = false;
       if (editing) {
         byId('success-title').textContent = 'Perubahan disimpan';

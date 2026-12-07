@@ -16,15 +16,30 @@
       transition-property: color, background-color, border-color, box-shadow, opacity;
       transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
     }
+    /* The main hall of the campus decorates the right side of the brand surface. Where a
+       navigation bar follows the header, one building runs across both. The drawing is
+       2720x860, so half its width is 1.58 times its height and each wing 0.72 times. */
     .app-header, .app-nav {
-      --arc: light-dark(rgb(255 255 255 / 0.08), transparent);
-      --arc-x: calc(100% - 232px); --arc-y: 100%;
+      --hall-height: 80px; --hall-x: calc(100% - 232px + var(--hall-height) * 1.58); --hall-y: 100%;
       background-color: light-dark(#26166c, #222327);
-      background-image: radial-gradient(circle at var(--arc-x) var(--arc-y), transparent 43px, var(--arc) 44px 45px, transparent 46px 77px, var(--arc) 78px 79px, transparent 80px 111px, var(--arc) 112px 113px, transparent 114px 145px, var(--arc) 146px 147px, transparent 148px 179px, var(--arc) 180px 181px, transparent 182px), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      /* The first layer repeats the surface color at half strength, so the building
+         stays faint behind the controls. */
+      background-image: linear-gradient(90deg, light-dark(rgb(37 21 107 / 0.5), rgb(34 35 39 / 0.5)), light-dark(rgb(38 55 112 / 0.5), rgb(34 35 39 / 0.5))), url("../../assets/patterns/mainhall.svg"), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      background-repeat: no-repeat;
+      /* Paint under the divider too, so the translucent line tints what is behind it
+         instead of showing the flat violet base. */
+      background-origin: border-box;
+      background-size: 100% 100%, auto var(--hall-height), 100% 100%;
+      background-position: 0 0, var(--hall-x) var(--hall-y), 0 0;
       box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
     }
-    .app-nav { --arc-y: 0px; }
-    @media (max-width: 767px) { .app-header, .app-nav { --arc-x: 100%; } }
+    @media (max-width: 767px) {
+      .app-header { --hall-height: 60px; --hall-x: calc(100% + var(--hall-height) * 0.36); }
+    }
+    @media (min-width: 1024px) {
+      .app-header:has(+ .app-nav), .app-nav { --hall-height: 132px; }
+      .app-header:has(+ .app-nav) { --hall-y: calc(100% + 57px); }
+    }
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
   <script>
@@ -311,7 +326,10 @@
               </a>
             </li>
           </ul>
-          <p class="px-4 py-8 text-center text-sm" data-list-empty role="status" hidden></p>
+          <div class="px-4 py-8 text-center text-sm" data-list-empty hidden>
+            <img data-list-empty-art src="../../assets/illustrations/empty-search.svg" width="400" height="260" alt="" class="mx-auto mb-3 h-auto w-full max-w-40">
+            <p data-list-empty-text role="status"></p>
+          </div>
           <div class="space-y-4 p-4" data-list-loading aria-hidden="true" hidden>
             <div class="flex gap-3"><span class="skeleton size-12 rounded-full"></span><span class="flex-1 space-y-2 py-1"><span class="skeleton block h-3 w-2/3"></span><span class="skeleton block h-3 w-full"></span></span></div>
             <div class="flex gap-3"><span class="skeleton size-12 rounded-full"></span><span class="flex-1 space-y-2 py-1"><span class="skeleton block h-3 w-1/2"></span><span class="skeleton block h-3 w-5/6"></span></span></div>
@@ -322,6 +340,7 @@
 
       <div class="flex min-h-0 min-w-0 flex-col max-md:h-[calc(100dvh-64px)] max-md:group-data-[view=list]:hidden">
         <div class="m-auto max-w-[36ch] p-6 text-center" id="placeholder" hidden>
+          <img src="../../assets/illustrations/empty-messages.svg" width="400" height="260" alt="" class="mx-auto mb-3 h-auto w-full max-w-56" data-placeholder-art hidden>
           <h2 class="item-title" data-placeholder-title></h2>
           <p class="mt-1 text-sm" data-placeholder-text></p>
           <button type="button" class="button button-outline mt-4" data-placeholder-action hidden></button>
@@ -482,7 +501,10 @@
       <li data-person="ayudia"><button type="button" class="conv px-2" data-start="ayudia"><span class="avatar" aria-hidden="true">AK</span><span class="min-w-0"><span class="conv-name block">Ayudia Kirana</span><span class="meta block">Konsultan ERP · Angkatan 2016</span></span></button></li>
       <li data-person="galih"><button type="button" class="conv px-2" data-start="galih"><span class="avatar" aria-hidden="true">GP</span><span class="min-w-0"><span class="conv-name block">Galih Prameswara</span><span class="meta block">Analis Keamanan Informasi · Angkatan 2015</span></span></button></li>
     </ul>
-    <p class="py-4 text-sm" data-people-empty role="status" hidden>Tidak ada alumni dengan nama itu di contoh ini.</p>
+    <div class="py-4 text-center text-sm" data-people-empty hidden>
+      <img src="../../assets/illustrations/empty-search.svg" width="400" height="260" alt="" class="mx-auto mb-3 h-auto w-full max-w-40">
+      <p role="status">Tidak ada alumni dengan nama itu di contoh ini.</p>
+    </div>
     <a class="mt-2 inline-flex min-h-11 items-center text-sm text-link" href="../alumni/index.html">Buka direktori alumni</a>
   </dialog>
 
@@ -643,7 +665,11 @@
       });
       const empty = find('[data-list-empty]');
       empty.hidden = shown > 0;
-      empty.textContent = term ? 'Tidak ada percakapan dengan nama itu.' : box === 'request' ? 'Tidak ada permintaan pesan yang menunggu.' : 'Belum ada percakapan.';
+      const art = find('[data-list-empty-art]');
+      art.src = '../../assets/illustrations/' + (term ? 'empty-search' : 'empty-messages') + '.svg';
+      // From md up the thread column already shows the empty-inbox picture.
+      art.classList.toggle('md:hidden', !term);
+      find('[data-list-empty-text]').textContent = term ? 'Tidak ada percakapan dengan nama itu.' : box === 'request' ? 'Tidak ada permintaan pesan yang menunggu.' : 'Belum ada percakapan.';
     }
 
     function setBox(next) {
@@ -655,6 +681,7 @@
     function showPlaceholder(title, text, action, run) {
       thread.hidden = true;
       placeholder.hidden = false;
+      find('[data-placeholder-art]').hidden = true;
       find('[data-placeholder-title]').textContent = title;
       find('[data-placeholder-text]').textContent = text;
       const button = find('[data-placeholder-action]');
@@ -937,6 +964,7 @@
       setBox('inbox');
       updateCounts();
       showPlaceholder('Belum ada pesan', 'Mulai dari profil alumni atau tombol Pesan baru.', 'Pesan baru', () => find('#new-message').click());
+      find('[data-placeholder-art]').hidden = false;
     } else if (state === 'memuat' || state === 'galat') {
       findAll('[data-list]').forEach((list) => { list.hidden = true; });
       search.disabled = true;

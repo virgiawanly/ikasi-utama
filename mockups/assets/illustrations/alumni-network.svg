@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" aria-hidden="true">
+  <!-- Alumni profiles linked through the study program. Used on public/home.html. -->
+
+  <path d="M92 62L200 130 308 62M92 198l108-68 108 68" fill="none" stroke="#b9b7c6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8"/>
+
+  <!-- profile cards -->
+  <g fill="#e9e8ee">
+    <rect x="34" y="34" width="116" height="58" rx="12"/>
+    <rect x="250" y="34" width="116" height="58" rx="12"/>
+    <rect x="34" y="170" width="116" height="58" rx="12"/>
+    <rect x="250" y="170" width="116" height="58" rx="12"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="62" cy="63" r="18"/><circle cx="278" cy="63" r="18"/>
+    <circle cx="62" cy="199" r="18"/><circle cx="278" cy="199" r="18"/>
+  </g>
+  <!-- one silhouette per card -->
+  <g fill="#8f82d9">
+    <circle cx="62" cy="58" r="6.5"/><path d="M51 74c1-8 5-10 11-10s10 2 11 10c-7 5-15 5-22 0z"/>
+    <circle cx="278" cy="194" r="6.5"/><path d="M267 210c1-8 5-10 11-10s10 2 11 10c-7 5-15 5-22 0z"/>
+  </g>
+  <g fill="#56536c">
+    <circle cx="278" cy="58" r="6.5"/><path d="M267 74c1-8 5-10 11-10s10 2 11 10c-7 5-15 5-22 0z"/>
+    <circle cx="62" cy="194" r="6.5"/><path d="M51 210c1-8 5-10 11-10s10 2 11 10c-7 5-15 5-22 0z"/>
+  </g>
+  <g fill="#b9b7c6">
+    <rect x="88" y="52" width="46" height="8" rx="4"/><rect x="304" y="52" width="46" height="8" rx="4"/>
+    <rect x="88" y="188" width="46" height="8" rx="4"/><rect x="304" y="188" width="46" height="8" rx="4"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="88" y="68" width="32" height="7" rx="3.5"/><rect x="304" y="68" width="38" height="7" rx="3.5"/>
+    <rect x="88" y="204" width="38" height="7" rx="3.5"/><rect x="304" y="204" width="28" height="7" rx="3.5"/>
+  </g>
+
+  <!-- study program at the center -->
+  <circle cx="200" cy="130" r="52" fill="#e9e8ee"/>
+  <path fill="#3b2a91" d="M176 132v18c12 10 36 10 48 0v-18l-24 9z"/>
+  <path fill="#26166c" d="M200 102l46 18-46 18-46-18z"/>
+  <path d="M200 120l-34 6v20" fill="none" stroke="#cba661" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="162" y="143" width="8" height="15" rx="3" fill="#cba661"/>
+
+  <circle cx="200" cy="40" r="8" fill="none" stroke="#df731a" stroke-width="5"/>
+  <circle cx="200" cy="224" r="7" fill="#e9e8ee"/>
+</svg>

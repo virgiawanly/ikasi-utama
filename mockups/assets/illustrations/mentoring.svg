@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" aria-hidden="true">
+  <!-- A question and an answer between two alumni. Used on member/mentorship/become-mentor.html. -->
+
+  <!-- first message, with a chart to talk about -->
+  <path fill="#e9e8ee" d="M82 44h164a16 16 0 0 1 16 16v80a16 16 0 0 1-16 16H116l-30 24 6-24H82a16 16 0 0 1-16-16V60a16 16 0 0 1 16-16z"/>
+  <rect x="86" y="64" width="72" height="8" rx="4" fill="#b9b7c6"/>
+  <path d="M96 136v-22M126 136V98M156 136v-32M186 136V90" stroke="#b9b7c6" stroke-width="16" stroke-linecap="round"/>
+  <path d="M216 136V76" stroke="#4b38ad" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- reply -->
+  <path fill="#d6d4de" d="M202 140h120a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16h-6l6 22-28-22h-92a16 16 0 0 1-16-16v-38a16 16 0 0 1 16-16z"/>
+  <rect x="206" y="160" width="112" height="8" rx="4" fill="#ffffff"/>
+  <rect x="206" y="180" width="76" height="8" rx="4" fill="#ffffff"/>
+
+  <!-- the two people -->
+  <circle cx="80" cy="206" r="28" fill="#e9e8ee"/>
+  <circle cx="318" cy="84" r="28" fill="#e9e8ee"/>
+  <circle cx="80" cy="198" r="10" fill="#8f82d9"/>
+  <path fill="#8f82d9" d="M62 224c1-12 9-16 18-16s17 4 18 16c-11 7-25 7-36 0z"/>
+  <circle cx="318" cy="76" r="10" fill="#26166c"/>
+  <path fill="#26166c" d="M300 102c1-12 9-16 18-16s17 4 18 16c-11 7-25 7-36 0z"/>
+
+  <!-- an idea -->
+  <circle cx="272" cy="34" r="14" fill="#df731a"/>
+  <rect x="266" y="49" width="12" height="9" rx="3" fill="#b9b7c6"/>
+  <path d="M250 22l-9-5M272 12V4M294 22l9-5" stroke="#d6d4de" stroke-width="4" stroke-linecap="round"/>
+</svg>

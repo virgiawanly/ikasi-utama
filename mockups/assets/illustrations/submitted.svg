@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" aria-hidden="true">
+  <!-- A form received into the tray. Used after proposing an event or community and after sharing a job. -->
+  <path fill="#b9b7c6" d="M128 132h144l32 48v30H96v-30z"/>
+
+  <!-- the document -->
+  <rect x="148" y="38" width="104" height="146" rx="10" fill="#e9e8ee"/>
+  <circle cx="200" cy="78" r="21" fill="#4b38ad"/>
+  <path d="M190 78l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="168" y="112" width="64" height="8" rx="4" fill="#b9b7c6"/>
+  <rect x="168" y="130" width="64" height="8" rx="4" fill="#ffffff"/>
+  <rect x="168" y="148" width="44" height="8" rx="4" fill="#ffffff"/>
+
+  <!-- tray front -->
+  <path fill="#d6d4de" d="M96 180h60c5 17 22 26 44 26s39-9 44-26h60v34a12 12 0 0 1-12 12H108a12 12 0 0 1-12-12z"/>
+
+  <path d="M126 62v34M108 80v26M274 62v34M292 80v26" stroke="#d6d4de" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="310" cy="48" r="8" fill="none" stroke="#df731a" stroke-width="5"/>
+  <circle cx="86" cy="52" r="5" fill="#8f82d9"/>
+</svg>

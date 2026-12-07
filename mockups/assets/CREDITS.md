@@ -26,3 +26,8 @@ The news mockups reuse `events/alumni-gathering.webp`, `events/dashboard-review.
 
 The files in `companies/` are simple placeholder marks drawn for these mockups. The companies are
 fictional. They stand in for the logo a member uploads with a job post.
+
+# Illustrations
+
+The files in `illustrations/` were drawn for this project, not downloaded from Storyset or unDraw,
+so they carry no third-party attribution requirement. Style rules are in `docs/DESIGN_SYSTEM.md`.
