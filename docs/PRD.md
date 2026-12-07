@@ -212,7 +212,7 @@ Discussions live on the member dashboard feed and inside communities. There is n
 - **ADMIN-01:** Admin dashboard shows verified/pending alumni, alumni by program/cohort, event activity, discussion/community activity, and moderation queues.
 - **ADMIN-02:** Manage imported alumni reference data, verification reviews, program affiliation, and scoped roles.
 - **ADMIN-03:** Approve/reject/request changes for events and communities according to delegated authority.
-- **ADMIN-04:** Moderate reports, discussions, comments, jobs, mentorship listings, and published content.
+- **ADMIN-04:** Moderate reports, discussions, comments, jobs, mentorship listings, published content, and reported conversations (MSG-06).
 - **ADMIN-05:** Record immutable-at-application-level audit events for privileged actions, including actor, action, resource, timestamp, and relevant change metadata, excluding secrets.
 - **ADMIN-06:** Provide controlled CSV import/export with schema validation, duplicate handling, permission checks, and audit logs.
 - **ADMIN-07:** Analytics are aggregated and must not expose sensitive individual information unnecessarily.
@@ -222,6 +222,18 @@ Discussions live on the member dashboard feed and inside communities. There is n
 - **ADMIN-08 (proposed):** Alumni and reference lists show no contact details, and NIM appears only masked or not at all. Revealing a NIM or email, editing academic or reference data, suspending or restoring an account, deciding a correction request, merging records, and exporting are audited; edits, suspensions, rejections, and exports require a stated reason.
 - **ADMIN-09 (proposed):** Reference imports are UTF-8 CSV with the columns `nim`, `nama`, `program_studi`, `angkatan`, `tahun_lulus` (comma or semicolon), at most 1 MB and 1,000 rows. Every file is validated and previewed before anything is written; rows with errors are not imported, an existing NIM is skipped unless the operator chooses to update it, and cells beginning with a spreadsheet formula character are rejected. Export needs a separate explicit permission.
 
+### 5.11 Direct messaging
+
+Added by human decision, December 2026.
+
+- **MSG-01:** Verified alumni can exchange one-to-one text messages on a dedicated messages page. Messages hold text and links only: no attachments, group chat, voice, or video. External links are identified as external.
+- **MSG-02:** First contact is a message request. The sender writes one introductory message, and the conversation opens only if the recipient accepts. The recipient can accept or decline.
+- **MSG-03 (proposed):** The sender can cancel a pending request. A declined sender is not told and cannot send that recipient another request. Members can turn off new requests in privacy settings (on by default); existing conversations continue.
+- **MSG-04 (proposed):** Members can block and unblock another member. Blocking stops messages in both directions without notifying the blocked person.
+- **MSG-05 (proposed):** Messaging reveals no email, phone, NIM or other hidden profile field. There is no online presence, last-seen, typing indicator, or read receipt.
+- **MSG-06 (proposed):** Only the two participants can read a conversation. Operators cannot browse conversations. A report gives authorized moderators the recent messages of that conversation only, the access is audited, and the reporter is not disclosed to the sender. The report queue shows no message content; a moderator opens it explicitly from the report before deciding. The moderator can hide or remove the reported sender's messages shown there, or dismiss the report, each with a stated reason.
+- **MSG-07 (proposed):** An introductory message is at most 500 characters and a message at most 2,000. Requests and messages are rate-limited, and suspended accounts cannot send. Unread messages and requests are counted on the message icon and are not repeated in the notification center.
+
 ## 6. Key User Journeys
 
 ### 6.1 Alumni onboarding
@@ -230,7 +242,7 @@ Landing page → registration → email verification → academic identity submi
 
 ### 6.2 Discover and connect
 
-Dashboard/directory → search/filter alumni → view permitted profile → follow, visit professional link or engage through a shared discussion/community. Direct messaging is not a required feature.
+Dashboard/directory → search/filter alumni → view permitted profile → follow, send a message request, visit professional link or engage through a shared discussion/community.
 
 ### 6.3 Join a discussion
 
@@ -249,6 +261,10 @@ Event created by an authorized officer or administrator → validation → appro
 ### 6.6 Mentoring
 
 Mentor opt-in → discover mentor → submit request → mentor accepts/declines → coordinate externally → close request.
+
+### 6.7 Send a message
+
+Alumni profile or messages page → write an introductory message → recipient accepts or declines → exchange messages → block or report if needed.
 
 ## 7. Information Architecture and Navigation
 
@@ -280,6 +296,7 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
 │   ├── Career Center
 │   ├── Mentorship
 │   ├── News & Announcements
+│   ├── Messages
 │   ├── Notifications
 │   ├── My Profile
 │   └── Settings & Privacy
@@ -310,6 +327,7 @@ Navigation should prioritize **Dashboard, Alumni, Careers, Communities, Events**
 | Events | Event, EventApproval, EventRegistration, EventAttendance | State transitions and capacity constraints |
 | Careers | JobPost, JobBookmark | External applications |
 | Mentorship | MentorProfile, MentorshipRequest | Alumni-to-alumni |
+| Messaging | Conversation, Message, MessageRequest, UserBlock | One-to-one; readable by participants only |
 | Publishing | Article, ArticleCategory | Editorial workflow |
 | Operations | Notification, AuditLog, ImportJob | Auditable administrative operations |
 
@@ -531,6 +549,7 @@ A capability is acceptable when its key flow works end-to-end, unauthorized acce
 | Careers | Moderated jobs can be discovered and bookmarked; external applications are clearly separated |
 | Mentorship | Alumni can opt in, request, accept/decline, and protect private contact details |
 | News | Authorized editors can publish; public/member-only boundaries are respected |
+| Messaging | A conversation opens only after the request is accepted; blocked and non-participant access fails |
 | Notifications | Relevant actions create correct recipient notifications without leaking private data |
 | Administration | Authorized operators can review and moderate within scope, with auditable actions |
 | Design system | Editorial hierarchy, responsive layouts, accessible controls, brand token consistency, no excessive decoration |
@@ -547,6 +566,7 @@ A capability is acceptable when its key flow works end-to-end, unauthorized acce
 - Community model: a discussion feed on the dashboard plus joinable/createable groups.
 - Events: all verified alumni may propose, and officers approve proposals before publication. Events created by authorized officers or administrators are approved automatically.
 - PRD covers careers, mentorship, news, and notifications as well as core networking features.
+- Direct messaging: one-to-one, text only, on a dedicated page, opened by a message request (December 2026).
 - UI language: Indonesian; PRD language: English.
 - Design: campus portal direction (violet-to-blue header, content panels, boxed fields, small corners); professional discussion cues from LinkedIn; all headings and body text use sans-serif typography.
 - Brand: primary `#26166C`, secondary `#DF731A`, optional gold `#CBA661`.
@@ -564,6 +584,7 @@ These are not blockers to using this PRD, but should not be silently invented by
 - Which officer positions may approve events, verify alumni, or moderate content?
 - Are event waitlists, RSVP deadlines, and attendance certificates required?
 - What data retention, deletion, and appeals policies are approved by the institution?
+- How long are direct messages kept, and how many messages of a reported conversation may a moderator read?
 - Is there an official university brand/font usage guide that overrides the proposed styling?
 
 When an open policy affects security or privacy, implement the safer restricted default and document the assumption for human review.

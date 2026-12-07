@@ -108,7 +108,7 @@
       .brand img { @apply h-auto w-28 lg:w-40; }
       .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block lg:text-[15px] lg:leading-5; }
       .header-search { @apply h-11 w-64 rounded-md border border-white/20 bg-white/10 pr-3 pl-9 text-sm placeholder:text-header-muted hover:border-white/40 lg:w-80; }
-      .follow-button { @apply inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-md border border-brand-text/45 px-6 text-sm font-semibold text-brand-text hover:border-brand-text hover:bg-secondary active:bg-secondary data-following:border-input data-following:bg-muted data-following:text-foreground; }
+      .follow-button { @apply inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-md border border-brand-text/45 px-4 whitespace-nowrap md:px-6 text-sm font-semibold text-brand-text hover:border-brand-text hover:bg-secondary active:bg-secondary data-following:border-input data-following:bg-muted data-following:text-foreground; }
       .top-link { @apply flex h-14 items-center gap-2 px-3.5 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
       .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
       .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
@@ -183,10 +183,11 @@
           <i class="ph ph-magnifying-glass icon icon-inline pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-header-muted" aria-hidden="true"></i>
           <input type="search" name="q" aria-label="Cari alumni" placeholder="Cari alumni" class="header-search">
         </form>
-        <a class="icon-button md:hidden" href="index.html" aria-label="Cari alumni"><i class="ph ph-magnifying-glass icon" aria-hidden="true"></i></a>
+        <a class="icon-button max-sm:hidden md:hidden" href="index.html" aria-label="Cari alumni"><i class="ph ph-magnifying-glass icon" aria-hidden="true"></i></a>
         <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
           <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
         </button>
+        <a class="icon-button relative" href="../messages/index.html" aria-label="Pesan, 2 belum dibaca" title="Pesan"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chats"></i><i class="ph-fill ph-chats"></i></span><span class="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] leading-none font-bold text-brand-primary" aria-hidden="true">2</span></a>
         <details class="menu">
           <summary class="icon-button relative" aria-label="Notifikasi, 3 belum dibaca" title="Notifikasi"><i class="ph ph-bell icon" aria-hidden="true"></i><span class="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] leading-none font-bold text-brand-primary" aria-hidden="true" data-notif-count>3</span></summary>
           <div class="menu-panel w-72" data-notif-panel><p class="px-3 py-2 text-sm font-semibold text-foreground">Notifikasi</p><a class="menu-item py-2" href="../mentorship/manage.html"><span><span class="block leading-5">Dimas Kertapati mengajukan mentoring</span><span class="meta block font-normal">2 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="../communities/manage.html"><span><span class="block leading-5">Ada permintaan bergabung di Data dan Analitik</span><span class="meta block font-normal">1 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="../events/proposal-detail.html?status=perbaikan"><span><span class="block leading-5">Pengajuan kegiatan Anda perlu diperbaiki</span><span class="meta block font-normal">30 November · Belum dibaca</span></span></a><a class="menu-item justify-center border-t border-border text-link" href="../notifications.html">Lihat semua notifikasi</a></div>
@@ -237,8 +238,9 @@
           <span class="inline-flex items-center gap-1"><i class="ph ph-map-pin icon icon-inline" aria-hidden="true"></i> Bandung, Jawa Barat</span>
         </p>
       </div>
-      <div class="w-full md:ml-auto md:w-auto">
-        <button type="button" id="follow" class="follow-button" aria-label="Ikuti Nara Prabaswari" disabled><i class="ph ph-plus icon icon-inline" aria-hidden="true"></i><span>Ikuti</span></button>
+      <div class="flex w-full gap-2 md:ml-auto md:w-auto">
+        <a class="button button-primary flex-1 whitespace-nowrap" href="../messages/index.html?id=nara"><i class="ph ph-chats icon icon-inline" aria-hidden="true"></i> Kirim pesan</a>
+        <button type="button" id="follow"class="follow-button" aria-label="Ikuti Nara Prabaswari" disabled><i class="ph ph-plus icon icon-inline" aria-hidden="true"></i><span>Ikuti</span></button>
       </div>
     </header>
 

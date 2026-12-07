@@ -85,12 +85,13 @@ Use a 4px spacing foundation: 16px page gutters on mobile and 24px from `md`, 20
 | Public shell | One fixed header row, 80px, 88px from `lg`, with no arc pattern: logo without a program label on the left, text-only links (Beranda, Tentang Kami, Kegiatan, Lowongan, Berita) centered, Masuk on the right. The current link is marked by color (`#FFB066`) and weight, without an underline. No navigation icons or theme toggle. Transparent over the first section while the page is at the top, solid brand gradient once scrolled (solid without JavaScript). Below `lg` the links move into a menu. Wrapper max 1200px; brand-colored footer with link columns |
 | Public landing | Home title on three lines (Ikatan Alumni / Sistem Informasi / Universitas Widyatama), scaling down to fit narrow screens. Hero 640–900px tall (one viewport) running under the header, with a photo under a violet shade and aggregate counts at its foot; other public pages open with a brand band under the header; sections spaced 48px, 80px from `md`, alternating canvas and white; section titles 24px, 32px from `md` |
 | Auth shell | Centered form panel, max 452px including gutters, orange top edge, prototype note below |
-| Member shell | Two branded rows from `lg`: 88px masthead with the logo, header search, theme, notifications and account menu, then a 56px sticky row with an icon beside each of Beranda, Alumni, Karier, Komunitas, Kegiatan and Lainnya. Below `lg`: sticky 64px masthead, fixed bottom navigation (Beranda, Alumni, Karier, Komunitas, Lainnya) and a bottom sheet. The directory page has its own search, so it omits the header search |
+| Member shell | Two branded rows from `lg`: 88px masthead with the logo, header search, theme, messages, notifications and account menu (below `sm` the search icon is hidden to make room), then a 56px sticky row with an icon beside each of Beranda, Alumni, Karier, Komunitas, Kegiatan and Lainnya. Below `lg`: sticky 64px masthead, fixed bottom navigation (Beranda, Alumni, Karier, Komunitas, Lainnya) and a bottom sheet. The directory page has its own search, so it omits the header search |
 | Auth and gallery header | One branded row, 64px, 88px from `lg` |
 | Admin shell | Full-width top bar 72px with scope indicator; 248px grouped sidebar from `lg`, drawer below it; content max 1120px, left aligned |
 | Member content | One column, or main column plus 280–320px aside from `lg` |
 | Member feed | Dashboard: profile 240px (from `xl`), feed, aside 300px. |
 | Banner | 1200×480 WebP source cropped with `object-cover`: community card 96px high, community header 5:2 (4:1 from `md`), event row 5:2 thumbnail (160px wide from `md`), event page 5:2 |
+| Messages | One panel filling the viewport height from `md`: conversation list (300px, 340px from `lg`) beside the thread, each scrolling on its own. Below `md` the list and the thread are separate screens; the thread hides the bottom navigation and footer and has a back button |
 | Alumni grid | Filter panel above a card grid: 2 columns, 3 from `md`, 4 from `lg` |
 | Article reading | Max 800px wrapper with a single reading panel |
 | Queues | Toolbar and rows inside one panel. Columns collapse into the first cell on mobile instead of scrolling sideways |
@@ -113,6 +114,8 @@ Radius: 4px for tags, tiles and menu items; 6px for buttons and fields; 8px for 
 | Composer | A prompt button above the feed opens one rich-text editor (bold, italic, lists, quote, link) with `Batal` and `Posting`. No title or category field. A plain textarea remains if the editor library cannot load. A prototype post lasts while the page is open. |
 | Alumni card | Tinted cover, centered avatar, name, role and industry, cohort, city, skills, and a full-width `Ikuti` / `Mengikuti` button. |
 | Follow | One-way, immediate, no approval step and no public follower or following counts. It does not unlock hidden fields or messaging. |
+| Conversation list | Avatar, name, last message and date; the open row is tinted with an orange inset edge; unread rows are bold with a count. `Kotak masuk` and `Permintaan` are two toggle buttons. |
+| Message thread | Received messages are outlined bubbles on the left, own messages tinted bubbles on the right, with the time below and dated dividers. The footer shows exactly one of: composer, request form, accept / decline, waiting, blocked, or closed. A failed message keeps its text and offers `Coba lagi`. No read receipts or online dots. |
 | Search / filters | Labeled boxed search and selects in a toolbar at the top of the result panel, with result count, active filter count, reset and URL-compatible state. |
 | Avatar | 36px header and replies, 40px composer and default, 48px post author, 72px directory card, 80px profile; initials fallback, decorative alt if adjacent name. |
 | List / article row | Strong title, readable excerpt, useful metadata, optional thumbnail; horizontal dividers; no entire-card button when nested links are present. |
@@ -145,9 +148,9 @@ Use the [Phosphor web icon font](https://github.com/phosphor-icons/web) with reg
 | Career | Structured job board | Job title, organization with its uploaded logo (`object-contain` on a white tile; initials when none), location, work arrangement, employment type, expiry, external application label with destination host |
 | Mentoring | Expertise and consent | Mentor profile, availability, request dialog, request management, external coordination |
 | Profile/settings | Human identity and controlled disclosure | Profile header, sections, edit form, visibility controls and previews |
-| Admin | Efficient operational workspace that opens on pending decisions | Queue counts, scoped tables, status filters, detail/review panels, decision dialog and audit history |
+| Admin | Efficient operational workspace that opens on pending decisions | Queue counts, scoped tables, status filters, detail/review panels, decision dialog and audit history. A reported private conversation stays closed until the moderator opens it, then reads as a divided list rather than chat bubbles |
 
-Feeds stay bounded and chronological or member-sorted: no algorithmic ranking, no forced infinite scroll, no engagement prompts. Do not add direct messaging, student accounts, internal job applications, video conferencing or unsupported event features to fill empty space. Avoid showing private or invented institutional data. Use mock labels for provisional policy flows.
+Feeds stay bounded and chronological or member-sorted: no algorithmic ranking, no forced infinite scroll, no engagement prompts. Do not add group chat, message attachments, student accounts, internal job applications, video conferencing or unsupported event features to fill empty space. Avoid showing private or invented institutional data. Use mock labels for provisional policy flows.
 
 ## 7. Content and accessibility
 

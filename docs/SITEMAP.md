@@ -115,6 +115,10 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
 │   ├── Berita dan Pengumuman [P]
 │   │   ├── Berita / pengumuman / cerita alumni / kategori [S]
 │   │   └── Detail Artikel [P]
+│   ├── Pesan [P]
+│   │   ├── Kotak masuk / permintaan / pencarian [S]
+│   │   ├── Percakapan / pesan baru [S]
+│   │   └── Terima / tolak / blokir / laporkan [S]
 │   ├── Tersimpan [P] (optional consolidated shortcut)
 │   │   └── Diskusi dan lowongan [S]
 │   ├── Notifikasi [P]
@@ -128,7 +132,7 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
 │       ├── Keamanan [P]
 │       │   └── Kata sandi / sesi [S]
 │       ├── Privasi [P]
-│       │   └── Visibilitas profil / kontak / profesional [S]
+│       │   └── Visibilitas profil / kontak / profesional / permintaan pesan / blokir [S]
 │       ├── Preferensi Notifikasi [P]
 │       └── Data dan Bantuan [P]
 │           └── Permintaan data / penonaktifan / dukungan [S]
@@ -181,6 +185,7 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
     │   ├── Semua Laporan [P]
     │   │   └── Filter jenis / status / riwayat [S]
     │   └── Detail Laporan [P]
+    │       └── Konten / percakapan yang dilaporkan / pelapor / tindakan [S]
     ├── Manajemen Organisasi [P]
     │   └── Universitas / fakultas / program studi [S]
     ├── Manajemen Hak Akses [P]
@@ -191,7 +196,7 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
         └── Organisasi / verifikasi / komunitas / kegiatan / publikasi / notifikasi / retensi [?]
 ```
 
-Consolidated bookmarks, public informational page copy, exact route names and presentation groupings are design proposals, not new product policy. Policy pages are placeholders for approved institutional copy; they must not invent legal terms. No direct messaging, public full directory, student registration, recruitment pipeline, payments, or in-platform video.
+Consolidated bookmarks, public informational page copy, exact route names and presentation groupings are design proposals, not new product policy. Policy pages are placeholders for approved institutional copy; they must not invent legal terms. No group chat or message attachments, public full directory, student registration, recruitment pipeline, payments, or in-platform video.
 
 ## 3. Page and mockup inventory
 
@@ -260,6 +265,7 @@ Paths below are relative to `mockups/`. Each row represents one unique HTML temp
 | `member/mentorship/manage.html` | `/app/mentorship/manage` | Ruang mentor |
 | `member/news/index.html` | `/app/news` | Berita |
 | `member/news/detail.html` | `/app/news/[slug]` | Detail artikel |
+| `member/messages/index.html` | `/app/messages (/app/messages/[id])` | Pesan dan permintaan pesan |
 | `member/saved.html` | `/app/saved` | Tersimpan (optional shortcut) |
 | `member/notifications.html` | `/app/notifications` | Notifikasi |
 | `member/profile/index.html` | `/app/profile` | Profil saya |
@@ -310,7 +316,7 @@ Paths below are relative to `mockups/`. Each row represents one unique HTML temp
 | `admin/audit-logs/detail.html` | `/admin/audit-logs/[id]` | Detail audit |
 | `admin/settings/index.html` | `/admin/settings` | Pengaturan sistem |
 
-**Inventory:** 93 page reference files plus `mockups/index.html` (gallery, no production route). This is a comprehensive design inventory, not a requirement to finish all layouts before any review. Reuse visual patterns, not HTML imports. Optional/provisional items may be deferred after human review.
+**Inventory:** 94 page reference files plus `mockups/index.html` (gallery, no production route). This is a comprehensive design inventory, not a requirement to finish all layouts before any review. Reuse visual patterns, not HTML imports. Optional/provisional items may be deferred after human review.
 
 ## 4. Navigation model
 
@@ -318,10 +324,10 @@ Paths below are relative to `mockups/`. Each row represents one unique HTML temp
 |---|---|---|
 | Public | Beranda, Tentang Kami, Kegiatan, Lowongan, Berita | Masuk in the header; Bantuan, Daftar and legal links in the footer |
 | Auth/onboarding | Brand, progress steps where applicable | Bantuan, account settings, logout; no member navigation |
-| Member | Beranda, Alumni, Karier, Komunitas, Kegiatan | Mentoring, Berita, Tersimpan; notification and profile menus |
+| Member | Beranda, Alumni, Karier, Komunitas, Kegiatan | Mentoring, Berita, Tersimpan; message link, notification and profile menus |
 | Admin | Ringkasan, Keanggotaan, Aktivitas, Konten, Tata Kelola, Sistem | Scope indicator, breadcrumbs, back to member platform if eligible |
 
-Desktop member navigation uses a two-row top bar: logo, search, notifications and the account menu above; primary links with icons and a Lainnya menu for secondary modules below. Public pages use a single header row instead: logo, text-only links without icons, theme toggle and Masuk; below the desktop breakpoint the links move into a menu. Following another member is an action on directory cards and profiles, not a separate page. Desktop admin navigation uses a grouped sidebar under a top bar. On mobile, use Beranda, Alumni, Karier, Komunitas, Lainnya as the proposed bottom navigation, with Kegiatan and secondary modules reachable from Lainnya; include an event shortcut on the dashboard. Admin mobile navigation uses a drawer and compact header rather than a second bottom bar. All navigation must indicate the current location and support keyboard use.
+Desktop member navigation uses a two-row top bar: logo, search, messages, notifications and the account menu above; primary links with icons and a Lainnya menu for secondary modules below. Public pages use a single header row instead: logo, text-only links without icons, theme toggle and Masuk; below the desktop breakpoint the links move into a menu. Following another member is an action on directory cards and profiles, not a separate page. Desktop admin navigation uses a grouped sidebar under a top bar. On mobile, use Beranda, Alumni, Karier, Komunitas, Lainnya as the proposed bottom navigation, with Kegiatan and secondary modules reachable from Lainnya; include an event shortcut on the dashboard. Admin mobile navigation uses a drawer and compact header rather than a second bottom bar. All navigation must indicate the current location and support keyboard use.
 
 ## 5. Access and visibility
 
@@ -352,6 +358,7 @@ Admin events -> Create -> Approved -> Publish (no review)
 Careers -> Job detail -> External application (no internal ATS)
 Mentorship -> Mentor detail -> Request -> Accept/decline -> External coordination -> Close
 Admin dashboard -> Queue -> Detail -> Authorized decision -> Audit event
+Alumni profile -> Message request -> Accept/decline -> Conversation -> Block/report
 ```
 
 ## 7. Prototype gallery and link contract

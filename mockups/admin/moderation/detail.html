@@ -237,11 +237,16 @@
           <div class="mt-5 grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
             <div class="min-w-0 space-y-5">
               <section class="panel" aria-labelledby="content-title">
-                <div class="panel-head"><h2 class="panel-title" id="content-title">Konten yang dilaporkan</h2></div>
+                <div class="panel-head"><h2 class="panel-title" id="content-title">Konten yang dilaporkan</h2><span class="meta" id="content-note" hidden>Hanya pesan terbaru</span></div>
                 <blockquote class="row text-sm text-foreground wrap-anywhere" id="excerpt"></blockquote>
+                <div class="row" id="chat-gate" hidden>
+                  <p class="max-w-[60ch] text-sm">Ini percakapan pribadi, jadi isinya ditutup. Membukanya dicatat di audit log atas nama Anda.</p>
+                  <button type="button" class="button button-outline mt-3" id="open-chat"><i class="ph ph-eye icon icon-inline" aria-hidden="true"></i> Buka pesan terbaru</button>
+                </div>
+                <ol class="divide-y divide-border" id="chat" aria-label="Pesan terbaru dalam percakapan" tabindex="-1" hidden></ol>
                 <dl class="divide-y divide-border border-t border-border text-sm">
                   <div class="grid gap-1 px-4 py-3 sm:grid-cols-[130px_minmax(0,1fr)] md:px-5"><dt class="text-muted-foreground">Jenis</dt><dd class="min-w-0 wrap-anywhere"><span id="kind"></span></dd></div>
-                  <div class="grid gap-1 px-4 py-3 sm:grid-cols-[130px_minmax(0,1fr)] md:px-5"><dt class="text-muted-foreground">Penulis</dt><dd class="min-w-0 wrap-anywhere"><a class="relative -my-3 inline-block py-3 text-link" id="author" href="../alumni/detail.html"></a></dd></div>
+                  <div class="grid gap-1 px-4 py-3 sm:grid-cols-[130px_minmax(0,1fr)] md:px-5"><dt class="text-muted-foreground" id="author-label">Penulis</dt><dd class="min-w-0 wrap-anywhere"><a class="relative -my-3 inline-block py-3 text-link" id="author" href="../alumni/detail.html"></a></dd></div>
                   <div class="grid gap-1 px-4 py-3 sm:grid-cols-[130px_minmax(0,1fr)] md:px-5"><dt class="text-muted-foreground">Lokasi</dt><dd class="min-w-0 wrap-anywhere"><span id="where"></span></dd></div>
                 </dl>
                 <p class="row border-t border-border" id="context"><a class="inline-flex min-h-11 items-center text-sm text-link" id="open-post" href="../forum/detail.html">Buka diskusi lengkap</a></p>
@@ -411,7 +416,7 @@
       dialog.returnValue = '';
       dialog.showModal();
     }
-    const reports = {"L-008": {"key": "L-008", "kind": "Diskusi", "reason": "Spam atau promosi berulang", "date": ["2026-12-03", "3 Desember 2026"], "reporters": [["Ratri Tirtaningsih", "3 Desember 2026"], ["Hana Wulandini", "3 Desember 2026"]], "state": "open", "target": "promo", "author": "Galih Prameswara", "who": "galih", "excerpt": "Saya membuka kelas privat otomasi uji berbayar mulai bulan depan.", "where": "Pengujian Perangkat Lunak", "resolution": null}, "L-007": {"key": "L-007", "kind": "Komentar", "reason": "Pelanggaran privasi", "date": ["2026-12-03", "3 Desember 2026"], "reporters": [["Yoga Pranadipa", "3 Desember 2026"]], "state": "open", "target": "regresi", "author": "Ayudia Kirana", "who": "ayudia", "excerpt": "Tanya rekan saya saja, nomornya 08xx-xxxx-xxxx.", "where": "Pengujian Perangkat Lunak", "resolution": null}, "L-006": {"key": "L-006", "kind": "Lowongan", "reason": "Tautan lamaran rusak atau mencurigakan", "date": ["2026-12-02", "2 Desember 2026"], "reporters": [["Nara Prabaswari", "2 Desember 2026"]], "state": "open", "target": "", "author": "Lintang Ayuningtyas", "who": "lintang", "excerpt": "Magang Analis Produk di Ruang Produk Kolektif, Bandung.", "where": "Karier", "resolution": null, "job": "magang-produk"}, "L-005": {"key": "L-005", "kind": "Komentar", "reason": "Spam atau promosi berulang", "date": ["2026-12-02", "2 Desember 2026"], "reporters": [["Galih Prameswara", "2 Desember 2026"]], "state": "dismissed", "target": "portfolio", "author": "Bima Reksanata", "who": "bima", "excerpt": "Data tiruan dengan struktur serupa cukup untuk menunjukkan cara berpikir. Tulis jelas bahwa datanya tiruan.", "where": "Beranda", "resolution": ["Diabaikan, tidak melanggar", "2 Desember 2026", "Komentar menjawab pertanyaan penulis."]}, "L-004": {"key": "L-004", "kind": "Diskusi", "reason": "Spam atau promosi berulang", "date": ["2026-11-27", "27 November 2026"], "reporters": [["Lintang Ayuningtyas", "27 November 2026"]], "state": "acted", "target": "kelas", "author": "Dimas Arjunanta", "who": "dimas", "excerpt": "Promo kelas kilat sertifikasi. Daftar sekarang, kursi terbatas.", "where": "Beranda", "resolution": ["Konten disembunyikan", "28 November 2026", "Promosi berbayar yang diulang. Akun penulis ditangguhkan."]}};
+    const reports = {"L-009": {"key": "L-009", "kind": "Pesan", "reason": "Spam atau promosi berulang", "date": ["2026-12-04", "4 Desember 2026"], "reporters": [["Yoga Pranadipa", "4 Desember 2026"]], "state": "open", "target": "", "author": "Galih Prameswara", "who": "galih", "where": "Percakapan pribadi dengan pelapor", "resolution": null, "messages": [["Galih Prameswara", "1 Desember 2026, 19.10", "Halo Yoga, boleh saya kirim info kelas otomasi uji?"], ["Yoga Pranadipa", "1 Desember 2026, 19.42", "Boleh, kirim saja."], ["Galih Prameswara", "3 Desember 2026, 08.00", "Kelas privat otomasi uji dibuka bulan depan. Biaya dibayar di muka, daftar hari ini."], ["Yoga Pranadipa", "3 Desember 2026, 09.15", "Terima kasih, saya tidak ikut."], ["Galih Prameswara", "4 Desember 2026, 07.30", "Masih ada dua kursi. Daftar sekarang sebelum penuh."]]}, "L-008":{"key": "L-008", "kind": "Diskusi", "reason": "Spam atau promosi berulang", "date": ["2026-12-03", "3 Desember 2026"], "reporters": [["Ratri Tirtaningsih", "3 Desember 2026"], ["Hana Wulandini", "3 Desember 2026"]], "state": "open", "target": "promo", "author": "Galih Prameswara", "who": "galih", "excerpt": "Saya membuka kelas privat otomasi uji berbayar mulai bulan depan.", "where": "Pengujian Perangkat Lunak", "resolution": null}, "L-007": {"key": "L-007", "kind": "Komentar", "reason": "Pelanggaran privasi", "date": ["2026-12-03", "3 Desember 2026"], "reporters": [["Yoga Pranadipa", "3 Desember 2026"]], "state": "open", "target": "regresi", "author": "Ayudia Kirana", "who": "ayudia", "excerpt": "Tanya rekan saya saja, nomornya 08xx-xxxx-xxxx.", "where": "Pengujian Perangkat Lunak", "resolution": null}, "L-006": {"key": "L-006", "kind": "Lowongan", "reason": "Tautan lamaran rusak atau mencurigakan", "date": ["2026-12-02", "2 Desember 2026"], "reporters": [["Nara Prabaswari", "2 Desember 2026"]], "state": "open", "target": "", "author": "Lintang Ayuningtyas", "who": "lintang", "excerpt": "Magang Analis Produk di Ruang Produk Kolektif, Bandung.", "where": "Karier", "resolution": null, "job": "magang-produk"}, "L-005": {"key": "L-005", "kind": "Komentar", "reason": "Spam atau promosi berulang", "date": ["2026-12-02", "2 Desember 2026"], "reporters": [["Galih Prameswara", "2 Desember 2026"]], "state": "dismissed", "target": "portfolio", "author": "Bima Reksanata", "who": "bima", "excerpt": "Data tiruan dengan struktur serupa cukup untuk menunjukkan cara berpikir. Tulis jelas bahwa datanya tiruan.", "where": "Beranda", "resolution": ["Diabaikan, tidak melanggar", "2 Desember 2026", "Komentar menjawab pertanyaan penulis."]}, "L-004": {"key": "L-004", "kind": "Diskusi", "reason": "Spam atau promosi berulang", "date": ["2026-11-27", "27 November 2026"], "reporters": [["Lintang Ayuningtyas", "27 November 2026"]], "state": "acted", "target": "kelas", "author": "Dimas Arjunanta", "who": "dimas", "excerpt": "Promo kelas kilat sertifikasi. Daftar sekarang, kursi terbatas.", "where": "Beranda", "resolution": ["Konten disembunyikan", "28 November 2026", "Promosi berbayar yang diulang. Akun penulis ditangguhkan."]}};
     const badges = {"open": "<span class=\"status bg-info-surface text-info\"><i class=\"ph ph-flag\" aria-hidden=\"true\"><\/i> Terbuka<\/span>", "acted": "<span class=\"status bg-success-surface text-success\"><i class=\"ph ph-check-circle\" aria-hidden=\"true\"><\/i> Ditindak<\/span>", "dismissed": "<span class=\"status bg-muted text-muted-foreground\"><i class=\"ph ph-minus-circle\" aria-hidden=\"true\"><\/i> Diabaikan<\/span>"};
     function log(title, detail, date = '4 Desember 2026') {
       const entry = el('li', 'px-4 py-3 md:px-5');
@@ -427,6 +432,7 @@
       const noun = report.kind === 'Lowongan' ? 'lowongan' : report.kind === 'Komentar' ? 'komentar' : 'tulisan';
       const list = [['', 'Pilih tindakan']];
       if (report.kind === 'Lowongan') list.push(['remove', 'Turunkan lowongan']);
+      else if (report.kind === 'Pesan') list.push(['hide', 'Sembunyikan pesan pengirim'], ['remove', 'Hapus pesan pengirim']);
       else list.push(['hide', 'Sembunyikan ' + noun], ['remove', 'Hapus ' + noun]);
       list.push(['dismiss', 'Abaikan, tidak melanggar']);
       return list;
@@ -435,7 +441,27 @@
       byId('badge').innerHTML = badges[report.state];
       const open = report.state === 'open';
       byId('decide').hidden = !open;
-      byId('decision-text').textContent = open ? 'Periksa konteksnya sebelum memutuskan.' : report.resolution[0] + '. ' + report.resolution[2];
+      const unread = Boolean(report.messages) && byId('chat').hidden;
+      byId('decide').disabled = unread;
+      const guide = !report.messages ? 'Periksa konteksnya sebelum memutuskan.'
+        : unread ? 'Buka pesannya dulu sebelum memutuskan.'
+        : 'Tindakan berlaku untuk pesan pengirim yang ditampilkan. Penangguhan akun dilakukan dari profil pengirim.';
+      byId('decision-text').textContent = open ? guide : report.resolution[0] + '. ' + report.resolution[2];
+    }
+    function openChat() {
+      for (const [name, time, text] of report.messages) {
+        const item = el('li', 'px-4 py-3 md:px-5');
+        const head = el('p', 'flex flex-wrap items-center gap-x-2');
+        head.append(el('span', 'text-sm font-semibold text-foreground', name), el('span', 'meta', time));
+        if (name === report.author) head.append(el('span', 'status bg-warning-surface text-warning', 'Dilaporkan'));
+        item.append(head, el('p', 'mt-1 text-sm text-foreground wrap-anywhere', text));
+        byId('chat').append(item);
+      }
+      byId('chat-gate').hidden = true;
+      byId('chat').hidden = false;
+      log('Pesan percakapan dibuka', 'Dibuka oleh Anda dan dicatat di audit log.');
+      show();
+      byId('chat').focus();
     }
 
     if (!report) {
@@ -445,7 +471,14 @@
       byId('title').textContent = 'Laporan ' + report.key;
       document.title = 'Laporan ' + report.key + ' | IKASI Universitas Widyatama';
       byId('subtitle').textContent = report.reason + ' · ' + report.date[1];
-      byId('excerpt').textContent = report.excerpt;
+      if (report.messages) {
+        byId('excerpt').hidden = true;
+        byId('chat-gate').hidden = false;
+        byId('content-note').hidden = false;
+        byId('content-title').textContent = 'Percakapan yang dilaporkan';
+        byId('author-label').textContent = 'Pengirim';
+        byId('open-chat').addEventListener('click', openChat);
+      } else byId('excerpt').textContent = report.excerpt;
       byId('kind').textContent = report.kind;
       byId('where').textContent = report.where;
       byId('author').textContent = report.author;
