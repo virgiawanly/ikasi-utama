@@ -14,7 +14,11 @@ export const auth = betterAuth({
 		schema,
 	}),
 	trustedOrigins: [ENV.BETTER_AUTH_URL],
-	emailAndPassword: { enabled: true },
+	emailAndPassword: {
+		enabled: true,
+		// Closed until the registration and alumni verification flow exists.
+		disableSignUp: true,
+	},
 	secret: ENV.BETTER_AUTH_SECRET,
 	baseURL: ENV.BETTER_AUTH_URL,
 	plugins: [nextCookies()],

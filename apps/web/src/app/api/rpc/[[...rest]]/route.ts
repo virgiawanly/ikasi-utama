@@ -14,12 +14,20 @@ const rpcHandler = new RPCHandler(appRouter, {
 		}),
 	],
 });
+
+// Development only: the reference page needs no login and loads its viewer from
+// a CDN, on the same origin as user sessions.
+const apiReferencePlugins =
+	process.env.NODE_ENV === "production"
+		? []
+		: [
+				new OpenAPIReferencePlugin({
+					schemaConverters: [new ZodToJsonSchemaConverter()],
+				}),
+			];
+
 const apiHandler = new OpenAPIHandler(appRouter, {
-	plugins: [
-		new OpenAPIReferencePlugin({
-			schemaConverters: [new ZodToJsonSchemaConverter()],
-		}),
-	],
+	plugins: apiReferencePlugins,
 	interceptors: [
 		onError((error) => {
 			console.error(error);
