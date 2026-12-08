@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Tulis artikel | IKASI Universitas Widyatama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <style>
+    /* One hover transition, and the brand surface of the header and navigation. */
+    a, button, summary, input, select, textarea, tr {
+      transition-property: color, background-color, border-color, box-shadow, opacity;
+      transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+    /* The main hall of the campus decorates the right side of the brand surface. Where a
+       navigation bar follows the header, one building runs across both. The drawing is
+       2720x860, so half its width is 1.58 times its height and each wing 0.72 times. */
+    .app-header, .app-nav {
+      --hall-height: 80px; --hall-x: calc(100% - 232px + var(--hall-height) * 1.58); --hall-y: 100%;
+      background-color: light-dark(#26166c, #222327);
+      /* The first layer repeats the surface color at half strength, so the building
+         stays faint behind the controls. */
+      background-image: linear-gradient(90deg, light-dark(rgb(37 21 107 / 0.5), rgb(34 35 39 / 0.5)), light-dark(rgb(38 55 112 / 0.5), rgb(34 35 39 / 0.5))), url("../../assets/patterns/mainhall.svg"), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      background-repeat: no-repeat;
+      /* Paint under the divider too, so the translucent line tints what is behind it
+         instead of showing the flat violet base. */
+      background-origin: border-box;
+      background-size: 100% 100%, auto var(--hall-height), 100% 100%;
+      background-position: 0 0, var(--hall-x) var(--hall-y), 0 0;
+      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    }
+    @media (max-width: 767px) {
+      .app-header { --hall-height: 60px; --hall-x: calc(100% + var(--hall-height) * 0.36); }
+    }
+    @media (min-width: 1024px) {
+      .app-header:has(+ .app-nav), .app-nav { --hall-height: 132px; }
+      .app-header:has(+ .app-nav) { --hall-y: calc(100% + 57px); }
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script>
+    const requestedTheme = new URLSearchParams(location.search).get('tema');
+    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="terang"] { color-scheme: light; }
+    :root[data-theme="gelap"] { color-scheme: dark; }
+  </style>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-heading: "Instrument Sans", var(--font-sans);
+      --color-brand-primary: #26166c;
+      --color-brand-secondary: #df731a;
+      --color-brand-gold: #cba661;
+      --color-header: #26166c;
+      --color-header-muted: #d3cdef;
+      --color-background: light-dark(#f4f4f7, #18191c);
+      --color-foreground: light-dark(#1b1a22, #ededf0);
+      --color-body: light-dark(#4a4855, #c2c3ca);
+      --color-card: light-dark(#ffffff, #222327);
+      --color-card-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-popover: light-dark(#ffffff, #2a2b30);
+      --color-popover-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-primary: light-dark(#26166c, #4b38ad);
+      --color-primary-foreground: #ffffff;
+      --color-brand-text: light-dark(#26166c, #aea4e6);
+      --color-brand-text-hover: light-dark(#5a43c4, #d0caf5);
+      --color-secondary: light-dark(#edebf7, #2e2c42);
+      --color-secondary-foreground: light-dark(#26166c, #d3cdf3);
+      --color-muted: light-dark(#f1f1f5, #2c2d32);
+      --color-muted-foreground: light-dark(#696775, #a0a1aa);
+      --color-accent: light-dark(#fbefe3, #392919);
+      --color-accent-foreground: light-dark(#8a4310, #f5bd88);
+      --color-border: light-dark(#e9e8ee, #313238);
+      --color-input: light-dark(#d6d4de, #45464e);
+      --color-ring: light-dark(#5b43b5, #8f82d9);
+      --color-destructive: light-dark(#b42318, #ffb4a9);
+      --color-destructive-foreground: light-dark(#ffffff, #42120d);
+      --color-success: light-dark(#166534, #9fddb0);
+      --color-success-surface: light-dark(#e9f7ed, #203229);
+      --color-warning: light-dark(#92400e, #ffd093);
+      --color-warning-surface: light-dark(#fdf3df, #392b1d);
+      --color-info: light-dark(#1d4ed8, #b7cbff);
+      --color-info-surface: light-dark(#e8f0fe, #212b47);
+      --color-danger-surface: light-dark(#fdecec, #412723);
+      --color-scrim: light-dark(#242424, #000000);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+    @layer base {
+      body { @apply bg-background font-sans text-[15px] leading-[23px] text-body; }
+      h1, h2, h3, h4 { @apply font-heading text-foreground; }
+      strong { color: var(--color-foreground); }
+      a[href], button:enabled, select:enabled, summary, label[for] { cursor: pointer; }
+      a[href]:active, button:enabled:active, summary:active { opacity: 0.7; }
+      a[href]:has(> img):hover { opacity: 0.85; }
+      button:disabled { cursor: not-allowed; }
+      :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+      [hidden] { display: none !important; }
+      [id] { scroll-margin-top: 5rem; }
+      summary { list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      }
+    }
+    @layer components {
+      .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
+      .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
+      .app-header { @apply sticky top-0 z-30 bg-header text-white; }
+      .app-header :focus-visible { outline-color: #fff; }
+      .app-header .menu-panel :focus-visible { outline-color: var(--color-ring); }
+      .topbar { @apply flex h-18 items-center gap-2 px-4 md:px-6; }
+      .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
+      .brand img { @apply h-auto w-28 lg:w-36; }
+      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block; }
+      .top-link { @apply flex h-16 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
+      .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
+      .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .top-link:focus-visible { outline-offset: -4px; }
+      .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
+      .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
+      .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
+      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/35 px-4 text-sm font-semibold hover:border-white/60 hover:bg-white/10 active:bg-white/20; }
+      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
+      .menu { @apply relative; }
+      .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
+      .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
+      .side-link { @apply flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-medium text-foreground hover:bg-muted active:bg-border; }
+      .side-link[data-planned] { @apply text-muted-foreground; }
+      .side-link[aria-current] { @apply bg-secondary font-semibold text-secondary-foreground; box-shadow: inset 3px 0 0 var(--color-brand-secondary); }
+      .side-group { @apply flex items-center px-3 pt-4 pb-1 text-xs font-semibold text-muted-foreground; }
+      .bottom-link { @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 font-medium text-muted-foreground hover:bg-muted active:bg-border; }
+      .bottom-link[aria-current] { @apply font-semibold text-brand-text; box-shadow: inset 0 3px 0 var(--color-brand-secondary); }
+      .icon { @apply inline-grid size-5 shrink-0 place-items-center text-[20px] leading-none; }
+      .icon-inline { @apply size-4 text-base; }
+      .icon-state > .ph-fill { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
+      .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
+      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
+      .panel-title { @apply text-base leading-6 font-semibold; }
+      .row { @apply px-4 py-4 md:px-5; }
+      .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
+      .item-title { @apply text-base leading-6 font-semibold; }
+      .meta { @apply text-[13px] leading-5 text-muted-foreground; }
+      .text-link { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .title-link { @apply hover:text-brand-text-hover; }
+      .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-sm leading-5 font-semibold; }
+      .button-primary { @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80; }
+      .button-outline { @apply border border-input bg-card text-foreground hover:bg-muted active:bg-border; }
+      .button-quiet { @apply text-foreground hover:bg-muted active:bg-border; }
+      .button:disabled { @apply bg-muted text-muted-foreground; }
+      .label { @apply mb-1.5 block text-[13px] leading-5 font-semibold text-foreground; }
+      .field { @apply min-h-11 w-full rounded-md border border-input bg-card px-3 py-2 text-sm leading-5 text-foreground; }
+      .field::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+      .field:enabled:hover { border-color: var(--color-muted-foreground); }
+      .field:focus { border-color: var(--color-brand-text); outline: 2px solid var(--color-ring); outline-offset: 0; }
+      .field[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .field:disabled { color: var(--color-muted-foreground); }
+      .search-field, .select-field { @apply relative; }
+      .search-field > .icon, .select-field > .icon { @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground; }
+      .search-field > .field { @apply pl-9; }
+      .search-field > .icon { @apply left-3; }
+      .select-field > .field { @apply appearance-none pr-9; }
+      .select-field > .icon { @apply right-3; }
+      .avatar { @apply inline-grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground; }
+      .status { @apply inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs leading-5 font-semibold; }
+      .date-tile { @apply block w-12 shrink-0 rounded-sm border border-t-3 border-border border-t-brand-secondary py-1 text-center; }
+      .photo-slot { @apply flex flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-input bg-muted p-3 text-center text-[13px] leading-5 text-muted-foreground; }
+      .tag { @apply inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 text-xs leading-5 font-semibold text-foreground; }
+      .tab { @apply inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-selected:text-brand-text aria-pressed:text-brand-text; }
+      .tab[aria-selected="true"], .tab[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .tab:focus-visible { outline-offset: -4px; }
+      .rich { @apply wrap-anywhere; }
+      .rich > * + * { margin-top: 0.75rem; }
+      .rich ul { @apply list-disc pl-5; }
+      .rich ol { @apply list-decimal pl-5; }
+      .rich blockquote { @apply border-l-2 border-input pl-3 text-muted-foreground; }
+      .rich a { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .dialog { @apply m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55; }
+      input[type="radio"], input[type="checkbox"] { accent-color: var(--color-primary); }
+      .editor { @apply rounded-md border border-input bg-card; }
+      .editor:focus-within { border-color: var(--color-brand-text); outline: 2px solid var(--color-ring); }
+      .editor[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .editor-tool { @apply grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-pressed:bg-secondary aria-pressed:text-secondary-foreground; }
+      .editor .ProseMirror { @apply min-h-28 px-3 py-2 text-foreground; outline: none; }
+      .editor[data-empty] .ProseMirror > p:first-child::before { content: "Tulis isi artikel"; float: left; height: 0; pointer-events: none; color: var(--color-muted-foreground); }
+      .editor .ProseMirror { min-height: 18rem; }
+      .rich h2 { @apply text-xl leading-7 font-semibold text-foreground; }
+      .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
+      .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
+      .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="app-header">
+    <div class="topbar">
+      <button type="button" class="icon-button -ml-2 lg:hidden" data-open-sheet="admin-drawer" aria-haspopup="dialog" aria-label="Buka menu pengelola"><i class="ph ph-list icon" aria-hidden="true"></i></button>
+      <a class="brand" href="../dashboard.html">
+        <img src="../../assets/widyatama-logo-white.png" width="1810" height="552" alt="IKASI Universitas Widyatama">
+        <span class="brand-context">Panel<br>pengelola</span>
+      </a>
+      <div class="ml-auto flex items-center gap-1 sm:gap-3">
+        <p class="hidden text-[13px] text-header-muted md:block">Cakupan: <strong class="font-semibold text-white">Sistem Informasi</strong></p>
+        <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
+          <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
+        </button>
+        <a class="header-button hidden sm:inline-flex" href="../../member/dashboard.html">Ruang anggota</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <aside class="hidden border-r border-border bg-card lg:block">
+      <nav aria-label="Navigasi pengelola" class="sticky top-18 max-h-[calc(100dvh-4.5rem)] overflow-y-auto p-3">
+        <a class="side-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-bar"></i><i class="ph-fill ph-chart-bar"></i></span> Ringkasan</a>
+        <a class="side-link" href="../analytics.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-line-up"></i><i class="ph-fill ph-chart-line-up"></i></span> Analitik</a>
+        <p class="side-group">Keanggotaan</p>
+        <a class="side-link" href="../verifications/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-shield-check"></i><i class="ph-fill ph-shield-check"></i></span> Verifikasi alumni</a>
+        <a class="side-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span> Alumni</a>
+        <a class="side-link" href="../references/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-database"></i><i class="ph-fill ph-database"></i></span> Data referensi</a>
+        <p class="side-group">Aktivitas</p>
+        <a class="side-link" href="../forum/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chat-circle-text"></i><i class="ph-fill ph-chat-circle-text"></i></span> Diskusi</a>
+        <a class="side-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span> Komunitas</a>
+        <a class="side-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span> Kegiatan</a>
+        <a class="side-link" href="../careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span> Karier</a>
+        <a class="side-link" href="../mentorship/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-handshake"></i><i class="ph-fill ph-handshake"></i></span> Mentoring</a>
+        <p class="side-group">Konten dan tata kelola</p>
+        <a class="side-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-newspaper"></i><i class="ph-fill ph-newspaper"></i></span> Konten</a>
+        <a class="side-link" href="../moderation/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-flag"></i><i class="ph-fill ph-flag"></i></span> Laporan</a>
+        <a class="side-link" href="../organization/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-tree-structure"></i><i class="ph-fill ph-tree-structure"></i></span> Organisasi</a>
+        <a class="side-link" href="../access/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-key"></i><i class="ph-fill ph-key"></i></span> Hak akses</a>
+        <a class="side-link" href="../audit-logs/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-clock-counter-clockwise"></i><i class="ph-fill ph-clock-counter-clockwise"></i></span> Audit log</a>
+        <a class="side-link" href="../settings/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-gear"></i><i class="ph-fill ph-gear"></i></span> Pengaturan</a>
+      </nav>
+    </aside>
+
+    <div class="min-w-0">
+      <main id="main" class="max-w-[1120px] px-4 py-4 md:px-6 lg:px-8" tabindex="-1">
+        <nav aria-label="Jejak navigasi" class="flex flex-wrap items-center gap-2 text-sm">
+          <a href="../dashboard.html" class="inline-flex min-h-11 items-center text-link">Ringkasan</a><span aria-hidden="true">/</span><a href="index.html" class="inline-flex min-h-11 items-center text-link">Konten</a><span aria-hidden="true">/</span><span class="inline-flex min-h-11 items-center" aria-current="page">Editor</span>
+        </nav>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="page-title" id="page-title">Tulis artikel</h1>
+          <p id="state"><span class="status bg-muted text-muted-foreground"><i class="ph ph-pencil-simple" aria-hidden="true"></i> Belum disimpan</span></p>
+        </div>
+
+        <form id="article-form" class="mt-5 grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]" novalidate>
+          <div class="min-w-0 space-y-4">
+            <section class="panel space-y-4 p-4 md:px-5" aria-label="Judul dan ringkasan">
+              <div>
+                <label class="label" for="title">Judul <span class="font-normal text-muted-foreground">(wajib)</span></label>
+                <input class="field" id="title" maxlength="120" aria-describedby="title-error">
+                <p id="title-error" class="mt-1 text-sm text-destructive" hidden>Isi judul artikel.</p>
+              </div>
+              <div>
+                <label class="label" for="slug">Alamat artikel (slug) <span class="font-normal text-muted-foreground">(wajib)</span></label>
+                <input class="field" id="slug" maxlength="80" spellcheck="false" aria-describedby="slug-hint slug-error">
+                <p class="meta mt-1" id="slug-hint">Terisi dari judul. Huruf kecil, angka, dan tanda hubung.</p>
+                <p id="slug-error" class="mt-1 text-sm text-destructive" hidden>Gunakan huruf kecil, angka, dan tanda hubung yang belum dipakai artikel lain.</p>
+              </div>
+              <div>
+                <label class="label" for="excerpt">Ringkasan <span class="font-normal text-muted-foreground">(wajib)</span></label>
+                <textarea class="field resize-y" id="excerpt" rows="2" maxlength="200" aria-describedby="excerpt-hint excerpt-error"></textarea>
+                <p class="meta mt-1" id="excerpt-hint">Tampil di daftar berita dan kartu artikel. Paling banyak 200 karakter.</p>
+                <p id="excerpt-error" class="mt-1 text-sm text-destructive" hidden>Isi ringkasan artikel.</p>
+              </div>
+              <div>
+                <label class="label" for="intro">Pengantar di Beranda <span class="font-normal text-muted-foreground">(opsional)</span></label>
+                <input class="field" id="intro" maxlength="160" aria-describedby="intro-hint">
+                <p class="meta mt-1" id="intro-hint">Satu kalimat di atas kartu artikel pada feed anggota.</p>
+              </div>
+            </section>
+
+            <section class="panel p-4 md:px-5" aria-labelledby="cover-label">
+              <p class="label" id="cover-label">Gambar sampul <span class="font-normal text-muted-foreground">(opsional)</span></p>
+              <img id="cover-preview" class="mb-3 aspect-[2/1] w-full rounded-md object-cover" width="1200" height="600" alt="" hidden>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="button button-outline" id="cover-pick" aria-describedby="cover-help cover-error" disabled><i class="ph ph-upload-simple icon icon-inline" aria-hidden="true"></i><span id="cover-pick-text">Pilih gambar</span></button>
+                <button type="button" class="button button-quiet" id="cover-remove" hidden>Hapus gambar</button>
+              </div>
+              <input id="cover" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <p class="meta mt-1.5" id="cover-help">PNG, JPG, atau WebP, paling besar 2 MB. Gambar melintang 2:1 paling pas.</p>
+              <p class="mt-1 text-sm text-destructive" id="cover-error" role="alert" hidden></p>
+              <div class="mt-3" id="alt-row" hidden>
+                <label class="label" for="alt">Teks alternatif gambar <span class="font-normal text-muted-foreground">(wajib)</span></label>
+                <input class="field" id="alt" maxlength="150" aria-describedby="alt-error" placeholder="Jelaskan isi gambar">
+                <p id="alt-error" class="mt-1 text-sm text-destructive" hidden>Jelaskan isi gambar untuk pembaca layar.</p>
+              </div>
+            </section>
+
+            <section class="panel p-4 md:px-5" aria-label="Isi artikel">
+              <div data-editor-fallback>
+                <label class="label" for="body">Isi artikel <span class="font-normal text-muted-foreground">(wajib)</span></label>
+                <textarea class="field min-h-60 resize-y" id="body" rows="12" aria-describedby="body-error"></textarea>
+              </div>
+              <div data-editor-wrap hidden>
+                <p class="label" id="body-label">Isi artikel <span class="font-normal text-muted-foreground">(wajib)</span></p>
+                <div class="editor" data-editor data-empty>
+                  <div class="flex flex-wrap gap-0.5 border-b border-border p-1" role="toolbar" aria-label="Format teks"><button type="button" class="editor-tool" data-cmd="heading" aria-label="Subjudul" title="Subjudul" aria-pressed="false"><i class="ph ph-text-h-two icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="bold" aria-label="Tebal" title="Tebal" aria-pressed="false"><i class="ph ph-text-b icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="italic" aria-label="Miring" title="Miring" aria-pressed="false"><i class="ph ph-text-italic icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="bulletList" aria-label="Daftar berpoin" title="Daftar berpoin" aria-pressed="false"><i class="ph ph-list-bullets icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="orderedList" aria-label="Daftar bernomor" title="Daftar bernomor" aria-pressed="false"><i class="ph ph-list-numbers icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="blockquote" aria-label="Kutipan" title="Kutipan" aria-pressed="false"><i class="ph ph-quotes icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="link" aria-label="Tautan" title="Tautan" aria-pressed="false"><i class="ph ph-link icon" aria-hidden="true"></i></button></div>
+                  <div class="border-b border-border p-2" data-link-row hidden>
+                    <label class="sr-only" for="link-url">Alamat tautan</label>
+                    <div class="flex gap-2"><input class="field" id="link-url" type="url" placeholder="https://example.com"><button type="button" class="button button-outline" data-link-apply>Pasang</button></div>
+                    <p class="mt-1 text-sm text-destructive" role="alert" data-link-error hidden>Masukkan alamat web yang valid.</p>
+                  </div>
+                  <div data-editor-body></div>
+                </div>
+              </div>
+              <p id="body-error" class="mt-1 text-sm text-destructive" hidden>Tulis isi artikel.</p>
+            </section>
+          </div>
+
+          <div class="space-y-4 xl:sticky xl:top-22">
+            <section class="panel" aria-labelledby="access-title">
+              <div class="panel-head"><h2 class="panel-title" id="access-title">Siapa yang bisa membaca</h2></div>
+              <fieldset class="space-y-2 p-4">
+                <legend class="sr-only">Akses artikel</legend>
+                <label class="flex items-start gap-3 rounded-md border border-border p-3 text-sm has-checked:border-primary">
+                  <input type="radio" class="mt-0.5 size-4 shrink-0" name="access" value="members" checked>
+                  <span><span class="block font-semibold text-foreground">Khusus alumni</span><span class="meta block">Hanya alumni terverifikasi dan akun berwenang.</span></span>
+                </label>
+                <label class="flex items-start gap-3 rounded-md border border-border p-3 text-sm has-checked:border-primary">
+                  <input type="radio" class="mt-0.5 size-4 shrink-0" name="access" value="public">
+                  <span><span class="block font-semibold text-foreground">Publik</span><span class="meta block">Siapa pun di internet, dan bisa muncul di mesin pencari.</span></span>
+                </label>
+                <p class="text-sm text-warning" id="access-warning" role="status"></p>
+              </fieldset>
+            </section>
+            <section class="panel" aria-labelledby="detail-title">
+              <div class="panel-head"><h2 class="panel-title" id="detail-title">Rincian</h2></div>
+              <div class="space-y-4 p-4">
+                <div><label class="label" for="kind">Jenis <span class="font-normal text-muted-foreground">(wajib)</span></label><div class="select-field"><select class="field" id="kind" aria-describedby="kind-error"><option value="">Pilih jenis</option><option>Berita organisasi</option><option>Pengumuman</option><option>Cerita alumni</option></select><i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i></div><p id="kind-error" class="mt-1 text-sm text-destructive" hidden>Pilih jenis artikel.</p></div>
+                <div><label class="label" for="category">Kategori <span class="font-normal text-muted-foreground">(wajib)</span></label><div class="select-field"><select class="field" id="category" aria-describedby="category-error"><option value="">Pilih kategori</option><option>Cerita karier</option><option>Informasi platform</option><option>Keanggotaan</option><option>Kegiatan</option><option>Penghargaan</option></select><i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i></div><p id="category-error" class="mt-1 text-sm text-destructive" hidden>Pilih kategori.</p></div>
+                <div><label class="label" for="author">Ditampilkan sebagai <span class="font-normal text-muted-foreground">(wajib)</span></label><div class="select-field"><select class="field" id="author" aria-describedby="author-error"><option>Redaksi IKASI</option><option>Pengurus IKASI</option></select><i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i></div><p id="author-error" class="mt-1 text-sm text-destructive" hidden>Pilih penulis.</p></div>
+                <div id="consent-row" hidden>
+                  <label class="flex items-start gap-3 text-sm text-foreground"><input type="checkbox" class="mt-0.5 size-4 shrink-0" id="consent" aria-describedby="consent-error"><span>Orang yang diceritakan sudah menyetujui publikasi.</span></label>
+                  <p id="consent-error" class="mt-1 text-sm text-destructive" hidden>Cerita alumni perlu persetujuan sebelum terbit.</p>
+                </div>
+              </div>
+            </section>
+            <section class="panel space-y-2 p-4" aria-label="Tindakan">
+              <p class="meta" id="saved" role="status"></p>
+              <button type="submit" class="button button-primary w-full" id="publish" disabled>Terbitkan</button>
+              <button type="button" class="button button-outline w-full" id="save-draft" disabled>Simpan draf</button>
+              <button type="button" class="button button-outline w-full" id="open-preview" disabled><i class="ph ph-eye icon icon-inline" aria-hidden="true"></i> Pratinjau</button>
+              <button type="button" class="button button-quiet w-full text-destructive" id="unpublish" hidden>Tarik artikel</button>
+            </section>
+          </div>
+        </form>
+
+        <div class="proto-note mt-4">
+          <p class="font-semibold text-foreground">Catatan prototipe</p>
+          <p>Penjadwalan terbit tidak termasuk. Server wajib membersihkan isi teks, memeriksa ulang unggahan, dan memeriksa hak menerbitkan. Contoh: <a class="inline-flex min-h-11 items-center text-link" href="editor.html?id=temu">artikel terbit</a> atau <a class="inline-flex min-h-11 items-center text-link" href="editor.html?id=rangkuman">draf</a>.</p>
+        </div>
+      </main>
+      <footer class="max-w-[1120px] px-4 pb-4 md:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 border-t border-border">
+          <p class="meta py-3">Prototipe dengan data fiktif.</p>
+          <a class="inline-flex min-h-11 items-center text-sm text-link" href="../../index.html">Galeri prototipe</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="admin-drawer" aria-labelledby="drawer-title" class="m-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto border-r border-border bg-popover p-3 text-popover-foreground backdrop:bg-scrim/55">
+    <form method="dialog" class="flex items-center justify-between pl-3">
+      <h2 id="drawer-title" class="panel-title">Menu pengelola</h2>
+      <button class="button button-quiet">Tutup</button>
+    </form>
+    <p class="meta px-3 pb-2">Cakupan: Sistem Informasi</p>
+    <nav aria-label="Menu pengelola">
+      <a class="side-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-bar"></i><i class="ph-fill ph-chart-bar"></i></span> Ringkasan</a>
+      <a class="side-link" href="../analytics.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chart-line-up"></i><i class="ph-fill ph-chart-line-up"></i></span> Analitik</a>
+      <p class="side-group">Keanggotaan</p>
+      <a class="side-link" href="../verifications/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-shield-check"></i><i class="ph-fill ph-shield-check"></i></span> Verifikasi alumni</a>
+      <a class="side-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span> Alumni</a>
+      <a class="side-link" href="../references/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-database"></i><i class="ph-fill ph-database"></i></span> Data referensi</a>
+      <p class="side-group">Aktivitas</p>
+      <a class="side-link" href="../forum/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chat-circle-text"></i><i class="ph-fill ph-chat-circle-text"></i></span> Diskusi</a>
+      <a class="side-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span> Komunitas</a>
+      <a class="side-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span> Kegiatan</a>
+      <a class="side-link" href="../careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span> Karier</a>
+      <a class="side-link" href="../mentorship/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-handshake"></i><i class="ph-fill ph-handshake"></i></span> Mentoring</a>
+      <p class="side-group">Konten dan tata kelola</p>
+      <a class="side-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-newspaper"></i><i class="ph-fill ph-newspaper"></i></span> Konten</a>
+      <a class="side-link" href="../moderation/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-flag"></i><i class="ph-fill ph-flag"></i></span> Laporan</a>
+      <a class="side-link" href="../organization/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-tree-structure"></i><i class="ph-fill ph-tree-structure"></i></span> Organisasi</a>
+        <a class="side-link" href="../access/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-key"></i><i class="ph-fill ph-key"></i></span> Hak akses</a>
+      <a class="side-link" href="../audit-logs/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-clock-counter-clockwise"></i><i class="ph-fill ph-clock-counter-clockwise"></i></span> Audit log</a>
+      <a class="side-link" href="../settings/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-gear"></i><i class="ph-fill ph-gear"></i></span> Pengaturan</a>
+      <a class="side-link mt-2 border-t border-border" href="../../member/dashboard.html"><i class="ph ph-arrow-left icon" aria-hidden="true"></i> Ruang anggota</a>
+    </nav>
+  </dialog>
+  <dialog id="confirm" class="dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 class="text-lg font-semibold" id="confirm-title"></h2>
+      <p class="mt-2 text-sm" id="confirm-text"></p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button value="cancel" class="button button-outline" autofocus>Batal</button>
+        <button value="yes" class="button button-primary" id="confirm-yes"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="preview" class="m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-180 overflow-y-auto rounded-lg border border-border bg-popover p-0 text-popover-foreground shadow-lg backdrop:bg-scrim/55" aria-labelledby="preview-title">
+    <form method="dialog" class="sticky top-0 flex items-center justify-between gap-3 border-b border-border bg-popover px-4 py-2">
+      <h2 class="text-lg font-semibold" id="preview-title">Pratinjau</h2>
+      <button class="button button-outline" autofocus>Tutup</button>
+    </form>
+    <div class="space-y-5 p-4">
+      <section aria-labelledby="preview-card-title">
+        <h3 class="label" id="preview-card-title">Kartu di Beranda</h3>
+        <div class="rounded-md border border-border p-3">
+          <p class="text-sm font-semibold text-foreground" data-p="author"></p>
+          <p class="mt-2" data-p="intro"></p>
+          <div class="mt-3 overflow-hidden rounded-md border border-border">
+            <img class="aspect-[2/1] w-full object-cover" data-p="cover" width="1200" height="600" alt="" hidden>
+            <div class="p-3">
+              <p class="text-[13px] font-semibold text-accent-foreground" data-p="kind"></p>
+              <p class="mt-1 text-lg leading-[26px] font-semibold text-foreground" data-p="title"></p>
+              <p class="mt-1 text-sm" data-p="excerpt"></p>
+              <p class="mt-2" data-p="access"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="preview-page-title">
+        <h3 class="label" id="preview-page-title">Halaman artikel</h3>
+        <div class="rounded-md border border-border p-4">
+          <p class="text-2xl leading-8 font-bold text-foreground" data-p="title"></p>
+          <p class="mt-2 text-muted-foreground" data-p="excerpt"></p>
+          <div class="rich mt-4 text-base leading-7" data-p="body"></div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const themeRoot = document.documentElement;
+    const themeButton = document.querySelector('#theme-toggle');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const darkIsActive = () => themeRoot.dataset.theme ? themeRoot.dataset.theme === 'gelap' : systemTheme.matches;
+    const updateThemeButton = () => themeButton.setAttribute('aria-pressed', String(darkIsActive()));
+    function applyThemeToLinks() {
+      const theme = themeRoot.dataset.theme;
+      if (!theme) return;
+      for (const link of document.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href');
+        const path = href.split(/[?#]/, 1)[0];
+        if (!path.endsWith('.html') || path.startsWith('/') || path.includes(':')) continue;
+        const destination = new URL(href, location.href);
+        destination.searchParams.set('tema', theme);
+        link.setAttribute('href', path + destination.search + destination.hash);
+      }
+    }
+    themeButton.addEventListener('click', () => {
+      themeRoot.dataset.theme = darkIsActive() ? 'terang' : 'gelap';
+      const current = new URL(location.href);
+      current.searchParams.set('tema', themeRoot.dataset.theme);
+      try { history.replaceState(history.state, '', current); } catch { /* file previews keep the theme in links */ }
+      updateThemeButton();
+      applyThemeToLinks();
+    });
+    systemTheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    applyThemeToLinks();
+    themeButton.hidden = false;
+
+    // TODO: give every data-planned control a real destination once its page exists.
+    const toast = document.querySelector('#toast');
+    let toastTimer;
+    document.addEventListener('click', (event) => {
+      const planned = event.target.closest('[data-planned]');
+      if (!planned) return;
+      planned.closest('dialog')?.close();
+      toast.textContent = planned.dataset.planned + ' belum tersedia di prototipe ini.';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    });
+    document.querySelectorAll('[data-open-sheet]').forEach((trigger) => {
+      const sheet = document.getElementById(trigger.dataset.openSheet);
+      trigger.addEventListener('click', () => sheet.showModal());
+      sheet.addEventListener('click', (event) => { if (event.target === sheet) sheet.close(); });
+    });
+  </script>
+  <script>
+    const samples = {"rangkuman": {"title": "Rangkuman usulan topik temu alumni", "excerpt": "Topik yang paling sering diusulkan untuk sesi berbagi lintas angkatan.", "intro": "Berikut usulan yang sudah terkumpul.", "kind": "Berita organisasi", "category": "Kegiatan", "author": "Redaksi IKASI", "public": false, "status": "draft", "body": "<p>Draf. Daftar topik akan dilengkapi setelah masa usulan berakhir.<\/p>", "date": "4 Desember 2026", "cover": "", "alt": ""}, "temu": {"title": "Temu alumni lintas angkatan digelar 19 Desember", "excerpt": "Sabtu pagi di Bandung, dengan sesi berbagi yang topiknya diusulkan alumni.", "intro": "Pendaftaran temu alumni sudah dibuka. Usulan topik masih ditampung di Beranda.", "kind": "Berita organisasi", "category": "Kegiatan", "author": "Redaksi IKASI", "public": true, "status": "published", "body": "<p>Temu alumni lintas angkatan diadakan Sabtu, 19 Desember 2026, pukul 10.00 WIB di Bandung.<\/p><p>Sesi berbagi disusun dari usulan alumni. Tulis topik yang ingin Anda bahas pada diskusi tersemat di Beranda.<\/p><p><a href=\"../../member/events/index.html\">Lihat di daftar kegiatan<\/a><\/p>", "date": "3 Desember 2026", "cover": "../../assets/events/alumni-gathering.webp", "alt": "Aula dengan rangka lampu dan jendela tinggi"}, "keahlian": {"title": "Perbarui bidang keahlian di profil", "excerpt": "Tinjau kembali informasi profesional Anda supaya direktori lebih membantu.", "intro": "Luangkan beberapa menit untuk meninjau profil Anda.", "kind": "Pengumuman", "category": "Keanggotaan", "author": "Pengurus IKASI", "public": false, "status": "published", "body": "<p>Tinjau kembali informasi profesional Anda supaya direktori lebih membantu alumni mencari rekan di bidang yang sama.<\/p><p>Anda tetap menentukan siapa yang bisa melihat tiap informasi.<\/p><p><a href=\"../../member/profile/edit.html\">Edit profil<\/a><\/p>", "date": "30 November 2026", "cover": "", "alt": ""}, "gudang": {"title": "Membuat data berguna di lantai gudang", "excerpt": "Dari mencatat selisih stok hingga menyusun dasbor harian, Nara Prabaswari belajar mengawali analisis dengan mendengar tim operasional.", "intro": "Cerita Nara tentang dasbor stok yang berawal dari buku catatan.", "kind": "Cerita alumni", "category": "Cerita karier", "author": "Redaksi IKASI", "public": true, "status": "published", "body": "<p>Pada minggu pertamanya sebagai analis data di sebuah perusahaan logistik di Bandung, Nara Prabaswari menemukan dua angka untuk satu pertanyaan sederhana. Berapa stok yang siap dikirim pagi itu? Sistem menampilkan barang yang sudah dicatat, sementara koordinator gudang menghitung barang yang sudah lolos pemeriksaan fisik.<\/p>\n        <p>Nara, alumni Sistem Informasi angkatan 2016, mengikuti pergantian giliran kerja untuk memahami kapan petugas mencatat setiap tahap. Ia membawa buku catatan dan meminta tim menunjukkan di mana selisih biasanya muncul. Dari sana, tim sepakat memisahkan stok tercatat dari stok siap dikirim dalam laporan harian.<\/p>\n\n        <h2>Memulai dari keputusan harian<\/h2>\n        <p>Versi pertama dasbornya memuat lokasi rak, jumlah selisih, dan waktu pemeriksaan terakhir. Koordinator memakai daftar itu untuk membagi tugas sebelum truk pertama berangkat. Setelah beberapa hari, tim meminta satu perubahan kecil: mengurutkan selisih berdasarkan jadwal pengiriman terdekat.<\/p>\n        <p>Mereka menilai hasilnya dengan mencatat berapa lama rapat pagi berlangsung dan berapa selisih yang bisa ditindaklanjuti dalam giliran kerja yang sama. Ukuran tersebut membantu tim melihat apakah laporan baru memang mempercepat pekerjaan.<\/p>\n\n        <h2>Mencoba di satu area dulu<\/h2>\n        <p>Nara menyarankan analis yang baru bergabung untuk memetakan satu keputusan dan berbicara dengan orang yang mengambilnya. Mulailah dengan satu area, lalu tinjau catatan bersama operator. Di gudangnya, langkah tersebut mempermudah tim menyepakati definisi sebelum laporan diperluas.<\/p>", "date": "26 November 2026", "cover": "../../assets/events/dashboard-review.webp", "alt": "Layar yang menampilkan grafik dan angka"}, "klinik": {"title": "Klinik portofolio analis data dibuka untuk 12 Desember", "excerpt": "Bawa satu studi kasus dan dapatkan masukan dari sesama alumni.", "intro": "", "kind": "Berita organisasi", "category": "Kegiatan", "author": "Redaksi IKASI", "public": true, "status": "published", "body": "<p>Klinik portofolio analis data diadakan Sabtu, 12 Desember 2026, pukul 09.30 WIB di Bandung.<\/p><p>Peserta membawa satu studi kasus untuk dibahas dalam kelompok kecil.<\/p><p><a href=\"../../member/events/detail.html\">Lihat detail kegiatan<\/a><\/p>", "date": "24 November 2026", "cover": "../../assets/events/portfolio-clinic.webp", "alt": "Dua orang bekerja bersama di depan laptop"}, "jadwal": {"title": "Jadwal awal klinik portofolio", "excerpt": "Jadwal ini sudah digantikan pengumuman yang baru.", "intro": "", "kind": "Pengumuman", "category": "Kegiatan", "author": "Pengurus IKASI", "public": true, "status": "unpublished", "body": "<p>Jadwal pada artikel ini tidak berlaku lagi.<\/p>", "date": "23 November 2026", "cover": "", "alt": ""}, "panduan": {"title": "Cara mengajukan kegiatan alumni", "excerpt": "Siapkan jadwal, format, dan kapasitas sebelum mengirim pengajuan.", "intro": "", "kind": "Pengumuman", "category": "Kegiatan", "author": "Pengurus IKASI", "public": false, "status": "published", "body": "<p>Alumni terverifikasi bisa mengajukan kegiatan. Isi nama kegiatan, deskripsi, jadwal, format, dan kapasitas.<\/p><p>Pengurus meninjau pengajuan sebelum kegiatan tayang.<\/p><p><a href=\"../../member/events/propose.html\">Ajukan kegiatan<\/a><\/p>", "date": "18 November 2026", "cover": "", "alt": ""}, "perawatan": {"title": "Perawatan sistem pada akhir pekan", "excerpt": "Perawatan sudah selesai.", "intro": "", "kind": "Pengumuman", "category": "Informasi platform", "author": "Pengurus IKASI", "public": false, "status": "archived", "body": "<p>Perawatan sistem sudah selesai dilakukan.<\/p>", "date": "12 Oktober 2026", "cover": "", "alt": ""}};
+    const badges = {"published": "<span class=\"status bg-success-surface text-success\"><i class=\"ph ph-broadcast\" aria-hidden=\"true\"><\/i> Terbit<\/span>", "draft": "<span class=\"status bg-muted text-muted-foreground\"><i class=\"ph ph-pencil-simple\" aria-hidden=\"true\"><\/i> Draf<\/span>", "unpublished": "<span class=\"status bg-warning-surface text-warning\"><i class=\"ph ph-eye-slash\" aria-hidden=\"true\"><\/i> Ditarik<\/span>", "archived": "<span class=\"status bg-muted text-muted-foreground\"><i class=\"ph ph-archive\" aria-hidden=\"true\"><\/i> Diarsipkan<\/span>"};
+    const accessTags = {"true": "<span class=\"tag\"><i class=\"ph ph-globe\" aria-hidden=\"true\"><\/i> Publik<\/span>", "false": "<span class=\"tag\"><i class=\"ph ph-lock-simple\" aria-hidden=\"true\"><\/i> Khusus alumni<\/span>"};
+    const byId = (id) => document.getElementById(id);
+    const form = byId('article-form');
+    const wanted = new URLSearchParams(location.search).get('id');
+    const sample = Object.hasOwn(samples, wanted ?? '') ? samples[wanted] : null;
+    let status = sample ? sample.status : 'new';
+    let savedPublic = sample ? sample.public : false;
+    let cover = sample ? sample.cover : '';
+    let coverBlob = '';
+    let slugTouched = Boolean(sample);
+
+    const toastNode = byId('toast');
+    let toastDone;
+    function showToast(message) {
+      toastNode.textContent = message;
+      clearTimeout(toastDone);
+      toastDone = setTimeout(() => { toastNode.textContent = ''; }, 4000);
+    }
+
+    // the body is a plain textarea until the rich text editor has loaded
+    const textarea = byId('body');
+    function paragraphs(text) {
+      return text.split('\n').map((line) => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = line;
+        return paragraph.outerHTML;
+      }).join('');
+    }
+    function textOf(html) {
+      const holder = new DOMParser().parseFromString(html, 'text/html');
+      return [...holder.body.children].map((node) => node.textContent).join('\n');
+    }
+    let editorApi = {
+      isEmpty: () => !textarea.value.trim(),
+      html: () => paragraphs(textarea.value),
+      focus: () => textarea.focus(),
+      setInvalid: (invalid) => textarea.setAttribute('aria-invalid', invalid),
+    };
+    function useEditor(api) { editorApi = api; }
+
+    const slugify = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
+    const takenSlugs = Object.entries(samples).filter(([key]) => key !== wanted).map(([, item]) => slugify(item.title));
+    const isPublic = () => form.elements.access.value === 'public';
+
+    function showCover(source) {
+      const preview = byId('cover-preview');
+      cover = source;
+      if (source) preview.src = source; else preview.removeAttribute('src');
+      preview.hidden = !source;
+      byId('cover-remove').hidden = !source;
+      byId('alt-row').hidden = !source;
+      byId('cover-pick-text').textContent = source ? 'Ganti gambar' : 'Pilih gambar';
+    }
+
+    function refresh() {
+      const live = status === 'published';
+      byId('state').innerHTML = status === 'new' ? byId('state').innerHTML : badges[status];
+      byId('publish').textContent = live ? 'Simpan perubahan' : 'Terbitkan';
+      byId('save-draft').hidden = live || status === 'unpublished' || status === 'archived';
+      byId('publish').hidden = status === 'archived';
+      byId('unpublish').hidden = !live;
+      byId('consent-row').hidden = byId('kind').value !== 'Cerita alumni';
+      let warning = '';
+      if (live && savedPublic && !isPublic()) warning = 'Artikel ini pernah publik. Salinannya bisa masih muncul di mesin pencari untuk sementara.';
+      if (live && !savedPublic && isPublic()) warning = 'Setelah disimpan, siapa pun di internet bisa membaca artikel ini.';
+      byId('access-warning').textContent = warning;
+    }
+
+    const rules = {
+      title: () => byId('title').value.trim() !== '',
+      slug: () => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(byId('slug').value) && !takenSlugs.includes(byId('slug').value),
+      excerpt: () => byId('excerpt').value.trim() !== '',
+      alt: () => !cover || byId('alt').value.trim() !== '',
+      body: () => !editorApi.isEmpty(),
+      kind: () => byId('kind').value !== '',
+      category: () => byId('category').value !== '',
+      consent: () => byId('kind').value !== 'Cerita alumni' || byId('consent').checked,
+    };
+    function check(key) {
+      const valid = rules[key]();
+      if (key === 'body') editorApi.setInvalid(!valid);
+      else byId(key).setAttribute('aria-invalid', !valid);
+      byId(key + '-error').hidden = valid;
+      return valid;
+    }
+    function validate(keys) {
+      const invalid = keys.filter((key) => !check(key));
+      if (!invalid.length) return true;
+      if (invalid[0] === 'body') editorApi.focus(); else byId(invalid[0]).focus();
+      return false;
+    }
+
+    form.addEventListener('input', (event) => {
+      const id = event.target.id;
+      byId('saved').textContent = '';
+      if (id === 'slug') slugTouched = true;
+      if (id === 'title' && !slugTouched) byId('slug').value = slugify(byId('title').value);
+      if (rules[id] && event.target.getAttribute('aria-invalid') === 'true') check(id);
+      refresh();
+    });
+
+    byId('cover-pick').addEventListener('click', () => byId('cover').click());
+    byId('cover-remove').addEventListener('click', () => {
+      showCover('');
+      byId('cover-error').hidden = true;
+      byId('cover-pick').focus();
+    });
+    // client checks are for feedback only; the server must validate the uploaded file again
+    byId('cover').addEventListener('change', async () => {
+      const file = byId('cover').files[0];
+      byId('cover').value = '';
+      if (!file) return;
+      const reject = (message) => { byId('cover-error').textContent = message; byId('cover-error').hidden = false; };
+      byId('cover-error').hidden = true;
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) { reject('Gunakan berkas PNG, JPG, atau WebP.'); return; }
+      if (file.size > 2 * 1024 * 1024) { reject('Ukuran berkas melebihi 2 MB.'); return; }
+      const source = URL.createObjectURL(file);
+      const probe = new Image();
+      probe.src = source;
+      try {
+        await probe.decode();
+      } catch {
+        URL.revokeObjectURL(source);
+        reject('Berkas ini tidak bisa dibaca sebagai gambar.');
+        return;
+      }
+      if (coverBlob) URL.revokeObjectURL(coverBlob);
+      coverBlob = source;
+      byId('alt').value = '';
+      showCover(source);
+    });
+
+    const dialog = byId('confirm');
+    let onConfirm;
+    function ask(title, text, yes, done) {
+      byId('confirm-title').textContent = title;
+      byId('confirm-text').textContent = text;
+      byId('confirm-yes').textContent = yes;
+      onConfirm = done;
+      dialog.returnValue = '';
+      dialog.showModal();
+    }
+    dialog.addEventListener('close', () => { if (dialog.returnValue === 'yes') onConfirm(); });
+
+    function save(next, message, toast) {
+      status = next;
+      savedPublic = isPublic();
+      byId('saved').textContent = message;
+      refresh();
+      showToast(toast);
+    }
+    byId('save-draft').addEventListener('click', () => {
+      if (!validate(['title'])) return;
+      save('draft', 'Draf disimpan 4 Desember 2026.', 'Draf contoh disimpan.');
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!validate(Object.keys(rules))) return;
+      const live = status === 'published';
+      const finish = () => save('published', live ? 'Perubahan disimpan 4 Desember 2026.' : 'Diterbitkan 4 Desember 2026.', live ? 'Perubahan contoh disimpan.' : 'Artikel contoh diterbitkan. Tidak ada data yang terkirim.');
+      const audience = isPublic() ? 'Siapa pun di internet bisa membaca artikel ini.' : 'Hanya alumni terverifikasi dan akun berwenang yang bisa membaca artikel ini.';
+      if (!live) ask('Terbitkan artikel?', audience + ' Artikel juga tampil di Beranda anggota.', 'Terbitkan', finish);
+      else if (!savedPublic && isPublic()) ask('Jadikan publik?', audience, 'Jadikan publik', finish);
+      else finish();
+    });
+    byId('unpublish').addEventListener('click', () => {
+      ask('Tarik artikel ini?', 'Artikel hilang dari berita dan Beranda. Anda bisa menerbitkannya lagi.', 'Tarik artikel', () => {
+        status = 'unpublished';
+        byId('saved').textContent = 'Ditarik 4 Desember 2026.';
+        refresh();
+        byId('publish').focus();
+        showToast('Artikel contoh ditarik.');
+      });
+    });
+
+    byId('open-preview').addEventListener('click', () => {
+      const preview = byId('preview');
+      const values = {
+        title: byId('title').value.trim() || 'Judul belum diisi',
+        excerpt: byId('excerpt').value.trim() || 'Ringkasan belum diisi',
+        intro: byId('intro').value.trim(),
+        kind: byId('kind').value || 'Jenis belum dipilih',
+        author: byId('author').value,
+      };
+      for (const [key, value] of Object.entries(values)) preview.querySelectorAll(`[data-p="${key}"]`).forEach((node) => { node.textContent = value; });
+      preview.querySelector('[data-p="access"]').innerHTML = accessTags[isPublic()];
+      const image = preview.querySelector('[data-p="cover"]');
+      image.hidden = !cover;
+      if (cover) { image.src = cover; image.alt = byId('alt').value.trim(); }
+      // editor output follows the editor's schema; the textarea fallback is escaped
+      preview.querySelector('[data-p="body"]').innerHTML = editorApi.isEmpty() ? '<p>Isi belum ditulis.</p>' : editorApi.html();
+      preview.showModal();
+    });
+
+    if (sample) {
+      byId('page-title').textContent = 'Edit artikel';
+      document.title = document.title.replace('Tulis artikel', 'Edit artikel');
+      for (const key of ['title', 'excerpt', 'intro', 'kind', 'category', 'author', 'alt']) byId(key).value = sample[key];
+      byId('slug').value = slugify(sample.title);
+      textarea.value = textOf(sample.body);
+      form.elements.access.value = sample.public ? 'public' : 'members';
+      byId('consent').checked = sample.status === 'published';
+      showCover(sample.cover);
+      byId('saved').textContent = 'Terakhir diperbarui ' + sample.date + '.';
+    }
+    refresh();
+    for (const id of ['cover-pick', 'save-draft', 'publish', 'open-preview']) byId(id).disabled = false;
+  </script>
+  <script type="module">
+    // Rich text editor: Tiptap. The textarea stays in place if the library cannot be loaded.
+    const [{ Editor }, { default: StarterKit }] = await Promise.all([
+      import('https://esm.sh/@tiptap/core@3.35.1'),
+      import('https://esm.sh/@tiptap/starter-kit@3.35.1'),
+    ]);
+    const box = document.querySelector('[data-editor]');
+    const tools = [...box.querySelectorAll('[data-cmd]')];
+    const linkRow = box.querySelector('[data-link-row]');
+    const linkInput = linkRow.querySelector('input');
+    const linkError = linkRow.querySelector('[data-link-error]');
+    const isActive = (editor, name) => name === 'heading' ? editor.isActive('heading', { level: 2 }) : editor.isActive(name);
+
+    function refreshTools({ editor }) {
+      box.toggleAttribute('data-empty', editor.isEmpty);
+      tools.forEach((tool) => tool.setAttribute('aria-pressed', isActive(editor, tool.dataset.cmd)));
+    }
+    // start from the prepared sample, or from whatever was typed while the library was loading
+    const typed = textarea.value;
+    const untouched = sample && typed === textOf(sample.body);
+    const editor = new Editor({
+      element: box.querySelector('[data-editor-body]'),
+      extensions: [StarterKit.configure({
+        heading: { levels: [2] }, code: false, codeBlock: false, horizontalRule: false, strike: false, underline: false,
+        link: { openOnClick: false, defaultProtocol: 'https' },
+      })],
+      editorProps: { attributes: { class: 'rich', role: 'textbox', 'aria-multiline': 'true', 'aria-labelledby': 'body-label', 'aria-describedby': 'body-error' } },
+      onTransaction: refreshTools,
+      content: untouched ? sample.body : typed ? paragraphs(typed) : '',
+      onCreate: refreshTools,
+      onUpdate: () => {
+        document.querySelector('#saved').textContent = '';
+        if (box.getAttribute('aria-invalid') === 'true') check('body');
+      },
+    });
+
+    const commands = { heading: ['toggleHeading', { level: 2 }], bold: ['toggleBold'], italic: ['toggleItalic'], bulletList: ['toggleBulletList'], orderedList: ['toggleOrderedList'], blockquote: ['toggleBlockquote'] };
+    tools.forEach((tool) => tool.addEventListener('click', () => {
+      const name = tool.dataset.cmd;
+      if (name !== 'link') {
+        const [command, options] = commands[name];
+        editor.chain().focus()[command](options).run();
+        return;
+      }
+      if (editor.isActive('link')) { editor.chain().focus().extendMarkRange('link').unsetLink().run(); return; }
+      linkRow.hidden = !linkRow.hidden;
+      linkError.hidden = true;
+      linkInput.value = '';
+      if (!linkRow.hidden) linkInput.focus();
+    }));
+    function applyLink() {
+      const value = linkInput.value.trim();
+      const url = URL.parse(/^[a-z][a-z0-9+.-]*:/i.test(value) ? value : 'https://' + value);
+      const valid = Boolean(url) && ['http:', 'https:'].includes(url.protocol) && url.hostname.includes('.');
+      linkError.hidden = valid;
+      if (!valid) { linkInput.focus(); return; }
+      if (editor.state.selection.empty) {
+        editor.chain().focus().insertContent({ type: 'text', text: value, marks: [{ type: 'link', attrs: { href: url.href } }] }).run();
+      } else {
+        editor.chain().focus().setLink({ href: url.href }).run();
+      }
+      linkRow.hidden = true;
+    }
+    linkRow.querySelector('[data-link-apply]').addEventListener('click', applyLink);
+    linkInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') { event.preventDefault(); applyLink(); }
+      if (event.key === 'Escape') { linkRow.hidden = true; editor.commands.focus(); }
+    });
+    linkInput.addEventListener('input', (event) => { event.stopPropagation(); linkError.hidden = true; });
+
+    useEditor({
+      isEmpty: () => !editor.getText().trim(),
+      html: () => editor.getHTML(),
+      focus: () => editor.commands.focus(),
+      setInvalid: (invalid) => box.setAttribute('aria-invalid', invalid),
+    });
+    document.querySelector('#body-label').addEventListener('click', () => editor.commands.focus());
+    document.querySelector('[data-editor-wrap]').hidden = false;
+    document.querySelector('[data-editor-fallback]').hidden = true;
+  </script>
+</body>
+</html>

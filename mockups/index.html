@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Galeri prototipe | IKASI Universitas Widyatama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <style>
+    /* One hover transition, and the brand surface of the header and navigation. */
+    a, button, summary, input, select, textarea, tr {
+      transition-property: color, background-color, border-color, box-shadow, opacity;
+      transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+    /* The main hall of the campus decorates the right side of the brand surface. Where a
+       navigation bar follows the header, one building runs across both. The drawing is
+       2720x860, so half its width is 1.58 times its height and each wing 0.72 times. */
+    .app-header, .app-nav {
+      --hall-height: 80px; --hall-x: calc(100% - 232px + var(--hall-height) * 1.58); --hall-y: 100%;
+      background-color: light-dark(#26166c, #222327);
+      /* The first layer repeats the surface color at half strength, so the building
+         stays faint behind the controls. */
+      background-image: linear-gradient(90deg, light-dark(rgb(37 21 107 / 0.5), rgb(34 35 39 / 0.5)), light-dark(rgb(38 55 112 / 0.5), rgb(34 35 39 / 0.5))), url("assets/patterns/mainhall.svg"), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      background-repeat: no-repeat;
+      /* Paint under the divider too, so the translucent line tints what is behind it
+         instead of showing the flat violet base. */
+      background-origin: border-box;
+      background-size: 100% 100%, auto var(--hall-height), 100% 100%;
+      background-position: 0 0, var(--hall-x) var(--hall-y), 0 0;
+      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    }
+    @media (max-width: 767px) {
+      .app-header { --hall-height: 60px; --hall-x: calc(100% + var(--hall-height) * 0.36); }
+    }
+    @media (min-width: 1024px) {
+      .app-header:has(+ .app-nav), .app-nav { --hall-height: 132px; }
+      .app-header:has(+ .app-nav) { --hall-y: calc(100% + 57px); }
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script>
+    const requestedTheme = new URLSearchParams(location.search).get('tema');
+    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="terang"] { color-scheme: light; }
+    :root[data-theme="gelap"] { color-scheme: dark; }
+  </style>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-heading: "Instrument Sans", var(--font-sans);
+      --color-brand-primary: #26166c;
+      --color-brand-secondary: #df731a;
+      --color-brand-gold: #cba661;
+      --color-header: #26166c;
+      --color-header-muted: #d3cdef;
+      --color-background: light-dark(#f4f4f7, #18191c);
+      --color-foreground: light-dark(#1b1a22, #ededf0);
+      --color-body: light-dark(#4a4855, #c2c3ca);
+      --color-card: light-dark(#ffffff, #222327);
+      --color-card-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-popover: light-dark(#ffffff, #2a2b30);
+      --color-popover-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-primary: light-dark(#26166c, #4b38ad);
+      --color-primary-foreground: #ffffff;
+      --color-brand-text: light-dark(#26166c, #aea4e6);
+      --color-brand-text-hover: light-dark(#5a43c4, #d0caf5);
+      --color-secondary: light-dark(#edebf7, #2e2c42);
+      --color-secondary-foreground: light-dark(#26166c, #d3cdf3);
+      --color-muted: light-dark(#f1f1f5, #2c2d32);
+      --color-muted-foreground: light-dark(#696775, #a0a1aa);
+      --color-accent: light-dark(#fbefe3, #392919);
+      --color-accent-foreground: light-dark(#8a4310, #f5bd88);
+      --color-border: light-dark(#e9e8ee, #313238);
+      --color-input: light-dark(#d6d4de, #45464e);
+      --color-ring: light-dark(#5b43b5, #8f82d9);
+      --color-destructive: light-dark(#b42318, #ffb4a9);
+      --color-destructive-foreground: light-dark(#ffffff, #42120d);
+      --color-success: light-dark(#166534, #9fddb0);
+      --color-success-surface: light-dark(#e9f7ed, #203229);
+      --color-warning: light-dark(#92400e, #ffd093);
+      --color-warning-surface: light-dark(#fdf3df, #392b1d);
+      --color-info: light-dark(#1d4ed8, #b7cbff);
+      --color-info-surface: light-dark(#e8f0fe, #212b47);
+      --color-danger-surface: light-dark(#fdecec, #412723);
+      --color-scrim: light-dark(#242424, #000000);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+    @layer base {
+      body { @apply bg-background font-sans text-[15px] leading-[23px] text-body; }
+      h1, h2, h3, h4 { @apply font-heading text-foreground; }
+      a[href], button:enabled, summary { cursor: pointer; }
+      a[href]:active, button:enabled:active, summary:active { opacity: 0.7; }
+      a[href]:has(> img):hover { opacity: 0.85; }
+      :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+      [hidden] { display: none !important; }
+      [id] { scroll-margin-top: 5rem; }
+      summary { list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      }
+    }
+    @layer components {
+      .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
+      .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
+      .app-header { @apply sticky top-0 z-30 bg-header text-white; }
+      .app-header :focus-visible { outline-color: #fff; }
+      .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
+      .brand img { @apply h-auto w-28 lg:w-40; }
+      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block lg:text-[15px] lg:leading-5; }
+      .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
+      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/35 px-4 text-sm font-semibold hover:border-white/60 hover:bg-white/10 active:bg-white/20; }
+      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
+      .icon { @apply inline-grid size-5 shrink-0 place-items-center text-[20px] leading-none; }
+      .icon-inline { @apply size-4 text-base; }
+      .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
+      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
+      .panel-title { @apply text-base leading-6 font-semibold; }
+      .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
+      .meta { @apply text-[13px] leading-5 text-muted-foreground; }
+      .text-link { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .entry { @apply block px-4 py-3 hover:bg-muted active:bg-border md:px-5; }
+      .entry > .font-semibold { color: var(--color-foreground); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="app-header">
+    <div class="wrap flex h-16 items-center gap-2 lg:h-22">
+      <a class="brand" href="public/home.html">
+        <img src="assets/widyatama-logo-white.png" width="1810" height="552" alt="IKASI Universitas Widyatama">
+        <span class="brand-context">Galeri<br>prototipe</span>
+      </a>
+      <nav aria-label="Navigasi galeri" class="ml-auto flex items-center gap-1 sm:gap-2">
+        <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
+          <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
+        </button>
+        <a href="public/home.html" class="header-button">Buka beranda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap py-6 md:py-8" tabindex="-1">
+    <h1 class="page-title">Galeri prototipe</h1>
+    <p class="mt-1 max-w-[68ch] text-muted-foreground">Sembilan puluh empat halaman untuk meninjau tata letak, bahasa, dan interaksi platform alumni. Semua contoh memakai data fiktif dan masih menunggu tinjauan.</p>
+
+    <div class="mt-5 grid items-start gap-5 md:grid-cols-2">
+      <section class="panel overflow-hidden" aria-labelledby="publik">
+        <div class="panel-head"><h2 id="publik" class="panel-title">Publik</h2><span class="meta">13 dari 13 halaman</span></div>
+        <ul class="divide-y divide-border">
+          <li><a class="entry" href="public/home.html"><span class="block font-semibold">Beranda publik</span><span class="meta">Halaman depan: profil, kegiatan, lowongan, berita</span></a></li>
+          <li><a class="entry" href="public/about.html"><span class="block font-semibold">Tentang Kami</span><span class="meta">Profil, visi dan misi, kepengurusan</span></a></li>
+          <li><a class="entry" href="public/events.html"><span class="block font-semibold">Kegiatan</span><span class="meta">Mendatang dan sebelumnya</span></a></li>
+          <li><a class="entry" href="public/event-detail.html"><span class="block font-semibold">Detail kegiatan publik</span><span class="meta">Jadwal, tempat, dan cara mendaftar</span></a></li>
+          <li><a class="entry" href="public/careers.html"><span class="block font-semibold">Lowongan</span><span class="meta">Filter jenis dan pencarian</span></a></li>
+          <li><a class="entry" href="public/career-detail.html"><span class="block font-semibold">Detail lowongan publik</span><span class="meta">Deskripsi dan lamaran eksternal</span></a></li>
+          <li><a class="entry" href="public/news.html"><span class="block font-semibold">Berita</span><span class="meta">Artikel publik menurut jenis</span></a></li>
+          <li><a class="entry" href="public/article-detail.html"><span class="block font-semibold">Detail artikel</span><span class="meta">Tata letak baca</span></a></li>
+          <li><a class="entry" href="public/alumni-profile.html"><span class="block font-semibold">Profil publik alumni</span><span class="meta">Ringkasan jika diaktifkan pemiliknya</span></a></li>
+          <li><a class="entry" href="public/help.html"><span class="block font-semibold">Kontak dan bantuan</span><span class="meta">Pertanyaan umum dan formulir</span></a></li>
+          <li><a class="entry" href="public/privacy.html"><span class="block font-semibold">Kebijakan privasi</span><span class="meta">Kerangka, menunggu naskah resmi</span></a></li>
+          <li><a class="entry" href="public/terms.html"><span class="block font-semibold">Ketentuan penggunaan</span><span class="meta">Kerangka, menunggu naskah resmi</span></a></li>
+          <li><a class="entry" href="public/guidelines.html"><span class="block font-semibold">Pedoman komunitas</span><span class="meta">Kerangka, menunggu naskah resmi</span></a></li>
+        </ul>
+      </section>
+
+      <section class="panel overflow-hidden" aria-labelledby="akun">
+        <div class="panel-head"><h2 id="akun" class="panel-title">Akun dan verifikasi</h2><span class="meta">10 dari 10 halaman</span></div>
+        <ul class="divide-y divide-border">
+          <li><a class="entry" href="auth/login.html"><span class="block font-semibold">Masuk</span><span class="meta">Formulir, visibilitas sandi, dan validasi contoh</span></a></li>
+          <li><a class="entry" href="auth/register.html"><span class="block font-semibold">Daftar</span><span class="meta">Formulir akun, persetujuan, dan validasi</span></a></li>
+          <li><a class="entry" href="auth/verify-email.html"><span class="block font-semibold">Verifikasi email</span><span class="meta">Menunggu, berhasil, kedaluwarsa, dan kirim ulang</span></a></li>
+          <li><a class="entry" href="auth/forgot-password.html"><span class="block font-semibold">Lupa kata sandi</span><span class="meta">Permintaan tautan dengan pesan netral</span></a></li>
+          <li><a class="entry" href="auth/reset-password.html"><span class="block font-semibold">Atur ulang kata sandi</span><span class="meta">Kata sandi baru dan tautan kedaluwarsa</span></a></li>
+          <li><a class="entry" href="onboarding/identity.html"><span class="block font-semibold">Identitas alumni</span><span class="meta">Data akademik, draf, dan perbaikan</span></a></li>
+          <li><a class="entry" href="onboarding/evidence.html"><span class="block font-semibold">Bukti identitas</span><span class="meta">Sementara, kebijakan belum ditetapkan</span></a></li>
+          <li><a class="entry" href="onboarding/review.html"><span class="block font-semibold">Konfirmasi pengajuan</span><span class="meta">Ringkasan, pernyataan, dan pengiriman</span></a></li>
+          <li><a class="entry" href="onboarding/status.html"><span class="block font-semibold">Status verifikasi</span><span class="meta">Draf sampai disetujui atau ditolak</span></a></li>
+          <li><a class="entry" href="onboarding/complete-profile.html"><span class="block font-semibold">Lengkapi profil</span><span class="meta">Opsional setelah disetujui</span></a></li>
+        </ul>
+      </section>
+
+      <section class="panel overflow-hidden" aria-labelledby="anggota">
+        <div class="panel-head"><h2 id="anggota" class="panel-title">Ruang anggota</h2><span class="meta">36 dari 36 halaman</span></div>
+        <ul class="divide-y divide-border">
+          <li><a class="entry" href="member/dashboard.html"><span class="block font-semibold">Beranda anggota</span><span class="meta">Feed diskusi, editor teks, komentar bertingkat, agenda, dan pengumuman</span></a></li>
+          <li><a class="entry" href="member/alumni/index.html"><span class="block font-semibold">Direktori alumni</span><span class="meta">Pencarian, filter, kartu alumni, dan tombol Ikuti</span></a></li>
+          <li><a class="entry" href="member/alumni/detail.html"><span class="block font-semibold">Profil alumni</span><span class="meta">Informasi profesional, pendidikan, dan keahlian</span></a></li>
+          <li><a class="entry" href="member/messages/index.html"><span class="block font-semibold">Pesan</span><span class="meta">Daftar percakapan, permintaan pesan, blokir, dan laporkan</span></a></li>
+          <li><a class="entry" href="member/communities/index.html"><span class="block font-semibold">Jelajahi komunitas</span><span class="meta">Pencarian, komunitas saya, gabung, dan keluar</span></a></li>
+          <li><a class="entry" href="member/communities/detail.html"><span class="block font-semibold">Detail komunitas</span><span class="meta">Diskusi, anggota, peraturan, dan variasi akses privat</span></a></li>
+          <li><a class="entry" href="member/communities/create.html"><span class="block font-semibold">Ajukan komunitas</span><span class="meta">Formulir, validasi, dan perbaikan pengajuan (usulan kebijakan)</span></a></li>
+          <li><a class="entry" href="member/communities/proposals.html"><span class="block font-semibold">Pengajuan komunitas saya</span><span class="meta">Status pengajuan dan penarikan (usulan kebijakan)</span></a></li>
+          <li><a class="entry" href="member/communities/manage.html"><span class="block font-semibold">Kelola komunitas</span><span class="meta">Permintaan, anggota, moderator, informasi, dan laporan</span></a></li>
+          <li><a class="entry" href="member/events/index.html"><span class="block font-semibold">Jelajahi kegiatan</span><span class="meta">Mendatang, sebelumnya, pencarian, dan status pendaftaran</span></a></li>
+          <li><a class="entry" href="member/events/detail.html"><span class="block font-semibold">Detail kegiatan</span><span class="meta">Informasi, daftar, batalkan, dan variasi keadaan</span></a></li>
+          <li><a class="entry" href="member/events/my-events.html"><span class="block font-semibold">Kegiatan saya</span><span class="meta">Terdaftar, selesai, dan pendaftaran dibatalkan</span></a></li>
+          <li><a class="entry" href="member/events/propose.html"><span class="block font-semibold">Ajukan kegiatan</span><span class="meta">Formulir, editor teks, gambar sampul, draf, dan perbaikan</span></a></li>
+          <li><a class="entry" href="member/events/proposals.html"><span class="block font-semibold">Pengajuan kegiatan saya</span><span class="meta">Daftar pengajuan dengan filter status</span></a></li>
+          <li><a class="entry" href="member/events/proposal-detail.html"><span class="block font-semibold">Detail pengajuan kegiatan</span><span class="meta">Catatan peninjau, riwayat, dan tindakan per status</span></a></li>
+          <li><a class="entry" href="member/events/manage.html"><span class="block font-semibold">Kelola kegiatan</span><span class="meta">Ringkasan, informasi, peserta, kehadiran, dan pembatalan</span></a></li>
+          <li><a class="entry" href="member/careers/index.html"><span class="block font-semibold">Jelajahi lowongan</span><span class="meta">Pencarian, filter, tersimpan, dan lowongan saya</span></a></li>
+          <li><a class="entry" href="member/careers/detail.html"><span class="block font-semibold">Detail lowongan</span><span class="meta">Lamar di situs eksternal, simpan, laporkan, dan variasi keadaan</span></a></li>
+          <li><a class="entry" href="member/careers/create.html"><span class="block font-semibold">Bagikan lowongan</span><span class="meta">Formulir, validasi tautan, ubah, dan perbaikan</span></a></li>
+          <li><a class="entry" href="member/mentorship/index.html"><span class="block font-semibold">Jelajahi mentor</span><span class="meta">Pencarian, bidang, dan ketersediaan</span></a></li>
+          <li><a class="entry" href="member/mentorship/mentor-detail.html"><span class="block font-semibold">Detail mentor</span><span class="meta">Profil dan dialog pengajuan</span></a></li>
+          <li><a class="entry" href="member/mentorship/requests.html"><span class="block font-semibold">Permintaan mentoring saya</span><span class="meta">Daftar dengan filter status</span></a></li>
+          <li><a class="entry" href="member/mentorship/request-detail.html"><span class="block font-semibold">Detail permintaan mentoring</span><span class="meta">Menunggu, diterima, ditolak, ditarik, selesai</span></a></li>
+          <li><a class="entry" href="member/mentorship/become-mentor.html"><span class="block font-semibold">Daftar sebagai mentor</span><span class="meta">Persetujuan, kontak privat, dan ubah profil</span></a></li>
+          <li><a class="entry" href="member/mentorship/manage.html"><span class="block font-semibold">Ruang mentor</span><span class="meta">Permintaan, aktif, riwayat, dan profil</span></a></li>
+          <li><a class="entry" href="member/profile/index.html"><span class="block font-semibold">Profil saya</span><span class="meta">Belum lengkap, lengkap, dan tampilan anggota lain</span></a></li>
+          <li><a class="entry" href="member/profile/edit.html"><span class="block font-semibold">Edit profil</span><span class="meta">Foto, keahlian, dan tautan</span></a></li>
+          <li><a class="entry" href="member/settings/account.html"><span class="block font-semibold">Pengaturan akun</span><span class="meta">Email dan penonaktifan</span></a></li>
+          <li><a class="entry" href="member/settings/security.html"><span class="block font-semibold">Keamanan</span><span class="meta">Kata sandi dan perangkat</span></a></li>
+          <li><a class="entry" href="member/settings/privacy.html"><span class="block font-semibold">Privasi</span><span class="meta">Visibilitas dan profil publik</span></a></li>
+          <li><a class="entry" href="member/settings/notifications.html"><span class="block font-semibold">Preferensi notifikasi</span><span class="meta">Di aplikasi dan email</span></a></li>
+          <li><a class="entry" href="member/settings/support.html"><span class="block font-semibold">Data dan bantuan</span><span class="meta">Salinan data, koreksi, dan bantuan</span></a></li>
+          <li><a class="entry" href="member/news/index.html"><span class="block font-semibold">Berita dan pengumuman</span><span class="meta">Jenis, akses publik atau khusus alumni</span></a></li>
+          <li><a class="entry" href="member/news/detail.html"><span class="block font-semibold">Detail artikel anggota</span><span class="meta">Apresiasi, komentar, simpan, dan bagikan</span></a></li>
+          <li><a class="entry" href="member/saved.html"><span class="block font-semibold">Tersimpan</span><span class="meta">Diskusi, artikel, dan lowongan</span></a></li>
+          <li><a class="entry" href="member/notifications.html"><span class="block font-semibold">Notifikasi</span><span class="meta">Belum dibaca dan tandai semua</span></a></li>
+        </ul>
+      </section>
+
+      <section class="panel overflow-hidden" aria-labelledby="pengelola">
+        <div class="panel-head"><h2 id="pengelola" class="panel-title">Panel pengelola</h2><span class="meta">35 dari 35 halaman</span></div>
+        <ul class="divide-y divide-border">
+          <li><a class="entry" href="admin/dashboard.html"><span class="block font-semibold">Ringkasan pengelola</span><span class="meta">Antrean, keanggotaan, dan aktivitas</span></a></li>
+          <li><a class="entry" href="admin/verifications/index.html"><span class="block font-semibold">Antrean verifikasi</span><span class="meta">Tabel pengajuan dan filter status</span></a></li>
+          <li><a class="entry" href="admin/verifications/detail.html"><span class="block font-semibold">Detail pengajuan verifikasi</span><span class="meta">Perbandingan referensi, riwayat, dan dialog keputusan</span></a></li>
+          <li><a class="entry" href="admin/alumni/index.html"><span class="block font-semibold">Daftar alumni</span><span class="meta">Pencarian, angkatan, peran, dan status akun</span></a></li>
+          <li><a class="entry" href="admin/alumni/detail.html"><span class="block font-semibold">Detail alumni</span><span class="meta">Afiliasi, koreksi data, dan penangguhan</span></a></li>
+          <li><a class="entry" href="admin/references/index.html"><span class="block font-semibold">Data referensi</span><span class="meta">Keterkaitan, duplikat, dan ekspor berizin</span></a></li>
+          <li><a class="entry" href="admin/references/detail.html"><span class="block font-semibold">Detail referensi</span><span class="meta">Perbandingan duplikat dan perubahan data</span></a></li>
+          <li><a class="entry" href="admin/references/import.html"><span class="block font-semibold">Impor CSV</span><span class="meta">Pemeriksaan per baris sebelum diimpor</span></a></li>
+          <li><a class="entry" href="admin/references/imports.html"><span class="block font-semibold">Riwayat impor</span><span class="meta">Hasil validasi tiap berkas</span></a></li>
+          <li><a class="entry" href="admin/communities/index.html"><span class="block font-semibold">Daftar komunitas</span><span class="meta">Status, moderator, dan laporan terbuka</span></a></li>
+          <li><a class="entry" href="admin/communities/proposals.html"><span class="block font-semibold">Pengajuan komunitas</span><span class="meta">Antrean menunggu keputusan</span></a></li>
+          <li><a class="entry" href="admin/communities/detail.html"><span class="block font-semibold">Detail komunitas atau pengajuan</span><span class="meta">Moderator, keputusan, dan penonaktifan</span></a></li>
+          <li><a class="entry" href="admin/events/index.html"><span class="block font-semibold">Semua kegiatan</span><span class="meta">Tayang, selesai, dan dibatalkan</span></a></li>
+          <li><a class="entry" href="admin/events/create.html"><span class="block font-semibold">Buat kegiatan</span><span class="meta">Disetujui otomatis, langsung tayang atau disimpan</span></a></li>
+          <li><a class="entry" href="admin/events/proposals.html"><span class="block font-semibold">Pengajuan kegiatan</span><span class="meta">Antrean menunggu keputusan</span></a></li>
+          <li><a class="entry" href="admin/events/proposal-detail.html"><span class="block font-semibold">Tinjau pengajuan</span><span class="meta">Setujui, minta perbaikan, atau tolak</span></a></li>
+          <li><a class="entry" href="admin/events/detail.html"><span class="block font-semibold">Detail kegiatan</span><span class="meta">Publikasi, peserta, dan kehadiran</span></a></li>
+          <li><a class="entry" href="admin/forum/index.html"><span class="block font-semibold">Daftar diskusi</span><span class="meta">Beranda, komunitas terbuka, dan tanda laporan</span></a></li>
+          <li><a class="entry" href="admin/forum/detail.html"><span class="block font-semibold">Moderasi diskusi</span><span class="meta">Sematkan, kunci, sembunyikan, dan hapus</span></a></li>
+          <li><a class="entry" href="admin/moderation/index.html"><span class="block font-semibold">Antrean laporan</span><span class="meta">Diskusi, komentar, lowongan, dan pesan</span></a></li>
+          <li><a class="entry" href="admin/moderation/detail.html"><span class="block font-semibold">Detail laporan</span><span class="meta">Pelapor, konteks, dan tindakan</span></a></li>
+          <li><a class="entry" href="admin/careers/index.html"><span class="block font-semibold">Daftar lowongan</span><span class="meta">Status, tanggal tutup, dan laporan</span></a></li>
+          <li><a class="entry" href="admin/careers/detail.html"><span class="block font-semibold">Moderasi lowongan</span><span class="meta">Setujui, minta perbaikan, atau turunkan</span></a></li>
+          <li><a class="entry" href="admin/mentorship/index.html"><span class="block font-semibold">Daftar mentor</span><span class="meta">Bidang, status, dan jumlah permintaan</span></a></li>
+          <li><a class="entry" href="admin/mentorship/detail.html"><span class="block font-semibold">Moderasi mentor</span><span class="meta">Sembunyikan atau tampilkan profil</span></a></li>
+          <li><a class="entry" href="admin/content/index.html"><span class="block font-semibold">Daftar artikel</span><span class="meta">Status, jenis, akses, tarik, dan arsip</span></a></li>
+          <li><a class="entry" href="admin/content/categories.html"><span class="block font-semibold">Kategori artikel</span><span class="meta">Tambah, ubah nama, dan hapus</span></a></li>
+          <li><a class="entry" href="admin/content/editor.html"><span class="block font-semibold">Tulis atau edit artikel</span><span class="meta">Akses publik atau khusus alumni</span></a></li>
+          <li><a class="entry" href="admin/content/preview.html"><span class="block font-semibold">Pratinjau artikel</span><span class="meta">Dilihat sebagai anggota atau publik</span></a></li>
+          <li><a class="entry" href="admin/analytics.html"><span class="block font-semibold">Analitik</span><span class="meta">Angka gabungan alumni dan kegiatan</span></a></li>
+          <li><a class="entry" href="admin/organization/index.html"><span class="block font-semibold">Organisasi</span><span class="meta">Universitas, fakultas, dan program studi</span></a></li>
+          <li><a class="entry" href="admin/access/index.html"><span class="block font-semibold">Hak akses</span><span class="meta">Pengurus, admin, dan undangan</span></a></li>
+          <li><a class="entry" href="admin/audit-logs/index.html"><span class="block font-semibold">Audit log</span><span class="meta">Tindakan istimewa yang tercatat</span></a></li>
+          <li><a class="entry" href="admin/audit-logs/detail.html"><span class="block font-semibold">Detail audit</span><span class="meta">Pelaku, alasan, dan perubahan</span></a></li>
+          <li><a class="entry" href="admin/settings/index.html"><span class="block font-semibold">Pengaturan</span><span class="meta">Aturan yang berlaku dan yang belum diputuskan</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-border bg-card">
+    <div class="wrap py-4"><p class="meta">Prototipe IKASI. Gaya, font, dan ikon dimuat melalui internet.</p></div>
+  </footer>
+
+  <script>
+    const themeRoot = document.documentElement;
+    const themeButton = document.querySelector('#theme-toggle');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const darkIsActive = () => themeRoot.dataset.theme ? themeRoot.dataset.theme === 'gelap' : systemTheme.matches;
+    const updateThemeButton = () => themeButton.setAttribute('aria-pressed', String(darkIsActive()));
+    function applyThemeToLinks() {
+      const theme = themeRoot.dataset.theme;
+      if (!theme) return;
+      for (const link of document.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href');
+        const path = href.split(/[?#]/, 1)[0];
+        if (!path.endsWith('.html') || path.startsWith('/') || path.includes(':')) continue;
+        const destination = new URL(href, location.href);
+        destination.searchParams.set('tema', theme);
+        link.setAttribute('href', path + destination.search + destination.hash);
+      }
+    }
+    themeButton.addEventListener('click', () => {
+      themeRoot.dataset.theme = darkIsActive() ? 'terang' : 'gelap';
+      const current = new URL(location.href);
+      current.searchParams.set('tema', themeRoot.dataset.theme);
+      try { history.replaceState(history.state, '', current); } catch { /* file previews keep the theme in links */ }
+      updateThemeButton();
+      applyThemeToLinks();
+    });
+    systemTheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    applyThemeToLinks();
+    themeButton.hidden = false;
+  </script>
+</body>
+</html>

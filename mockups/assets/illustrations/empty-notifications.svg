@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" aria-hidden="true">
+  <!-- No notification to show. Used on the empty state of member/notifications.html. -->
+  <circle cx="200" cy="50" r="13" fill="#56536c"/>
+  <path fill="#d6d4de" d="M200 52c-38 0-60 29-60 66v44l-20 28h160l-20-28v-44c0-37-22-66-60-66z"/>
+  <path d="M162 118c0-23 12-39 31-43" fill="none" stroke="#f4f4f7" stroke-width="9" stroke-linecap="round"/>
+  <rect x="112" y="186" width="176" height="14" rx="7" fill="#b9b7c6"/>
+  <path fill="#56536c" d="M178 200h44a22 22 0 0 1-44 0z"/>
+
+  <!-- all read -->
+  <circle cx="262" cy="94" r="28" fill="#4b38ad"/>
+  <path d="M249 94l9 9 18-19" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M106 96c-10 14-13 30-9 46M82 80c-16 24-21 52-14 80M312 140c1 12-1 22-5 30" fill="none" stroke="#d6d4de" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="320" cy="54" r="8" fill="none" stroke="#df731a" stroke-width="5"/>
+  <circle cx="120" cy="48" r="4" fill="#8f82d9"/>
+</svg>

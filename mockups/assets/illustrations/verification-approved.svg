@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" aria-hidden="true">
+  <!-- A verified alumni card. Used on onboarding/status.html, approved state. -->
+
+  <!-- card behind, then the member card -->
+  <rect x="118" y="60" width="190" height="136" rx="14" fill="#d6d4de" transform="rotate(5 213 128)"/>
+  <rect x="104" y="72" width="200" height="140" rx="14" fill="#e9e8ee"/>
+  <path fill="#dedde6" d="M104 86a14 14 0 0 1 14-14h172a14 14 0 0 1 14 14v24H104z"/>
+  <rect x="190" y="87" width="84" height="8" rx="4" fill="#b9b7c6"/>
+  <rect x="122" y="124" width="56" height="68" rx="8" fill="#ffffff"/>
+  <circle cx="150" cy="148" r="12" fill="#b9b7c6"/>
+  <path fill="#b9b7c6" d="M129 192c0-18 9-26 21-26s21 8 21 26z"/>
+  <rect x="192" y="128" width="88" height="9" rx="4.5" fill="#b9b7c6"/>
+  <rect x="192" y="149" width="68" height="8" rx="4" fill="#ffffff"/>
+  <rect x="192" y="167" width="80" height="8" rx="4" fill="#ffffff"/>
+
+  <!-- mortarboard resting on the card -->
+  <path fill="#3b2a91" d="M96 68v22c13 11 39 11 52 0V68l-26 10z"/>
+  <path fill="#26166c" d="M122 36l56 22-56 22-56-22z"/>
+  <path d="M122 58l-40 7v28" fill="none" stroke="#cba661" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="77" y="90" width="10" height="18" rx="4" fill="#cba661"/>
+
+  <!-- approval seal -->
+  <circle cx="300" cy="194" r="34" fill="#4b38ad"/>
+  <path d="M284 194l11 11 21-23" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- confetti -->
+  <rect x="326" y="76" width="11" height="11" rx="2" fill="#df731a" transform="rotate(22 331 81)"/>
+  <circle cx="212" cy="36" r="5" fill="#8f82d9"/>
+  <circle cx="68" cy="164" r="8" fill="#e9e8ee"/>
+  <circle cx="338" cy="136" r="5" fill="none" stroke="#d6d4de" stroke-width="4"/>
+  <path d="M250 42l8-12M274 52l14-6M84 192l-14 8" stroke="#d6d4de" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Beranda anggota | IKASI Universitas Widyatama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <style>
+    /* One hover transition, and the brand surface of the header and navigation. */
+    a, button, summary, input, select, textarea, tr {
+      transition-property: color, background-color, border-color, box-shadow, opacity;
+      transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+    /* The main hall of the campus decorates the right side of the brand surface. Where a
+       navigation bar follows the header, one building runs across both. The drawing is
+       2720x860, so half its width is 1.58 times its height and each wing 0.72 times. */
+    .app-header, .app-nav {
+      --hall-height: 80px; --hall-x: calc(100% - 232px + var(--hall-height) * 1.58); --hall-y: 100%;
+      background-color: light-dark(#26166c, #222327);
+      /* The first layer repeats the surface color at half strength, so the building
+         stays faint behind the controls. */
+      background-image: linear-gradient(90deg, light-dark(rgb(37 21 107 / 0.5), rgb(34 35 39 / 0.5)), light-dark(rgb(38 55 112 / 0.5), rgb(34 35 39 / 0.5))), url("../assets/patterns/mainhall.svg"), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      background-repeat: no-repeat;
+      /* Paint under the divider too, so the translucent line tints what is behind it
+         instead of showing the flat violet base. */
+      background-origin: border-box;
+      background-size: 100% 100%, auto var(--hall-height), 100% 100%;
+      background-position: 0 0, var(--hall-x) var(--hall-y), 0 0;
+      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    }
+    @media (max-width: 767px) {
+      .app-header { --hall-height: 60px; --hall-x: calc(100% + var(--hall-height) * 0.36); }
+    }
+    @media (min-width: 1024px) {
+      .app-header:has(+ .app-nav), .app-nav { --hall-height: 132px; }
+      .app-header:has(+ .app-nav) { --hall-y: calc(100% + 57px); }
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script>
+    const requestedTheme = new URLSearchParams(location.search).get('tema');
+    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="terang"] { color-scheme: light; }
+    :root[data-theme="gelap"] { color-scheme: dark; }
+  </style>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-heading: "Instrument Sans", var(--font-sans);
+      --color-brand-primary: #26166c;
+      --color-brand-secondary: #df731a;
+      --color-brand-gold: #cba661;
+      --color-header: #26166c;
+      --color-header-muted: #d3cdef;
+      --color-background: light-dark(#f4f4f7, #18191c);
+      --color-foreground: light-dark(#1b1a22, #ededf0);
+      --color-body: light-dark(#4a4855, #c2c3ca);
+      --color-card: light-dark(#ffffff, #222327);
+      --color-card-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-popover: light-dark(#ffffff, #2a2b30);
+      --color-popover-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-primary: light-dark(#26166c, #4b38ad);
+      --color-primary-foreground: #ffffff;
+      --color-brand-text: light-dark(#26166c, #aea4e6);
+      --color-brand-text-hover: light-dark(#5a43c4, #d0caf5);
+      --color-secondary: light-dark(#edebf7, #2e2c42);
+      --color-secondary-foreground: light-dark(#26166c, #d3cdf3);
+      --color-muted: light-dark(#f1f1f5, #2c2d32);
+      --color-muted-foreground: light-dark(#696775, #a0a1aa);
+      --color-accent: light-dark(#fbefe3, #392919);
+      --color-accent-foreground: light-dark(#8a4310, #f5bd88);
+      --color-border: light-dark(#e9e8ee, #313238);
+      --color-input: light-dark(#d6d4de, #45464e);
+      --color-ring: light-dark(#5b43b5, #8f82d9);
+      --color-destructive: light-dark(#b42318, #ffb4a9);
+      --color-destructive-foreground: light-dark(#ffffff, #42120d);
+      --color-success: light-dark(#166534, #9fddb0);
+      --color-success-surface: light-dark(#e9f7ed, #203229);
+      --color-warning: light-dark(#92400e, #ffd093);
+      --color-warning-surface: light-dark(#fdf3df, #392b1d);
+      --color-info: light-dark(#1d4ed8, #b7cbff);
+      --color-info-surface: light-dark(#e8f0fe, #212b47);
+      --color-danger-surface: light-dark(#fdecec, #412723);
+      --color-scrim: light-dark(#242424, #000000);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+    @layer base {
+      body { @apply bg-background font-sans text-[15px] leading-[23px] text-body; }
+      h1, h2, h3, h4 { @apply font-heading text-foreground; }
+      strong { color: var(--color-foreground); }
+      a[href], button:enabled, select:enabled, summary, label[for] { cursor: pointer; }
+      a[href]:active, button:enabled:active, summary:active { opacity: 0.7; }
+      a[href]:has(> img):hover { opacity: 0.85; }
+      button:disabled { cursor: not-allowed; }
+      :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+      [hidden] { display: none !important; }
+      [id] { scroll-margin-top: 5rem; }
+      summary { list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      }
+    }
+    @layer components {
+      .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
+      .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
+      .app-header { @apply relative z-40 bg-header text-white; }
+      .app-nav { @apply sticky top-0 z-30 border-t border-white/12 bg-header text-white; }
+      .app-header :focus-visible, .app-nav :focus-visible { outline-color: #fff; }
+      .app-header .menu-panel :focus-visible, .app-nav .menu-panel :focus-visible { outline-color: var(--color-ring); }
+      .masthead { @apply flex h-16 items-center gap-2 lg:h-22; }
+      .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
+      .brand img { @apply h-auto w-28 lg:w-40; }
+      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block lg:text-[15px] lg:leading-5; }
+      .top-link { @apply flex h-14 items-center gap-2 px-3.5 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
+      .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
+      .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .top-link:focus-visible { outline-offset: -4px; }
+      .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
+      .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
+      .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
+      .header-search { @apply h-11 w-64 rounded-md border border-white/20 bg-white/10 pr-3 pl-9 text-sm placeholder:text-header-muted hover:border-white/40 lg:w-80; }
+      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
+      .menu { @apply relative; }
+      .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
+      .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
+      .bottom-link { @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 font-medium text-muted-foreground hover:bg-muted active:bg-border; }
+      .bottom-link[aria-current] { @apply font-semibold text-brand-text; box-shadow: inset 0 3px 0 var(--color-brand-secondary); }
+      .icon { @apply inline-grid size-5 shrink-0 place-items-center text-[20px] leading-none; }
+      .icon-inline { @apply size-4 text-base; }
+      .icon-state > .ph-fill { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
+      .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
+      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
+      .panel-title { @apply text-base leading-6 font-semibold; }
+      .row { @apply px-4 py-4 md:px-5; }
+      .item-title { @apply text-base leading-6 font-semibold; }
+      .meta { @apply text-[13px] leading-5 text-muted-foreground; }
+      .text-link { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .title-link { @apply hover:text-brand-text-hover; }
+      .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-sm leading-5 font-semibold; }
+      .button-primary { @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80; }
+      .button-outline { @apply border border-input bg-card text-foreground hover:bg-muted active:bg-border; }
+      .button-quiet { @apply text-foreground hover:bg-muted active:bg-border; }
+      .label { @apply mb-1.5 block text-[13px] leading-5 font-semibold text-foreground; }
+      .field { @apply min-h-11 w-full rounded-md border border-input bg-card px-3 py-2 text-sm leading-5 text-foreground; }
+      .field::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+      .field:enabled:hover { border-color: var(--color-muted-foreground); }
+      .field:focus { border-color: var(--color-brand-text); outline: 2px solid var(--color-ring); outline-offset: 0; }
+      .field[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .select-field { @apply relative; }
+      .select-field > .icon { @apply pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground; }
+      .select-field > .field { @apply appearance-none pr-9; }
+      .avatar { @apply inline-grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground; }
+      .status { @apply inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs leading-5 font-semibold; }
+      .date-tile { @apply block w-12 shrink-0 rounded-sm border border-t-3 border-border border-t-brand-secondary py-1 text-center; }
+      .post-icon { @apply grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border; }
+      .post-action { @apply inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-pressed:text-brand-text aria-expanded:text-brand-text; }
+      .reply-bubble { @apply min-w-0 flex-1 rounded-md bg-muted px-3 py-2 text-sm leading-[21px]; }
+      .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
+      .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+      .comment-action { @apply inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-[13px] leading-5 font-semibold text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-pressed:text-brand-text; }
+      .mention { @apply mr-1 inline-block rounded-sm bg-secondary px-1.5 text-[13px] leading-5 font-semibold text-secondary-foreground; }
+      .rich { @apply wrap-anywhere; }
+      .rich > * + * { margin-top: 0.75rem; }
+      .rich ul { @apply list-disc pl-5; }
+      .rich ol { @apply list-decimal pl-5; }
+      .rich blockquote { @apply border-l-2 border-input pl-3 text-muted-foreground; }
+      .rich a { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .editor { @apply rounded-md border border-input bg-card; }
+      .editor:focus-within { border-color: var(--color-brand-text); outline: 2px solid var(--color-ring); }
+      .editor[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .editor-tool { @apply grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-pressed:bg-secondary aria-pressed:text-secondary-foreground; }
+      .editor .ProseMirror { @apply min-h-28 px-3 py-2 text-foreground; outline: none; }
+      .editor[data-empty] .ProseMirror > p:first-child::before { content: "Apa yang ingin Anda bagikan?"; float: left; height: 0; pointer-events: none; color: var(--color-muted-foreground); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="app-header max-lg:sticky max-lg:top-0">
+    <div class="wrap masthead">
+      <a class="brand" href="dashboard.html">
+        <img src="../assets/widyatama-logo-white.png" width="1810" height="552" alt="IKASI Universitas Widyatama">
+        <span class="brand-context">Alumni<br>Sistem Informasi</span>
+      </a>
+      <div class="ml-auto flex items-center gap-1">
+        <form action="alumni/index.html" method="get" role="search" aria-label="Cari alumni" data-keep-theme class="relative mr-2 hidden md:block">
+          <i class="ph ph-magnifying-glass icon icon-inline pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-header-muted" aria-hidden="true"></i>
+          <input type="search" name="q" aria-label="Cari alumni" placeholder="Cari alumni" class="header-search">
+        </form>
+        <a class="icon-button max-sm:hidden md:hidden" href="alumni/index.html" aria-label="Cari alumni"><i class="ph ph-magnifying-glass icon" aria-hidden="true"></i></a>
+        <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
+          <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
+        </button>
+        <a class="icon-button relative" href="messages/index.html" aria-label="Pesan, 2 belum dibaca" title="Pesan"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chats"></i><i class="ph-fill ph-chats"></i></span><span class="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] leading-none font-bold text-brand-primary" aria-hidden="true">2</span></a>
+        <details class="menu">
+          <summary class="icon-button relative" aria-label="Notifikasi, 3 belum dibaca" title="Notifikasi"><i class="ph ph-bell icon" aria-hidden="true"></i><span class="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] leading-none font-bold text-brand-primary" aria-hidden="true" data-notif-count>3</span></summary>
+          <div class="menu-panel w-72" data-notif-panel><p class="px-3 py-2 text-sm font-semibold text-foreground">Notifikasi</p><a class="menu-item py-2" href="mentorship/manage.html"><span><span class="block leading-5">Dimas Kertapati mengajukan mentoring</span><span class="meta block font-normal">2 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="communities/manage.html"><span><span class="block leading-5">Ada permintaan bergabung di Data dan Analitik</span><span class="meta block font-normal">1 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="events/proposal-detail.html?status=perbaikan"><span><span class="block leading-5">Pengajuan kegiatan Anda perlu diperbaiki</span><span class="meta block font-normal">30 November · Belum dibaca</span></span></a><a class="menu-item justify-center border-t border-border text-link" href="notifications.html">Lihat semua notifikasi</a></div>
+        </details>
+        <details class="menu">
+          <summary class="icon-button" aria-label="Menu akun Aditya Lazuardi"><span class="avatar size-9 bg-white text-xs text-brand-primary" aria-hidden="true">AL</span></summary>
+          <div class="menu-panel">
+            <p class="px-3 py-2 text-sm font-semibold text-foreground">Aditya Lazuardi<span class="meta block font-normal">Alumni terverifikasi</span></p>
+            <a class="menu-item border-t border-border" href="profile/index.html">Profil saya</a>
+            <a class="menu-item" href="settings/account.html">Pengaturan</a>
+            <a class="menu-item" href="../public/home.html">Beranda publik</a>
+            <a class="menu-item" href="../auth/login.html">Keluar</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <nav aria-label="Navigasi anggota" class="app-nav hidden lg:block">
+    <div class="wrap">
+      <div class="-ml-3.5 flex">
+        <a class="top-link" href="dashboard.html" aria-current="page"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
+        <a class="top-link" href="alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span>Alumni</a>
+        <a class="top-link" href="careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span>Karier</a>
+        <a class="top-link" href="communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span>Komunitas</a>
+        <a class="top-link" href="events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span>Kegiatan</a>
+        <details class="menu">
+          <summary class="top-link"><i class="ph ph-squares-four icon" aria-hidden="true"></i>Lainnya <i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i></summary>
+          <div class="menu-panel right-auto left-0">
+            <a class="menu-item" href="mentorship/index.html"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</a>
+            <a class="menu-item" href="news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita</a>
+            <a class="menu-item" href="saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap py-4 md:py-6" tabindex="-1">
+    <h1 class="sr-only">Beranda anggota</h1>
+    <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px] lg:grid-rows-[auto_1fr] xl:grid-cols-[240px_minmax(0,1fr)_300px] xl:grid-rows-[auto]">
+
+      <div class="min-w-0 space-y-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 xl:col-start-2 xl:row-span-1">
+        <a href="#agenda" class="panel flex min-h-11 items-center gap-3 px-4 py-2 text-sm lg:hidden">
+          <i class="ph ph-calendar-blank icon text-brand-text" aria-hidden="true"></i>
+          <span>Agenda terdekat: <strong>Klinik portofolio</strong>, 12 Desember</span>
+        </a>
+
+        <section class="panel p-4" aria-label="Buat diskusi">
+          <div class="flex items-center gap-3">
+            <span class="avatar size-12" aria-hidden="true">AL</span>
+            <button type="button" id="open-composer" class="min-h-12 flex-1 rounded-md border border-input px-4 text-left text-sm font-medium text-muted-foreground hover:bg-muted active:bg-border" aria-expanded="false" aria-controls="composer" disabled>Mulai diskusi dengan rekan alumni</button>
+          </div>
+          <form id="composer" class="mt-4 space-y-3" novalidate hidden>
+            <div data-editor-fallback><label class="label" for="post-body">Isi diskusi</label><textarea class="field min-h-28 resize-y" id="post-body" rows="4" aria-describedby="composer-error composer-note"></textarea></div>
+            <div class="editor" data-editor data-empty hidden>
+              <div class="flex flex-wrap gap-0.5 border-b border-border p-1" role="toolbar" aria-label="Format teks"><button type="button" class="editor-tool" data-cmd="bold" aria-label="Tebal" title="Tebal" aria-pressed="false"><i class="ph ph-text-b icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="italic" aria-label="Miring" title="Miring" aria-pressed="false"><i class="ph ph-text-italic icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="bulletList" aria-label="Daftar berpoin" title="Daftar berpoin" aria-pressed="false"><i class="ph ph-list-bullets icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="orderedList" aria-label="Daftar bernomor" title="Daftar bernomor" aria-pressed="false"><i class="ph ph-list-numbers icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="blockquote" aria-label="Kutipan" title="Kutipan" aria-pressed="false"><i class="ph ph-quotes icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="link" aria-label="Tautan" title="Tautan" aria-pressed="false"><i class="ph ph-link icon" aria-hidden="true"></i></button></div>
+              <div class="border-b border-border p-2" data-link-row hidden>
+                <label class="sr-only" for="link-url">Alamat tautan</label>
+                <div class="flex gap-2"><input class="field" id="link-url" type="url" placeholder="https://example.com"><button type="button" class="button button-outline" data-link-apply>Pasang</button></div>
+                <p class="mt-1 text-sm text-destructive" role="alert" data-link-error hidden>Masukkan alamat web yang valid.</p>
+              </div>
+              <div data-editor-body></div>
+            </div>
+            <p id="composer-error" class="text-sm text-destructive" role="alert" hidden>Tulis isi diskusi sebelum memposting.</p>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p id="composer-note" class="meta">Diskusi contoh hanya tampil selama halaman terbuka.</p>
+              <div class="ml-auto flex gap-2">
+                <button type="button" id="cancel-composer" class="button button-quiet">Batal</button>
+                <button type="submit" class="button button-primary">Posting</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section id="feed-empty" class="panel row py-10 text-center" aria-labelledby="feed-empty-title" hidden>
+          <img src="../assets/illustrations/alumni-network.svg" width="400" height="260" alt="" class="mx-auto mb-3 h-auto w-full max-w-56">
+          <h2 id="feed-empty-title" class="item-title">Belum ada diskusi di beranda Anda</h2>
+          <p class="mt-1 text-muted-foreground">Gabung komunitas untuk mengikuti diskusinya, atau mulai diskusi pertama.</p>
+          <a class="button button-outline mt-4" href="communities/index.html">Jelajahi komunitas</a>
+        </section>
+
+        <ul id="feed" class="space-y-4">
+          <li>
+        <article id="post-gathering" class="panel scroll-mt-20" data-post aria-labelledby="p-gathering">
+          <p class="flex items-center gap-2 border-b border-border px-4 py-2 text-[13px] leading-5 font-semibold text-accent-foreground md:px-5"><i class="ph-fill ph-push-pin" aria-hidden="true"></i> Tersemat oleh pengurus</p>
+          <div class="flex items-start gap-3 px-4 pt-4 md:px-5">
+            <span class="avatar size-12" aria-hidden="true">PI</span>
+            <div class="min-w-0 flex-1">
+              <h2 class="sr-only" id="p-gathering">Diskusi dari Pengurus IKASI, 28 November</h2>
+              <p class="author text-sm leading-5 font-semibold text-foreground">Pengurus IKASI</p>
+              <p class="meta">Akun resmi pengurus</p>
+              <p class="meta"><time datetime="2026-11-28">28 November</time></p>
+            </div>
+            <details class="menu -mr-2">
+              <summary class="post-icon" aria-label="Opsi diskusi Pengurus IKASI"><i class="ph ph-dots-three icon" aria-hidden="true"></i></summary>
+              <div class="menu-panel"><button type="button" class="menu-item" data-report-post><i class="ph ph-flag icon" aria-hidden="true"></i> Laporkan</button></div>
+            </details>
+          </div>
+          <div class="rich px-4 pt-3 md:px-5" data-content><p><strong>Apa yang ingin dibahas dalam temu alumni?</strong></p><p>Pengurus menghimpun usulan topik untuk sesi berbagi lintas angkatan pada Desember.</p><p>Tulis topik yang ingin Anda bahas atau bagikan di komentar. Usulan dirangkum sebelum temu alumni pada 19 Desember.</p></div>
+          <div class="meta flex justify-between gap-3 px-4 pt-3 pb-2 md:px-5"><span><span data-like-count>1</span> apresiasi</span><span><span data-reply-count>2</span> komentar</span></div>
+          <div class="mx-2 flex gap-1 border-t border-border py-1 md:mx-3" data-actions hidden>
+            <button type="button" class="post-action" data-like aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-thumbs-up"></i><i class="ph-fill ph-thumbs-up"></i></span>Apresiasi</button>
+            <button type="button" class="post-action" data-replies aria-expanded="false" aria-controls="r-gathering"><i class="ph ph-chat-circle icon" aria-hidden="true"></i>Komentar</button>
+            <button type="button" class="post-action" data-save aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-bookmark-simple"></i><i class="ph-fill ph-bookmark-simple"></i></span>Simpan</button>
+          </div>
+          <div id="r-gathering" class="border-t border-border px-4 py-4 md:px-5" data-thread hidden>
+            <ol class="space-y-3 empty:hidden" data-reply-list>
+        <li data-comment data-author="Nara Prabaswari" data-root>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">NP</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Nara Prabaswari <span class="meta font-normal">· 29 November</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Usul sesi tentang berpindah peran dari operasional ke analisis data.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="2"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>2</span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Nara Prabaswari"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children></ol>
+            </div>
+          </div>
+        </li>
+        <li data-comment data-author="Ratri Tirtaningsih" data-root>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">RT</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Ratri Tirtaningsih <span class="meta font-normal">· 30 November</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Saya tertarik membahas pengujian integrasi sistem di tim kecil.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="1"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>1</span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Ratri Tirtaningsih"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children></ol>
+            </div>
+          </div>
+        </li>
+            </ol>
+            <form class="mt-3 first:mt-0" data-reply-form novalidate>
+              <label class="label" for="reply-gathering">Tulis komentar</label>
+              <div class="flex items-end gap-2"><textarea class="field resize-y" id="reply-gathering" rows="1" maxlength="500"></textarea><button type="submit" class="button button-primary">Kirim</button></div>
+              <p class="mt-1 text-sm text-destructive" role="alert" data-reply-error hidden>Tuliskan komentar sebelum mengirim.</p>
+            </form>
+          </div>
+        </article>
+          </li>
+          <li>
+        <article id="article-temu" class="panel scroll-mt-20" data-post data-article aria-labelledby="p-article-temu">
+          <div class="flex items-start gap-3 px-4 pt-4 md:px-5">
+            <span class="avatar size-12" aria-hidden="true">RI</span>
+            <div class="min-w-0 flex-1">
+              <h2 class="sr-only" id="p-article-temu">Artikel: Temu alumni lintas angkatan digelar 19 Desember</h2>
+              <p class="author text-sm leading-5 font-semibold text-foreground">Redaksi IKASI</p>
+              <p class="meta">Publikasi resmi</p>
+              <p class="meta"><time datetime="2026-12-03">3 Desember</time></p>
+            </div>
+          </div>
+          <div class="rich px-4 pt-3 md:px-5"><p>Pendaftaran temu alumni sudah dibuka. Usulan topik masih ditampung di Beranda.</p></div>
+          <div class="px-4 pt-3 md:px-5">
+            <a href="news/detail.html?artikel=temu" class="group block overflow-hidden rounded-md border border-border hover:bg-muted active:bg-border">
+              <img class="aspect-[2/1] w-full object-cover" src="../assets/events/alumni-gathering.webp" width="1200" height="600" alt="" loading="lazy">
+              <span class="block p-3 md:p-4">
+                <span class="block text-[13px] leading-5 font-semibold text-accent-foreground">Berita organisasi</span>
+                <span class="mt-1 block text-lg leading-[26px] font-semibold text-foreground group-hover:text-brand-text-hover">Temu alumni lintas angkatan digelar 19 Desember</span>
+                <span class="mt-1 block text-sm">Sabtu pagi di Bandung, dengan sesi berbagi yang topiknya diusulkan alumni.</span>
+                <span class="mt-2 block"><span class="tag"><i class="ph ph-globe" aria-hidden="true"></i> Publik</span></span>
+              </span>
+            </a>
+          </div>
+          <div class="meta flex justify-between gap-3 px-4 pt-3 pb-2 md:px-5"><span><span data-like-count>8</span> apresiasi</span><span><span data-reply-count>1</span> komentar</span></div>
+          <div class="mx-2 flex gap-1 border-t border-border py-1 md:mx-3" data-actions hidden>
+            <button type="button" class="post-action" data-like aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-thumbs-up"></i><i class="ph-fill ph-thumbs-up"></i></span>Apresiasi</button>
+            <button type="button" class="post-action" data-replies aria-expanded="false" aria-controls="r-feed-temu"><i class="ph ph-chat-circle icon" aria-hidden="true"></i>Komentar</button>
+            <button type="button" class="post-action" data-save aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-bookmark-simple"></i><i class="ph-fill ph-bookmark-simple"></i></span>Simpan</button>
+            
+          </div>
+          <div id="r-feed-temu" class="border-t border-border px-4 py-4 md:px-5" data-thread hidden>
+            <ol class="space-y-3 empty:hidden" data-reply-list><li data-comment data-author="Ratri Tirtaningsih" data-root>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">RT</span>
+            <div class="min-w-0 flex-1">
+              <div class="reply-bubble"><p class="font-semibold text-foreground">Ratri Tirtaningsih <span class="meta font-normal">· 3 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Apakah ada sesi untuk alumni yang datang dari luar kota?</p></div>
+              <div class="flex flex-wrap items-center" data-actions hidden>
+                <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="1"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>1</span></button>
+                <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Ratri Tirtaningsih"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+              </div>
+              <ol class="mt-1 space-y-2 empty:hidden" data-children></ol>
+            </div>
+          </div>
+        </li></ol>
+            <form class="mt-3 first:mt-0" data-reply-form novalidate>
+              <label class="label" for="reply-feed-temu">Tulis komentar</label>
+              <div class="flex items-end gap-2"><textarea class="field resize-y" id="reply-feed-temu" rows="1" maxlength="500"></textarea><button type="submit" class="button button-primary">Kirim</button></div>
+              <p class="mt-1 text-sm text-destructive" role="alert" data-reply-error hidden>Tuliskan komentar sebelum mengirim.</p>
+            </form>
+          </div>
+        </article>
+          </li>
+          <li>
+        <article id="post-dashboard" class="panel scroll-mt-20" data-post aria-labelledby="p-dashboard">
+          <div class="flex items-start gap-3 px-4 pt-4 md:px-5">
+            <span class="avatar size-12" aria-hidden="true">NP</span>
+            <div class="min-w-0 flex-1">
+              <h2 class="sr-only" id="p-dashboard">Diskusi dari Nara Prabaswari, 2 Desember</h2>
+              <p class="author text-sm leading-5 font-semibold text-foreground"><a href="alumni/detail.html" class="title-link text-foreground">Nara Prabaswari</a></p>
+              <p class="meta">Analis Data di Lintas Reka Logistik</p>
+              <p class="meta"><time datetime="2026-12-02">2 Desember</time></p>
+            </div>
+            <details class="menu -mr-2">
+              <summary class="post-icon" aria-label="Opsi diskusi Nara Prabaswari"><i class="ph ph-dots-three icon" aria-hidden="true"></i></summary>
+              <div class="menu-panel"><button type="button" class="menu-item" data-report-post><i class="ph ph-flag icon" aria-hidden="true"></i> Laporkan</button></div>
+            </details>
+          </div>
+          <div class="rich px-4 pt-3 md:px-5" data-content><p>Tim gudang kami baru memakai dasbor untuk memantau selisih stok. Selama dua minggu pertama, saya hanya mencatat <strong>jumlah akses</strong>. Angka itu naik, tetapi saya belum tahu apakah dasbor membantu petugas menyelesaikan selisih lebih cepat.</p><p>Metrik pendamping apa yang menurut Anda berguna ketika volume pengiriman berubah setiap hari?</p></div>
+          <div class="meta flex justify-between gap-3 px-4 pt-3 pb-2 md:px-5"><span><span data-like-count>3</span> apresiasi</span><span><span data-reply-count>4</span> komentar</span></div>
+          <div class="mx-2 flex gap-1 border-t border-border py-1 md:mx-3" data-actions hidden>
+            <button type="button" class="post-action" data-like aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-thumbs-up"></i><i class="ph-fill ph-thumbs-up"></i></span>Apresiasi</button>
+            <button type="button" class="post-action" data-replies aria-expanded="false" aria-controls="r-dashboard"><i class="ph ph-chat-circle icon" aria-hidden="true"></i>Komentar</button>
+            <button type="button" class="post-action" data-save aria-pressed="true"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-bookmark-simple"></i><i class="ph-fill ph-bookmark-simple"></i></span>Simpan</button>
+          </div>
+          <div id="r-dashboard" class="border-t border-border px-4 py-4 md:px-5" data-thread hidden>
+            <ol class="space-y-3 empty:hidden" data-reply-list>
+        <li data-comment data-author="Bima Reksanata" data-root>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">BR</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Bima Reksanata <span class="meta font-normal">· 2 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Di tim kami, median waktu penyelesaian per giliran kerja lebih berguna daripada rata-rata harian. Saya juga mencatat persentase selisih yang ditemukan sebelum pengiriman.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="2"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>2</span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Bima Reksanata"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children>
+        <li data-comment data-author="Nara Prabaswari">
+          <div class="flex gap-2">
+            <span class="avatar size-7 text-xs" aria-hidden="true">NP</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Nara Prabaswari <span class="meta font-normal">· 2 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Median itu dihitung per giliran kerja atau per gudang?</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="0"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n></span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Nara Prabaswari"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            </div>
+          </div>
+        </li>
+        <li data-comment data-author="Bima Reksanata">
+          <div class="flex gap-2">
+            <span class="avatar size-7 text-xs" aria-hidden="true">BR</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Bima Reksanata <span class="meta font-normal">· 2 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text><span class="mention">@Nara Prabaswari</span>Per giliran kerja. Kalau per gudang, perbedaan antargiliran jadi tertutup.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="1"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>1</span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Bima Reksanata"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            </div>
+          </div>
+        </li></ol>
+            </div>
+          </div>
+        </li>
+        <li data-comment data-author="Lintang Ayuningtyas" data-root>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">LA</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Lintang Ayuningtyas <span class="meta font-normal">· 3 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Coba kelompokkan hari dengan volume serupa. Tim kami membandingkan hari normal dengan hari normal dan mencatat lonjakan pesanan secara terpisah.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="1"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>1</span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Lintang Ayuningtyas"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children></ol>
+            </div>
+          </div>
+        </li>
+            </ol>
+            <form class="mt-3 first:mt-0" data-reply-form novalidate>
+              <label class="label" for="reply-dashboard">Tulis komentar</label>
+              <div class="flex items-end gap-2"><textarea class="field resize-y" id="reply-dashboard" rows="1" maxlength="500"></textarea><button type="submit" class="button button-primary">Kirim</button></div>
+              <p class="mt-1 text-sm text-destructive" role="alert" data-reply-error hidden>Tuliskan komentar sebelum mengirim.</p>
+            </form>
+          </div>
+        </article>
+          </li>
+          <li>
+        <article id="post-portfolio" class="panel scroll-mt-20" data-post aria-labelledby="p-portfolio">
+          <div class="flex items-start gap-3 px-4 pt-4 md:px-5">
+            <span class="avatar size-12" aria-hidden="true">LA</span>
+            <div class="min-w-0 flex-1">
+              <h2 class="sr-only" id="p-portfolio">Diskusi dari Lintang Ayuningtyas, 1 Desember</h2>
+              <p class="author text-sm leading-5 font-semibold text-foreground">Lintang Ayuningtyas</p>
+              <p class="meta">Analis Produk</p>
+              <p class="meta"><time datetime="2026-12-01">1 Desember</time></p>
+            </div>
+            <details class="menu -mr-2">
+              <summary class="post-icon" aria-label="Opsi diskusi Lintang Ayuningtyas"><i class="ph ph-dots-three icon" aria-hidden="true"></i></summary>
+              <div class="menu-panel"><button type="button" class="menu-item" data-report-post><i class="ph ph-flag icon" aria-hidden="true"></i> Laporkan</button></div>
+            </details>
+          </div>
+          <div class="rich px-4 pt-3 md:px-5" data-content><p>Saya sedang menyusun portofolio analis produk. Proyek terbaik saya memakai data internal, jadi saya ragu sejauh mana boleh menuliskannya.</p><p>Yang masih saya ragukan:</p><ul><li><p>menyebut nama sistem internal</p></li><li><p>menampilkan angka sebelum dan sesudah</p></li></ul><p>Apa yang bisa kita ceritakan ketika hasil kerja terikat kerahasiaan?</p></div>
+          <div class="meta flex justify-between gap-3 px-4 pt-3 pb-2 md:px-5"><span><span data-like-count>3</span> apresiasi</span><span><span data-reply-count>6</span> komentar</span></div>
+          <div class="mx-2 flex gap-1 border-t border-border py-1 md:mx-3" data-actions hidden>
+            <button type="button" class="post-action" data-like aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-thumbs-up"></i><i class="ph-fill ph-thumbs-up"></i></span>Apresiasi</button>
+            <button type="button" class="post-action" data-replies aria-expanded="false" aria-controls="r-portfolio"><i class="ph ph-chat-circle icon" aria-hidden="true"></i>Komentar</button>
+            <button type="button" class="post-action" data-save aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-bookmark-simple"></i><i class="ph-fill ph-bookmark-simple"></i></span>Simpan</button>
+          </div>
+          <div id="r-portfolio" class="border-t border-border px-4 py-4 md:px-5" data-thread hidden>
+            <button type="button" class="mb-2 min-h-11 text-sm text-link" data-older>Tampilkan 3 komentar sebelumnya</button>
+            <ol class="space-y-3 empty:hidden" data-reply-list>
+        <li data-comment data-author="Nara Prabaswari" data-root data-old hidden>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">NP</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Nara Prabaswari <span class="meta font-normal">· 1 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Saya menceritakan masalah dan keputusan yang berubah, tanpa menyebut angka perusahaan.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="2"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>2</span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Nara Prabaswari"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children></ol>
+            </div>
+          </div>
+        </li>
+        <li data-comment data-author="Bima Reksanata" data-root data-old hidden>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">BR</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Bima Reksanata <span class="meta font-normal">· 1 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Data tiruan dengan struktur serupa cukup untuk menunjukkan cara berpikir. Tulis jelas bahwa datanya tiruan.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="1"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>1</span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Bima Reksanata"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children></ol>
+            </div>
+          </div>
+        </li>
+        <li data-comment data-author="Ratri Tirtaningsih" data-root data-old hidden>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">RT</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Ratri Tirtaningsih <span class="meta font-normal">· 2 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Minta izin atasan sebelum menulis studi kasus. Jawabannya sering lebih longgar daripada dugaan kita.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="0"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n></span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Ratri Tirtaningsih"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children></ol>
+            </div>
+          </div>
+        </li>
+        <li data-comment data-author="Lintang Ayuningtyas" data-root>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">LA</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Lintang Ayuningtyas <span class="meta font-normal">· 2 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Terima kasih. Saya akan coba format masalah, pendekatan, lalu apa yang saya pelajari.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="0"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n></span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Lintang Ayuningtyas"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children></ol>
+            </div>
+          </div>
+        </li>
+        <li data-comment data-author="Nara Prabaswari" data-root>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">NP</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Nara Prabaswari <span class="meta font-normal">· 3 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Tambahkan juga apa yang gagal pada percobaan pertama. Itu biasanya paling ditanyakan saat wawancara.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="3"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>3</span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Nara Prabaswari"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children>
+        <li data-comment data-author="Lintang Ayuningtyas">
+          <div class="flex gap-2">
+            <span class="avatar size-7 text-xs" aria-hidden="true">LA</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Lintang Ayuningtyas <span class="meta font-normal">· 3 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Baik, bagian yang gagal akan saya tulis juga.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="0"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n></span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Lintang Ayuningtyas"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            </div>
+          </div>
+        </li></ol>
+            </div>
+          </div>
+        </li>
+            </ol>
+            <form class="mt-3 first:mt-0" data-reply-form novalidate>
+              <label class="label" for="reply-portfolio">Tulis komentar</label>
+              <div class="flex items-end gap-2"><textarea class="field resize-y" id="reply-portfolio" rows="1" maxlength="500"></textarea><button type="submit" class="button button-primary">Kirim</button></div>
+              <p class="mt-1 text-sm text-destructive" role="alert" data-reply-error hidden>Tuliskan komentar sebelum mengirim.</p>
+            </form>
+          </div>
+        </article>
+          </li>
+          <li>
+        <article id="article-keahlian" class="panel scroll-mt-20" data-post data-article aria-labelledby="p-article-keahlian">
+          <div class="flex items-start gap-3 px-4 pt-4 md:px-5">
+            <span class="avatar size-12" aria-hidden="true">PI</span>
+            <div class="min-w-0 flex-1">
+              <h2 class="sr-only" id="p-article-keahlian">Artikel: Perbarui bidang keahlian di profil</h2>
+              <p class="author text-sm leading-5 font-semibold text-foreground">Pengurus IKASI</p>
+              <p class="meta">Publikasi resmi</p>
+              <p class="meta"><time datetime="2026-11-30">30 November</time></p>
+            </div>
+          </div>
+          <div class="rich px-4 pt-3 md:px-5"><p>Luangkan beberapa menit untuk meninjau profil Anda.</p></div>
+          <div class="px-4 pt-3 md:px-5">
+            <a href="news/detail.html?artikel=keahlian" class="group block overflow-hidden rounded-md border border-border hover:bg-muted active:bg-border">
+              <span class="block p-3 md:p-4">
+                <span class="block text-[13px] leading-5 font-semibold text-accent-foreground">Pengumuman</span>
+                <span class="mt-1 block text-lg leading-[26px] font-semibold text-foreground group-hover:text-brand-text-hover">Perbarui bidang keahlian di profil</span>
+                <span class="mt-1 block text-sm">Tinjau kembali informasi profesional Anda supaya direktori lebih membantu.</span>
+                <span class="mt-2 block"><span class="tag"><i class="ph ph-lock-simple" aria-hidden="true"></i> Khusus alumni</span></span>
+              </span>
+            </a>
+          </div>
+          <div class="meta flex justify-between gap-3 px-4 pt-3 pb-2 md:px-5"><span><span data-like-count>3</span> apresiasi</span><span><span data-reply-count>0</span> komentar</span></div>
+          <div class="mx-2 flex gap-1 border-t border-border py-1 md:mx-3" data-actions hidden>
+            <button type="button" class="post-action" data-like aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-thumbs-up"></i><i class="ph-fill ph-thumbs-up"></i></span>Apresiasi</button>
+            <button type="button" class="post-action" data-replies aria-expanded="false" aria-controls="r-feed-keahlian"><i class="ph ph-chat-circle icon" aria-hidden="true"></i>Komentar</button>
+            <button type="button" class="post-action" data-save aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-bookmark-simple"></i><i class="ph-fill ph-bookmark-simple"></i></span>Simpan</button>
+            
+          </div>
+          <div id="r-feed-keahlian" class="border-t border-border px-4 py-4 md:px-5" data-thread hidden>
+            <ol class="space-y-3 empty:hidden" data-reply-list></ol>
+            <form class="mt-3 first:mt-0" data-reply-form novalidate>
+              <label class="label" for="reply-feed-keahlian">Tulis komentar</label>
+              <div class="flex items-end gap-2"><textarea class="field resize-y" id="reply-feed-keahlian" rows="1" maxlength="500"></textarea><button type="submit" class="button button-primary">Kirim</button></div>
+              <p class="mt-1 text-sm text-destructive" role="alert" data-reply-error hidden>Tuliskan komentar sebelum mengirim.</p>
+            </form>
+          </div>
+        </article>
+          </li>
+          <li>
+        <article id="post-definitions" class="panel scroll-mt-20" data-post aria-labelledby="p-definitions">
+          <div class="flex items-start gap-3 px-4 pt-4 md:px-5">
+            <span class="avatar size-12" aria-hidden="true">BR</span>
+            <div class="min-w-0 flex-1">
+              <h2 class="sr-only" id="p-definitions">Diskusi dari Bima Reksanata, 30 November</h2>
+              <p class="author text-sm leading-5 font-semibold text-foreground">Bima Reksanata</p>
+              <p class="meta">Analis Proses Bisnis</p>
+              <p class="meta"><time datetime="2026-11-30">30 November</time></p>
+            </div>
+            <details class="menu -mr-2">
+              <summary class="post-icon" aria-label="Opsi diskusi Bima Reksanata"><i class="ph ph-dots-three icon" aria-hidden="true"></i></summary>
+              <div class="menu-panel"><button type="button" class="menu-item" data-report-post><i class="ph ph-flag icon" aria-hidden="true"></i> Laporkan</button></div>
+            </details>
+          </div>
+          <div class="rich px-4 pt-3 md:px-5" data-content><p>Di tempat saya, <em>"pesanan selesai"</em> berarti berbeda bagi gudang dan keuangan. Selisih angkanya baru ketahuan saat rapat bulanan.</p><p>Bagaimana tim Anda menyimpan definisi dan mencatat perubahan metrik ketika laporan dipakai lintas divisi?</p></div>
+          <div class="meta flex justify-between gap-3 px-4 pt-3 pb-2 md:px-5"><span><span data-like-count>0</span> apresiasi</span><span><span data-reply-count>1</span> komentar</span></div>
+          <div class="mx-2 flex gap-1 border-t border-border py-1 md:mx-3" data-actions hidden>
+            <button type="button" class="post-action" data-like aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-thumbs-up"></i><i class="ph-fill ph-thumbs-up"></i></span>Apresiasi</button>
+            <button type="button" class="post-action" data-replies aria-expanded="false" aria-controls="r-definitions"><i class="ph ph-chat-circle icon" aria-hidden="true"></i>Komentar</button>
+            <button type="button" class="post-action" data-save aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-bookmark-simple"></i><i class="ph-fill ph-bookmark-simple"></i></span>Simpan</button>
+          </div>
+          <div id="r-definitions" class="border-t border-border px-4 py-4 md:px-5" data-thread hidden>
+            <ol class="space-y-3 empty:hidden" data-reply-list>
+        <li data-comment data-author="Lintang Ayuningtyas" data-root>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">LA</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Lintang Ayuningtyas <span class="meta font-normal">· 1 Desember</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Kami menyimpan definisi di satu halaman wiki dengan tanggal perubahan dan nama penanggung jawab.</p></div>
+            <div class="flex flex-wrap items-center" data-actions hidden>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="1"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>1</span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Lintang Ayuningtyas"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children></ol>
+            </div>
+          </div>
+        </li>
+            </ol>
+            <form class="mt-3 first:mt-0" data-reply-form novalidate>
+              <label class="label" for="reply-definitions">Tulis komentar</label>
+              <div class="flex items-end gap-2"><textarea class="field resize-y" id="reply-definitions" rows="1" maxlength="500"></textarea><button type="submit" class="button button-primary">Kirim</button></div>
+              <p class="mt-1 text-sm text-destructive" role="alert" data-reply-error hidden>Tuliskan komentar sebelum mengirim.</p>
+            </form>
+          </div>
+        </article>
+          </li>
+          <li>
+        <article id="article-gudang" class="panel scroll-mt-20" data-post data-article aria-labelledby="p-article-gudang">
+          <div class="flex items-start gap-3 px-4 pt-4 md:px-5">
+            <span class="avatar size-12" aria-hidden="true">RI</span>
+            <div class="min-w-0 flex-1">
+              <h2 class="sr-only" id="p-article-gudang">Artikel: Membuat data berguna di lantai gudang</h2>
+              <p class="author text-sm leading-5 font-semibold text-foreground">Redaksi IKASI</p>
+              <p class="meta">Publikasi resmi</p>
+              <p class="meta"><time datetime="2026-11-26">26 November</time></p>
+            </div>
+          </div>
+          <div class="rich px-4 pt-3 md:px-5"><p>Cerita Nara tentang dasbor stok yang berawal dari buku catatan.</p></div>
+          <div class="px-4 pt-3 md:px-5">
+            <a href="news/detail.html?artikel=gudang" class="group block overflow-hidden rounded-md border border-border hover:bg-muted active:bg-border">
+              <img class="aspect-[2/1] w-full object-cover" src="../assets/events/dashboard-review.webp" width="1200" height="600" alt="" loading="lazy">
+              <span class="block p-3 md:p-4">
+                <span class="block text-[13px] leading-5 font-semibold text-accent-foreground">Cerita alumni</span>
+                <span class="mt-1 block text-lg leading-[26px] font-semibold text-foreground group-hover:text-brand-text-hover">Membuat data berguna di lantai gudang</span>
+                <span class="mt-1 block text-sm">Dari mencatat selisih stok hingga menyusun dasbor harian, Nara Prabaswari belajar mengawali analisis dengan mendengar tim operasional.</span>
+                <span class="mt-2 block"><span class="tag"><i class="ph ph-globe" aria-hidden="true"></i> Publik</span></span>
+              </span>
+            </a>
+          </div>
+          <div class="meta flex justify-between gap-3 px-4 pt-3 pb-2 md:px-5"><span><span data-like-count>12</span> apresiasi</span><span><span data-reply-count>2</span> komentar</span></div>
+          <div class="mx-2 flex gap-1 border-t border-border py-1 md:mx-3" data-actions hidden>
+            <button type="button" class="post-action" data-like aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-thumbs-up"></i><i class="ph-fill ph-thumbs-up"></i></span>Apresiasi</button>
+            <button type="button" class="post-action" data-replies aria-expanded="false" aria-controls="r-feed-gudang"><i class="ph ph-chat-circle icon" aria-hidden="true"></i>Komentar</button>
+            <button type="button" class="post-action" data-save aria-pressed="true"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-bookmark-simple"></i><i class="ph-fill ph-bookmark-simple"></i></span>Simpan</button>
+            
+          </div>
+          <div id="r-feed-gudang" class="border-t border-border px-4 py-4 md:px-5" data-thread hidden>
+            <ol class="space-y-3 empty:hidden" data-reply-list><li data-comment data-author="Lintang Ayuningtyas" data-root>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">LA</span>
+            <div class="min-w-0 flex-1">
+              <div class="reply-bubble"><p class="font-semibold text-foreground">Lintang Ayuningtyas <span class="meta font-normal">· 27 November</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Apakah definisi stok siap kirim disepakati sebelum dasbornya dibuat?</p></div>
+              <div class="flex flex-wrap items-center" data-actions hidden>
+                <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="2"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>2</span></button>
+                <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Lintang Ayuningtyas"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+              </div>
+              <ol class="mt-1 space-y-2 empty:hidden" data-children><li data-comment data-author="Nara Prabaswari">
+          <div class="flex gap-2">
+            <span class="avatar size-7 text-xs" aria-hidden="true">NP</span>
+            <div class="min-w-0 flex-1">
+              <div class="reply-bubble"><p class="font-semibold text-foreground">Nara Prabaswari <span class="meta font-normal">· 27 November</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text>Ya, kami sepakati dulu bersama koordinator gudang.</p></div>
+              <div class="flex flex-wrap items-center" data-actions hidden>
+                <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="1"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n>1</span></button>
+                <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Nara Prabaswari"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+              </div>
+              
+            </div>
+          </div>
+        </li></ol>
+            </div>
+          </div>
+        </li></ol>
+            <form class="mt-3 first:mt-0" data-reply-form novalidate>
+              <label class="label" for="reply-feed-gudang">Tulis komentar</label>
+              <div class="flex items-end gap-2"><textarea class="field resize-y" id="reply-feed-gudang" rows="1" maxlength="500"></textarea><button type="submit" class="button button-primary">Kirim</button></div>
+              <p class="mt-1 text-sm text-destructive" role="alert" data-reply-error hidden>Tuliskan komentar sebelum mengirim.</p>
+            </form>
+          </div>
+        </article>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="panel overflow-hidden lg:col-start-2 lg:row-start-1 xl:col-start-1" aria-labelledby="profile-title">
+        <div class="h-16 bg-secondary"></div>
+        <div class="px-4 pb-4">
+          <span class="avatar -mt-8 size-16 border-4 border-card text-lg" aria-hidden="true">AL</span>
+          <h2 id="profile-title" class="mt-2 text-lg leading-6 font-semibold"><a href="profile/index.html" class="title-link">Aditya Lazuardi</a></h2>
+          <p class="meta">Alumni terverifikasi <span aria-hidden="true">·</span> Sistem Informasi</p>
+          <p class="mt-3 text-sm">Keahlian dan pekerjaan belum diisi. Rekan alumni akan lebih mudah menemukan Anda.</p>
+          <a class="button button-outline mt-3 w-full" href="profile/edit.html">Lengkapi profil</a>
+        </div>
+        <div class="border-t border-border p-1">
+          <a class="menu-item" href="alumni/index.html"><i class="ph ph-user-plus icon" aria-hidden="true"></i> Temukan alumni</a>
+          <a class="menu-item" href="saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
+        </div>
+      </aside>
+
+      <div class="space-y-4 lg:col-start-2 lg:row-start-2 xl:col-start-3 xl:row-start-1">
+        <section id="agenda" aria-labelledby="upcoming-title" class="panel">
+          <div class="panel-head">
+            <h2 id="upcoming-title" class="panel-title">Agenda terdekat</h2>
+            <a href="events/index.html" class="inline-flex min-h-11 items-center text-sm text-link">Semua kegiatan</a>
+          </div>
+          <ul class="divide-y divide-border">
+            <li class="row flex items-start gap-3">
+              <time datetime="2026-12-12T09:30:00+07:00" class="date-tile"><span class="block text-lg leading-6 font-bold text-foreground">12</span><span class="block text-xs font-semibold text-accent-foreground">Des</span></time>
+              <div><h3 class="text-sm font-semibold"><a href="events/detail.html" class="title-link">Klinik portofolio analis data</a></h3><p class="meta">09.30 WIB <span aria-hidden="true">·</span> Bandung</p></div>
+            </li>
+            <li class="row flex items-start gap-3">
+              <time datetime="2026-12-19T10:00:00+07:00" class="date-tile"><span class="block text-lg leading-6 font-bold text-foreground">19</span><span class="block text-xs font-semibold text-accent-foreground">Des</span></time>
+              <div><h3 class="text-sm font-semibold">Temu alumni lintas angkatan</h3><p class="meta">10.00 WIB <span aria-hidden="true">·</span> Bandung</p></div>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="announcement-title" class="panel">
+          <div class="panel-head"><h2 id="announcement-title" class="panel-title">Pengumuman pengurus</h2><span class="status bg-secondary text-secondary-foreground">Resmi</span></div>
+          <div class="row">
+            <h3 class="text-sm font-semibold"><a href="news/detail.html?artikel=keahlian" class="title-link">Perbarui bidang keahlian di profil</a></h3>
+            <p class="mt-1 text-sm">Tinjau kembali informasi profesional Anda supaya direktori lebih membantu alumni mencari rekan di bidang yang sama.</p>
+            <p class="meta mt-2"><time datetime="2026-11-30">30 November 2026</time></p>
+          </div>
+          <div class="border-t border-border p-1"><a class="menu-item" href="news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Semua berita</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <template id="post-template">
+    <li>
+        <article class="panel" data-post>
+          <div class="flex items-start gap-3 px-4 pt-4 md:px-5">
+            <span class="avatar size-12" aria-hidden="true">AL</span>
+            <div class="min-w-0 flex-1">
+              <h2 class="sr-only">Diskusi dari Aditya Lazuardi, Baru saja</h2>
+              <p class="author text-sm leading-5 font-semibold text-foreground">Aditya Lazuardi</p>
+              <p class="meta">Alumni terverifikasi</p>
+              <p class="meta">Baru saja</p>
+            </div>
+          </div>
+          <div class="rich px-4 pt-3 md:px-5" data-content></div>
+          <div class="meta flex justify-between gap-3 px-4 pt-3 pb-2 md:px-5"><span><span data-like-count>0</span> apresiasi</span><span><span data-reply-count>0</span> komentar</span></div>
+          <div class="mx-2 flex gap-1 border-t border-border py-1 md:mx-3" data-actions>
+            <button type="button" class="post-action" data-like aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-thumbs-up"></i><i class="ph-fill ph-thumbs-up"></i></span>Apresiasi</button>
+            <button type="button" class="post-action" data-replies aria-expanded="false"><i class="ph ph-chat-circle icon" aria-hidden="true"></i>Komentar</button>
+            <button type="button" class="post-action" data-save aria-pressed="false"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-bookmark-simple"></i><i class="ph-fill ph-bookmark-simple"></i></span>Simpan</button>
+          </div>
+          <div class="border-t border-border px-4 py-4 md:px-5" data-thread hidden>
+            <ol class="space-y-3 empty:hidden" data-reply-list>
+            </ol>
+            <form class="mt-3 first:mt-0" data-reply-form novalidate>
+              <label class="label">Tulis komentar</label>
+              <div class="flex items-end gap-2"><textarea class="field resize-y" rows="1" maxlength="500"></textarea><button type="submit" class="button button-primary">Kirim</button></div>
+              <p class="mt-1 text-sm text-destructive" role="alert" data-reply-error hidden>Tuliskan komentar sebelum mengirim.</p>
+            </form>
+          </div>
+        </article>
+    </li>
+  </template>
+  <template id="comment-template">
+        <li data-comment data-author="Aditya Lazuardi" data-root>
+          <div class="flex gap-2">
+            <span class="avatar size-9 text-xs" aria-hidden="true">AL</span>
+            <div class="min-w-0 flex-1">
+            <div class="reply-bubble"><p class="font-semibold text-foreground">Aditya Lazuardi <span class="meta font-normal">· Baru saja</span></p><p class="whitespace-pre-wrap wrap-anywhere" data-text></p></div>
+            <div class="flex flex-wrap items-center" data-actions>
+              <button type="button" class="comment-action" data-comment-like aria-pressed="false" data-count="0"><i class="ph ph-thumbs-up icon icon-inline" aria-hidden="true"></i>Apresiasi <span class="tabular-nums" data-n></span></button>
+              <button type="button" class="comment-action" data-comment-reply aria-label="Balas komentar Aditya Lazuardi"><i class="ph ph-arrow-bend-up-left icon icon-inline" aria-hidden="true"></i>Balas</button>
+            </div>
+            <ol class="mt-1 space-y-2 empty:hidden" data-children></ol>
+            </div>
+          </div>
+        </li>
+  </template>
+  <template id="subreply-template">
+    <form class="mt-2" data-subreply-form novalidate>
+      <p class="mb-1 flex items-center gap-1" data-tag-row hidden><span class="meta">Menandai</span> <span class="mention" data-tag-name></span><button type="button" class="post-icon" data-tag-remove aria-label="Hapus tanda"><i class="ph ph-x" aria-hidden="true"></i></button></p>
+      <div class="flex items-end gap-2"><textarea class="field resize-y" rows="1" maxlength="500"></textarea><button type="submit" class="button button-primary">Kirim</button></div>
+      <p class="mt-1 text-sm text-destructive" role="alert" data-reply-error hidden>Tuliskan balasan sebelum mengirim.</p>
+    </form>
+  </template>
+
+  <footer class="wrap pb-20 lg:pb-4">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 border-t border-border">
+      <p class="meta py-3">Prototipe dengan nama dan data fiktif. Tidak ada data yang dikirim.</p>
+      <a class="inline-flex min-h-11 items-center text-sm text-link" href="../index.html">Galeri prototipe</a>
+    </div>
+  </footer>
+
+  <nav aria-label="Navigasi bawah anggota" class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <a class="bottom-link" href="dashboard.html" aria-current="page"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
+    <a class="bottom-link" href="alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span>Alumni</a>
+    <a class="bottom-link" href="careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span>Karier</a>
+    <a class="bottom-link" href="communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span>Komunitas</a>
+    <button type="button" class="bottom-link" data-open-sheet="more-sheet" aria-haspopup="dialog"><i class="ph ph-dots-three icon" aria-hidden="true"></i>Lainnya</button>
+  </nav>
+
+  <dialog id="more-sheet" aria-labelledby="more-title" class="m-0 mt-auto w-full max-w-none rounded-t-lg border-t border-border bg-popover p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-popover-foreground backdrop:bg-scrim/55">
+    <form method="dialog" class="flex items-center justify-between pl-3">
+      <h2 id="more-title" class="panel-title">Menu lainnya</h2>
+      <button class="button button-quiet">Tutup</button>
+    </form>
+    <a class="menu-item" href="events/index.html"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i> Kegiatan</a>
+    <a class="menu-item" href="mentorship/index.html"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</a>
+    <a class="menu-item" href="news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita</a>
+    <a class="menu-item" href="saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
+    <a class="menu-item border-t border-border" href="../public/home.html"><i class="ph ph-globe icon" aria-hidden="true"></i> Beranda publik</a>
+  </dialog>
+
+  <dialog id="report-dialog" aria-labelledby="report-title" class="m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55">
+    <form method="dialog">
+      <h2 class="text-lg font-semibold" id="report-title">Laporkan diskusi</h2>
+      <p class="mt-1 text-sm">Pilihan ini mensimulasikan laporan kepada moderator.</p>
+      <label class="label mt-4" for="report-reason">Alasan laporan</label>
+      <div class="select-field">
+        <select class="field" id="report-reason"><option>Spam atau promosi berulang</option><option>Pelanggaran privasi</option><option>Bahasa tidak pantas</option></select>
+        <i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i>
+      </div>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
+        <button type="submit" value="report" class="button button-primary">Kirim laporan contoh</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const themeRoot = document.documentElement;
+    const themeButton = document.querySelector('#theme-toggle');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const darkIsActive = () => themeRoot.dataset.theme ? themeRoot.dataset.theme === 'gelap' : systemTheme.matches;
+    const updateThemeButton = () => themeButton.setAttribute('aria-pressed', String(darkIsActive()));
+    function applyThemeToLinks() {
+      const theme = themeRoot.dataset.theme;
+      if (!theme) return;
+      for (const link of document.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href');
+        const path = href.split(/[?#]/, 1)[0];
+        if (!path.endsWith('.html') || path.startsWith('/') || path.includes(':')) continue;
+        const destination = new URL(href, location.href);
+        destination.searchParams.set('tema', theme);
+        link.setAttribute('href', path + destination.search + destination.hash);
+      }
+    }
+    themeButton.addEventListener('click', () => {
+      themeRoot.dataset.theme = darkIsActive() ? 'terang' : 'gelap';
+      const current = new URL(location.href);
+      current.searchParams.set('tema', themeRoot.dataset.theme);
+      try { history.replaceState(history.state, '', current); } catch { /* file previews keep the theme in links */ }
+      updateThemeButton();
+      applyThemeToLinks();
+    });
+    systemTheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    applyThemeToLinks();
+    themeButton.hidden = false;
+    document.querySelector('form[data-keep-theme]').addEventListener('formdata', (event) => {
+      if (themeRoot.dataset.theme) event.formData.set('tema', themeRoot.dataset.theme);
+    });
+
+    // TODO: give every data-planned control a real destination once its page exists.
+    const toast = document.querySelector('#toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    }
+    document.addEventListener('click', (event) => {
+      const planned = event.target.closest('[data-planned]');
+      if (planned) {
+        document.querySelectorAll('details.menu[open]').forEach((menu) => { menu.open = false; });
+        planned.closest('dialog')?.close();
+        showToast(planned.dataset.planned + ' belum tersedia di prototipe ini.');
+      }
+    });
+    document.querySelectorAll('[data-open-sheet]').forEach((trigger) => {
+      const sheet = document.getElementById(trigger.dataset.openSheet);
+      trigger.addEventListener('click', () => sheet.showModal());
+      sheet.addEventListener('click', (event) => { if (event.target === sheet) sheet.close(); });
+    });
+    document.addEventListener('pointerdown', (event) => {
+      document.querySelectorAll('details.menu[open]').forEach((menu) => { if (!menu.contains(event.target)) menu.open = false; });
+    });
+    document.addEventListener('keydown', (event) => {
+      const menu = document.querySelector('details.menu[open]');
+      if (event.key !== 'Escape' || !menu) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  </script>
+  <script>
+    // Discussion posts: reactions, comments nested two levels, reporting and the composer.
+    // TODO: production must sanitize editor HTML on the server before storing or rendering it.
+    const feed = document.querySelector('#feed');
+    // ?lihat=kosong previews the home of a new member.
+    if (new URLSearchParams(location.search).get('lihat') === 'kosong') {
+      const feedEmpty = document.querySelector('#feed-empty');
+      feed.replaceChildren();
+      feedEmpty.hidden = false;
+      feed.addEventListener('post:added', () => { feedEmpty.hidden = true; });
+    }
+    const reportDialog = document.querySelector('#report-dialog');
+    let reportSource;
+    let serial = 0;
+
+    function toggle(button) {
+      const pressed = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', pressed);
+      return pressed;
+    }
+    function openReport(source, subject) {
+      reportSource = source;
+      reportDialog.querySelector('#report-title').textContent = 'Laporkan ' + subject;
+      reportDialog.returnValue = '';
+      reportDialog.showModal();
+    }
+    reportDialog.addEventListener('close', () => {
+      if (reportDialog.returnValue === 'report') showToast('Simulasi laporan selesai.');
+      reportSource?.focus();
+    });
+
+    function openReply(comment) {
+      const root = comment.closest('[data-root]');
+      let form = root.querySelector('[data-subreply-form]');
+      if (!form) {
+        form = document.querySelector('#subreply-template').content.firstElementChild.cloneNode(true);
+        root.querySelector('[data-children]').after(form);
+      }
+      // Replies stop at the second level: answering a reply tags its author instead of nesting.
+      const mention = comment === root ? '' : comment.dataset.author;
+      form.dataset.mention = mention;
+      form.querySelector('[data-tag-row]').hidden = !mention;
+      form.querySelector('[data-tag-name]').textContent = mention ? '@' + mention : '';
+      const field = form.querySelector('textarea');
+      field.setAttribute('aria-label', 'Balas komentar ' + comment.dataset.author);
+      field.focus();
+    }
+    function newComment(message, mention, isRoot) {
+      const item = document.querySelector('#comment-template').content.firstElementChild.cloneNode(true);
+      const text = item.querySelector('[data-text]');
+      if (mention) {
+        const chip = document.createElement('span');
+        chip.className = 'mention';
+        chip.textContent = '@' + mention;
+        text.append(chip);
+      }
+      text.append(message);
+      if (!isRoot) {
+        item.removeAttribute('data-root');
+        item.querySelector('[data-children]').remove();
+        item.querySelector('.avatar').classList.replace('size-9', 'size-7');
+      }
+      return item;
+    }
+
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      const post = button?.closest('[data-post]');
+      if (!post) return;
+      if (button.hasAttribute('data-like')) {
+        const count = post.querySelector('[data-like-count]');
+        count.textContent = Number(count.textContent) + (toggle(button) ? 1 : -1);
+      } else if (button.hasAttribute('data-save')) {
+        const subject = post.hasAttribute('data-article') ? 'Artikel' : 'Diskusi';
+        showToast(toggle(button) ? subject + ' ditandai tersimpan selama pratinjau.' : 'Tanda simpan dihapus.');
+      } else if (button.hasAttribute('data-replies')) {
+        const thread = post.querySelector('[data-thread]');
+        if (!post.hasAttribute('data-open-thread')) {
+          thread.hidden = !thread.hidden;
+          button.setAttribute('aria-expanded', !thread.hidden);
+        }
+        if (!thread.hidden) thread.querySelector('[data-reply-form] textarea').focus({ preventScroll: post.parentElement === feed });
+      } else if (button.hasAttribute('data-older')) {
+        post.querySelectorAll('[data-old]').forEach((item) => { item.hidden = false; });
+        button.remove();
+        post.querySelector('[data-reply-form] textarea').focus({ preventScroll: true });
+      } else if (button.hasAttribute('data-comment-like')) {
+        const total = Number(button.dataset.count) + (toggle(button) ? 1 : -1);
+        button.dataset.count = total;
+        button.querySelector('[data-n]').textContent = total || '';
+      } else if (button.hasAttribute('data-comment-reply')) {
+        openReply(button.closest('[data-comment]'));
+      } else if (button.hasAttribute('data-tag-remove')) {
+        const form = button.closest('form');
+        form.dataset.mention = '';
+        form.querySelector('[data-tag-row]').hidden = true;
+        form.querySelector('textarea').focus();
+      } else if (button.hasAttribute('data-report-post')) {
+        const menu = button.closest('details');
+        menu.open = false;
+        openReport(menu.querySelector('summary'), 'diskusi');
+      }
+    });
+
+    document.addEventListener('submit', (event) => {
+      const form = event.target;
+      const isReply = form.hasAttribute('data-subreply-form');
+      if (!isReply && !form.hasAttribute('data-reply-form')) return;
+      event.preventDefault();
+      const field = form.querySelector('textarea');
+      const error = form.querySelector('[data-reply-error]');
+      const message = field.value.trim();
+      error.hidden = Boolean(message);
+      field.setAttribute('aria-invalid', !message);
+      if (!message) { field.focus(); return; }
+      const post = form.closest('[data-post]');
+      const item = newComment(message, form.dataset.mention, !isReply);
+      if (isReply) {
+        form.closest('[data-root]').querySelector('[data-children]').append(item);
+        form.remove();
+        item.querySelector('[data-comment-reply]').focus();
+      } else {
+        post.querySelector('[data-reply-list]').append(item);
+        field.value = '';
+        field.removeAttribute('aria-invalid');
+        field.focus();
+      }
+      const count = post.querySelector('[data-reply-count]');
+      count.textContent = Number(count.textContent) + 1;
+      showToast(isReply ? 'Balasan contoh ditambahkan.' : 'Komentar contoh ditambahkan.');
+    });
+    document.addEventListener('input', (event) => {
+      const form = event.target.closest('[data-reply-form], [data-subreply-form]');
+      if (!form) return;
+      event.target.removeAttribute('aria-invalid');
+      form.querySelector('[data-reply-error]').hidden = true;
+    });
+    document.addEventListener('keydown', (event) => {
+      const form = event.target.closest?.('[data-subreply-form]');
+      if (event.key !== 'Escape' || !form) return;
+      const root = form.closest('[data-root]');
+      form.remove();
+      root.querySelector('[data-comment-reply]').focus();
+    });
+    document.querySelectorAll('[data-actions]').forEach((actions) => { actions.hidden = false; });
+
+    // The composer starts with a plain textarea and switches to the rich text editor once it loads.
+    const composer = document.querySelector('#composer');
+    let useEditor = () => {};
+    if (composer) {
+      const openComposer = document.querySelector('#open-composer');
+      const body = composer.querySelector('#post-body');
+      const failed = composer.querySelector('#composer-error');
+      let editor = {
+        isEmpty: () => !body.value.trim(),
+        getHTML: () => body.value.trim().split(/\n{2,}/).map((text) => {
+          const paragraph = document.createElement('p');
+          paragraph.className = 'whitespace-pre-wrap';
+          paragraph.textContent = text;
+          return paragraph.outerHTML;
+        }).join(''),
+        clear: () => { body.value = ''; },
+        focus: () => body.focus(),
+        setInvalid: (invalid) => body.setAttribute('aria-invalid', invalid),
+      };
+      useEditor = (next) => { editor = next; };
+      const clearError = () => { failed.hidden = true; editor.setInvalid(false); };
+      const closeComposer = () => {
+        editor.clear();
+        clearError();
+        composer.querySelector('[data-link-row]').hidden = true;
+        composer.hidden = true;
+        openComposer.setAttribute('aria-expanded', 'false');
+        openComposer.focus();
+      };
+      openComposer.addEventListener('click', () => {
+        composer.hidden = false;
+        openComposer.setAttribute('aria-expanded', 'true');
+        editor.focus();
+      });
+      composer.querySelector('#cancel-composer').addEventListener('click', closeComposer);
+      composer.addEventListener('input', clearError);
+      composer.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (editor.isEmpty()) {
+          failed.hidden = false;
+          editor.setInvalid(true);
+          editor.focus();
+          return;
+        }
+        const item = document.querySelector('#post-template').content.firstElementChild.cloneNode(true);
+        serial += 1;
+        const article = item.querySelector('article');
+        const heading = article.querySelector('.sr-only');
+        heading.id = 'new-post-' + serial;
+        article.setAttribute('aria-labelledby', heading.id);
+        article.querySelector('[data-content]').innerHTML = editor.getHTML();
+        const thread = article.querySelector('[data-thread]');
+        thread.id = 'new-thread-' + serial;
+        article.querySelector('[data-replies]').setAttribute('aria-controls', thread.id);
+        const field = thread.querySelector('textarea');
+        field.id = 'new-comment-' + serial;
+        thread.querySelector('label').htmlFor = field.id;
+        feed.prepend(item);
+        feed.dispatchEvent(new CustomEvent('post:added', { detail: item }));
+        closeComposer();
+        showToast('Diskusi contoh diposting.');
+      });
+      openComposer.disabled = false;
+    }
+  </script>
+  <script type="module">
+    // Rich text editor: Tiptap. The textarea stays in place if the library cannot be loaded.
+    const form = document.querySelector('#composer');
+    if (form) {
+      const [{ Editor }, { default: StarterKit }] = await Promise.all([
+        import('https://esm.sh/@tiptap/core@3.35.1'),
+        import('https://esm.sh/@tiptap/starter-kit@3.35.1'),
+      ]);
+      const box = form.querySelector('[data-editor]');
+      const tools = [...box.querySelectorAll('[data-cmd]')];
+      const linkRow = box.querySelector('[data-link-row]');
+      const linkInput = linkRow.querySelector('input');
+      const linkError = linkRow.querySelector('[data-link-error]');
+
+      function refresh({ editor }) {
+        box.toggleAttribute('data-empty', editor.isEmpty);
+        tools.forEach((tool) => tool.setAttribute('aria-pressed', editor.isActive(tool.dataset.cmd)));
+      }
+      const editor = new Editor({
+        element: box.querySelector('[data-editor-body]'),
+        extensions: [StarterKit.configure({
+          heading: false, code: false, codeBlock: false, horizontalRule: false, strike: false, underline: false,
+          link: { openOnClick: false, defaultProtocol: 'https' },
+        })],
+        editorProps: { attributes: { class: 'rich', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Isi diskusi', 'aria-describedby': 'composer-error composer-note' } },
+        onTransaction: refresh,
+        onUpdate: () => {
+          form.querySelector('#composer-error').hidden = true;
+          box.removeAttribute('aria-invalid');
+        },
+      });
+
+      const commands = { bold: 'toggleBold', italic: 'toggleItalic', bulletList: 'toggleBulletList', orderedList: 'toggleOrderedList', blockquote: 'toggleBlockquote' };
+      tools.forEach((tool) => tool.addEventListener('click', () => {
+        const name = tool.dataset.cmd;
+        if (name !== 'link') { editor.chain().focus()[commands[name]]().run(); return; }
+        if (editor.isActive('link')) { editor.chain().focus().extendMarkRange('link').unsetLink().run(); return; }
+        linkRow.hidden = !linkRow.hidden;
+        linkError.hidden = true;
+        linkInput.value = '';
+        if (!linkRow.hidden) linkInput.focus();
+      }));
+      function applyLink() {
+        const typed = linkInput.value.trim();
+        const url = URL.parse(/^[a-z][a-z0-9+.-]*:/i.test(typed) ? typed : 'https://' + typed);
+        const valid = Boolean(url) && ['http:', 'https:'].includes(url.protocol) && url.hostname.includes('.');
+        linkError.hidden = valid;
+        if (!valid) { linkInput.focus(); return; }
+        const href = url.href;
+        if (editor.state.selection.empty) {
+          editor.chain().focus().insertContent({ type: 'text', text: typed, marks: [{ type: 'link', attrs: { href } }] }).run();
+        } else {
+          editor.chain().focus().setLink({ href }).run();
+        }
+        linkRow.hidden = true;
+      }
+      linkRow.querySelector('[data-link-apply]').addEventListener('click', applyLink);
+      linkInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') { event.preventDefault(); applyLink(); }
+        if (event.key === 'Escape') { linkRow.hidden = true; editor.commands.focus(); }
+      });
+      linkInput.addEventListener('input', (event) => { event.stopPropagation(); linkError.hidden = true; });
+
+      useEditor({
+        isEmpty: () => !editor.getText().trim(),
+        // Tiptap keeps an empty paragraph after a list or quote; drop it from the post.
+        getHTML: () => editor.getHTML().replace(/(<p><\/p>)+$/, ''),
+        clear: () => editor.commands.clearContent(true),
+        focus: () => editor.commands.focus(),
+        setInvalid: (invalid) => box.setAttribute('aria-invalid', invalid),
+      });
+      box.hidden = false;
+      form.querySelector('[data-editor-fallback]').hidden = true;
+    }
+  </script>
+</body>
+</html>

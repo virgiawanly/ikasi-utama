@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Bagikan lowongan | IKASI Universitas Widyatama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <style>
+    /* One hover transition, and the brand surface of the header and navigation. */
+    a, button, summary, input, select, textarea, tr {
+      transition-property: color, background-color, border-color, box-shadow, opacity;
+      transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+    /* The main hall of the campus decorates the right side of the brand surface. Where a
+       navigation bar follows the header, one building runs across both. The drawing is
+       2720x860, so half its width is 1.58 times its height and each wing 0.72 times. */
+    .app-header, .app-nav {
+      --hall-height: 80px; --hall-x: calc(100% - 232px + var(--hall-height) * 1.58); --hall-y: 100%;
+      background-color: light-dark(#26166c, #222327);
+      /* The first layer repeats the surface color at half strength, so the building
+         stays faint behind the controls. */
+      background-image: linear-gradient(90deg, light-dark(rgb(37 21 107 / 0.5), rgb(34 35 39 / 0.5)), light-dark(rgb(38 55 112 / 0.5), rgb(34 35 39 / 0.5))), url("../../assets/patterns/mainhall.svg"), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      background-repeat: no-repeat;
+      /* Paint under the divider too, so the translucent line tints what is behind it
+         instead of showing the flat violet base. */
+      background-origin: border-box;
+      background-size: 100% 100%, auto var(--hall-height), 100% 100%;
+      background-position: 0 0, var(--hall-x) var(--hall-y), 0 0;
+      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    }
+    @media (max-width: 767px) {
+      .app-header { --hall-height: 60px; --hall-x: calc(100% + var(--hall-height) * 0.36); }
+    }
+    @media (min-width: 1024px) {
+      .app-header:has(+ .app-nav), .app-nav { --hall-height: 132px; }
+      .app-header:has(+ .app-nav) { --hall-y: calc(100% + 57px); }
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script>
+    const requestedTheme = new URLSearchParams(location.search).get('tema');
+    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="terang"] { color-scheme: light; }
+    :root[data-theme="gelap"] { color-scheme: dark; }
+  </style>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-heading: "Instrument Sans", var(--font-sans);
+      --color-brand-primary: #26166c;
+      --color-brand-secondary: #df731a;
+      --color-brand-gold: #cba661;
+      --color-header: #26166c;
+      --color-header-muted: #d3cdef;
+      --color-background: light-dark(#f4f4f7, #18191c);
+      --color-foreground: light-dark(#1b1a22, #ededf0);
+      --color-body: light-dark(#4a4855, #c2c3ca);
+      --color-card: light-dark(#ffffff, #222327);
+      --color-card-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-popover: light-dark(#ffffff, #2a2b30);
+      --color-popover-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-primary: light-dark(#26166c, #4b38ad);
+      --color-primary-foreground: #ffffff;
+      --color-brand-text: light-dark(#26166c, #aea4e6);
+      --color-brand-text-hover: light-dark(#5a43c4, #d0caf5);
+      --color-secondary: light-dark(#edebf7, #2e2c42);
+      --color-secondary-foreground: light-dark(#26166c, #d3cdf3);
+      --color-muted: light-dark(#f1f1f5, #2c2d32);
+      --color-muted-foreground: light-dark(#696775, #a0a1aa);
+      --color-accent: light-dark(#fbefe3, #392919);
+      --color-accent-foreground: light-dark(#8a4310, #f5bd88);
+      --color-border: light-dark(#e9e8ee, #313238);
+      --color-input: light-dark(#d6d4de, #45464e);
+      --color-ring: light-dark(#5b43b5, #8f82d9);
+      --color-destructive: light-dark(#b42318, #ffb4a9);
+      --color-destructive-foreground: light-dark(#ffffff, #42120d);
+      --color-success: light-dark(#166534, #9fddb0);
+      --color-success-surface: light-dark(#e9f7ed, #203229);
+      --color-warning: light-dark(#92400e, #ffd093);
+      --color-warning-surface: light-dark(#fdf3df, #392b1d);
+      --color-info: light-dark(#1d4ed8, #b7cbff);
+      --color-info-surface: light-dark(#e8f0fe, #212b47);
+      --color-danger-surface: light-dark(#fdecec, #412723);
+      --color-scrim: light-dark(#242424, #000000);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+    @layer base {
+      body { @apply bg-background font-sans text-[15px] leading-[23px] text-body; }
+      h1, h2, h3, h4 { @apply font-heading text-foreground; }
+      strong { color: var(--color-foreground); }
+      a[href], button:enabled, select:enabled, summary, label[for] { cursor: pointer; }
+      a[href]:active, button:enabled:active, summary:active { opacity: 0.7; }
+      a[href]:has(> img):hover { opacity: 0.85; }
+      button:disabled { cursor: not-allowed; }
+      :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+      [hidden] { display: none !important; }
+      [id] { scroll-margin-top: 5rem; }
+      summary { list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      }
+    }
+    @layer components {
+      .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
+      .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
+      .app-header { @apply relative z-40 bg-header text-white; }
+      .app-nav { @apply sticky top-0 z-30 border-t border-white/12 bg-header text-white; }
+      .app-header :focus-visible, .app-nav :focus-visible { outline-color: #fff; }
+      .app-header .menu-panel :focus-visible, .app-nav .menu-panel :focus-visible { outline-color: var(--color-ring); }
+      .masthead { @apply flex h-16 items-center gap-2 lg:h-22; }
+      .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
+      .brand img { @apply h-auto w-28 lg:w-40; }
+      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block lg:text-[15px] lg:leading-5; }
+      .top-link { @apply flex h-14 items-center gap-2 px-3.5 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
+      .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
+      .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .top-link:focus-visible { outline-offset: -4px; }
+      .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
+      .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
+      .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
+      .header-search { @apply h-11 w-64 rounded-md border border-white/20 bg-white/10 pr-3 pl-9 text-sm placeholder:text-header-muted hover:border-white/40 lg:w-80; }
+      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
+      .menu { @apply relative; }
+      .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
+      .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
+      .bottom-link { @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 font-medium text-muted-foreground hover:bg-muted active:bg-border; }
+      .bottom-link[aria-current] { @apply font-semibold text-brand-text; box-shadow: inset 0 3px 0 var(--color-brand-secondary); }
+      .icon { @apply inline-grid size-5 shrink-0 place-items-center text-[20px] leading-none; }
+      .icon-inline { @apply size-4 text-base; }
+      .icon-state > .ph-fill { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
+      .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
+      .row { @apply px-4 py-4 md:px-5; }
+      .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
+      .item-title { @apply text-base leading-6 font-semibold; }
+      .meta { @apply text-[13px] leading-5 text-muted-foreground; }
+      .text-link { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .title-link { @apply hover:text-brand-text-hover; }
+      .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-sm leading-5 font-semibold; }
+      .button-primary { @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80; }
+      .button-outline { @apply border border-input bg-card text-foreground hover:bg-muted active:bg-border; }
+      .button-quiet { @apply text-foreground hover:bg-muted active:bg-border; }
+      .label { @apply mb-1.5 block text-[13px] leading-5 font-semibold text-foreground; }
+      .field { @apply min-h-11 w-full rounded-md border border-input bg-card px-3 py-2 text-sm leading-5 text-foreground; }
+      .field::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+      .field:enabled:hover { border-color: var(--color-muted-foreground); }
+      .field:focus { border-color: var(--color-brand-text); outline: 2px solid var(--color-ring); outline-offset: 0; }
+      .field[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .field:disabled { color: var(--color-muted-foreground); }
+      .search-field, .select-field { @apply relative; }
+      .search-field > .icon, .select-field > .icon { @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground; }
+      .search-field > .field { @apply pl-9; }
+      .search-field > .icon { @apply left-3; }
+      .select-field > .field { @apply appearance-none pr-9; }
+      .select-field > .icon { @apply right-3; }
+      .avatar { @apply inline-grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground; }
+      .status { @apply inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs leading-5 font-semibold; }
+      .post-icon { @apply grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border; }
+      .post-action { @apply inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-pressed:text-brand-text aria-expanded:text-brand-text; }
+      .reply-bubble { @apply min-w-0 flex-1 rounded-md bg-muted px-3 py-2 text-sm leading-[21px]; }
+      .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
+      .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
+      .panel-title { @apply text-base leading-6 font-semibold; }
+      .tag { @apply inline-flex items-center gap-1 rounded-sm border border-border bg-muted px-2 py-0.5 text-xs leading-5 font-semibold text-foreground; }
+      .tab { @apply inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-selected:text-brand-text aria-pressed:text-brand-text; }
+      .tab[aria-selected="true"], .tab[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .tab:focus-visible { outline-offset: -4px; }
+      .rich { @apply wrap-anywhere; }
+      .rich > * + * { margin-top: 0.75rem; }
+      .rich ul { @apply list-disc pl-5; }
+      .rich ol { @apply list-decimal pl-5; }
+      .rich blockquote { @apply border-l-2 border-input pl-3 text-muted-foreground; }
+      .rich a { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .editor { @apply rounded-md border border-input bg-card; }
+      .editor:focus-within { border-color: var(--color-brand-text); outline: 2px solid var(--color-ring); }
+      .editor[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .editor-tool { @apply grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-pressed:bg-secondary aria-pressed:text-secondary-foreground; }
+      .editor .ProseMirror { @apply min-h-28 px-3 py-2 text-foreground; outline: none; }
+      .editor[data-empty] .ProseMirror > p:first-child::before { content: "Tanggung jawab, kualifikasi, dan durasi bila ada"; float: left; height: 0; pointer-events: none; color: var(--color-muted-foreground); }
+      .org-logo { @apply size-16 shrink-0 rounded-md border border-border bg-white object-contain; }
+      .logo-empty { @apply grid size-16 shrink-0 place-items-center rounded-md border border-dashed border-input bg-muted text-muted-foreground; }
+      .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
+      .dialog { @apply m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55; }
+      input[type="radio"], input[type="checkbox"] { accent-color: var(--color-primary); }
+      .menu-item[aria-current] { @apply bg-secondary font-semibold text-secondary-foreground; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="app-header max-lg:sticky max-lg:top-0">
+    <div class="wrap masthead">
+      <a class="brand" href="../dashboard.html">
+        <img src="../../assets/widyatama-logo-white.png" width="1810" height="552" alt="IKASI Universitas Widyatama">
+        <span class="brand-context">Alumni<br>Sistem Informasi</span>
+      </a>
+      <div class="ml-auto flex items-center gap-1">
+        <form action="../alumni/index.html" method="get" role="search" aria-label="Cari alumni" data-keep-theme class="relative mr-2 hidden md:block">
+          <i class="ph ph-magnifying-glass icon icon-inline pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-header-muted" aria-hidden="true"></i>
+          <input type="search" name="q" aria-label="Cari alumni" placeholder="Cari alumni" class="header-search">
+        </form>
+        <a class="icon-button max-sm:hidden md:hidden" href="../alumni/index.html" aria-label="Cari alumni"><i class="ph ph-magnifying-glass icon" aria-hidden="true"></i></a>
+        <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
+          <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
+        </button>
+        <a class="icon-button relative" href="../messages/index.html" aria-label="Pesan, 2 belum dibaca" title="Pesan"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chats"></i><i class="ph-fill ph-chats"></i></span><span class="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] leading-none font-bold text-brand-primary" aria-hidden="true">2</span></a>
+        <details class="menu">
+          <summary class="icon-button relative" aria-label="Notifikasi, 3 belum dibaca" title="Notifikasi"><i class="ph ph-bell icon" aria-hidden="true"></i><span class="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] leading-none font-bold text-brand-primary" aria-hidden="true" data-notif-count>3</span></summary>
+          <div class="menu-panel w-72" data-notif-panel><p class="px-3 py-2 text-sm font-semibold text-foreground">Notifikasi</p><a class="menu-item py-2" href="../mentorship/manage.html"><span><span class="block leading-5">Dimas Kertapati mengajukan mentoring</span><span class="meta block font-normal">2 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="../communities/manage.html"><span><span class="block leading-5">Ada permintaan bergabung di Data dan Analitik</span><span class="meta block font-normal">1 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="../events/proposal-detail.html?status=perbaikan"><span><span class="block leading-5">Pengajuan kegiatan Anda perlu diperbaiki</span><span class="meta block font-normal">30 November · Belum dibaca</span></span></a><a class="menu-item justify-center border-t border-border text-link" href="../notifications.html">Lihat semua notifikasi</a></div>
+        </details>
+        <details class="menu">
+          <summary class="icon-button" aria-label="Menu akun Aditya Lazuardi"><span class="avatar size-9 bg-white text-xs text-brand-primary" aria-hidden="true">AL</span></summary>
+          <div class="menu-panel">
+            <p class="px-3 py-2 text-sm font-semibold text-foreground">Aditya Lazuardi<span class="meta block font-normal">Alumni terverifikasi</span></p>
+            <a class="menu-item border-t border-border" href="../profile/index.html">Profil saya</a>
+            <a class="menu-item" href="../settings/account.html">Pengaturan</a>
+            <a class="menu-item" href="../../public/home.html">Beranda publik</a>
+            <a class="menu-item" href="../../auth/login.html">Keluar</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <nav aria-label="Navigasi anggota" class="app-nav hidden lg:block">
+    <div class="wrap">
+      <div class="-ml-3.5 flex">
+        <a class="top-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
+        <a class="top-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span>Alumni</a>
+        <a class="top-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span>Karier</a>
+        <a class="top-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span>Komunitas</a>
+        <a class="top-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span>Kegiatan</a>
+        <details class="menu">
+          <summary class="top-link"><i class="ph ph-squares-four icon" aria-hidden="true"></i>Lainnya <i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i></summary>
+          <div class="menu-panel right-auto left-0">
+            <a class="menu-item" href="../mentorship/index.html"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</a>
+            <a class="menu-item" href="../news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita</a>
+            <a class="menu-item" href="../saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap py-4 md:py-6" tabindex="-1">
+    <div class="mx-auto max-w-[720px]">
+      <a href="index.html" class="inline-flex min-h-11 items-center gap-2 text-sm text-link"><i class="ph ph-arrow-left icon icon-inline" aria-hidden="true"></i> Semua lowongan</a>
+      <h1 class="page-title mt-2" id="form-title">Bagikan lowongan</h1>
+      <p class="mt-1 text-sm">Bagikan peluang kerja atau magang. Lamaran dikirim lewat situs yang Anda cantumkan, bukan lewat IKASI.</p>
+
+      <div id="correction" class="mt-4 rounded-md bg-warning-surface px-4 py-3 text-sm text-warning" hidden>
+        <p class="font-semibold">Perbaikan diperlukan</p>
+        <p>Cantumkan durasi magang dan tautan lamaran yang bisa dibuka.</p>
+      </div>
+
+      <form id="job-form" class="panel mt-4" novalidate>
+        <fieldset disabled class="row space-y-4">
+          <div>
+            <label class="label" for="title">Posisi <span class="font-normal text-muted-foreground">(wajib)</span></label>
+            <input class="field" id="title" maxlength="80" required aria-describedby="title-error">
+            <p id="title-error" class="mt-1 text-sm text-destructive" hidden>Isi nama posisi.</p>
+          </div>
+          <div>
+            <label class="label" for="org">Organisasi atau perusahaan <span class="font-normal text-muted-foreground">(wajib)</span></label>
+            <input class="field" id="org" maxlength="80" required autocomplete="organization" aria-describedby="org-error">
+            <p id="org-error" class="mt-1 text-sm text-destructive" hidden>Isi nama organisasi.</p>
+          </div>
+          <div>
+            <p class="label" id="logo-label">Logo perusahaan <span class="font-normal text-muted-foreground">(opsional)</span></p>
+            <div class="flex items-center gap-3">
+              <img id="logo-preview" class="org-logo" width="64" height="64" alt="Pratinjau logo" hidden>
+              <span id="logo-empty" class="logo-empty" aria-hidden="true"><i class="ph ph-image icon"></i></span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="button button-outline" id="logo-pick" aria-describedby="logo-label logo-help logo-error"><i class="ph ph-upload-simple icon icon-inline" aria-hidden="true"></i><span id="logo-pick-text">Pilih gambar</span></button>
+                  <button type="button" class="button button-quiet" id="logo-remove" hidden>Hapus logo</button>
+                </div>
+              </div>
+              <input id="logo" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            </div>
+            <p id="logo-help" class="meta mt-1.5">PNG, JPG, atau WebP, paling besar 1 MB. Gambar persegi paling pas. Tanpa logo, inisial organisasi yang tampil.</p>
+            <p id="logo-error" class="mt-1 text-sm text-destructive" role="alert" hidden></p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="label" for="kind">Jenis pekerjaan <span class="font-normal text-muted-foreground">(wajib)</span></label>
+              <div class="select-field">
+                <select class="field" id="kind" required aria-describedby="kind-error"><option value="">Pilih jenis</option><option value="full">Penuh waktu</option><option value="part">Paruh waktu</option><option value="contract">Kontrak</option><option value="intern">Magang</option></select>
+                <i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i>
+              </div>
+              <p id="kind-error" class="mt-1 text-sm text-destructive" hidden>Pilih jenis pekerjaan.</p>
+            </div>
+            <div>
+              <label class="label" for="mode">Cara kerja <span class="font-normal text-muted-foreground">(wajib)</span></label>
+              <div class="select-field">
+                <select class="field" id="mode" required aria-describedby="mode-error"><option value="">Pilih cara kerja</option><option value="onsite">Di kantor</option><option value="hybrid">Hibrida</option><option value="remote">Jarak jauh</option></select>
+                <i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i>
+              </div>
+              <p id="mode-error" class="mt-1 text-sm text-destructive" hidden>Pilih cara kerja.</p>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="city">Kota <span class="font-normal text-muted-foreground" id="city-hint">(wajib)</span></label>
+            <input class="field" id="city" maxlength="60" required aria-describedby="city-error">
+            <p id="city-error" class="mt-1 text-sm text-destructive" hidden>Isi kota tempat kerja.</p>
+          </div>
+          <div>
+            <div data-editor-fallback>
+              <label class="label" for="description">Deskripsi <span class="font-normal text-muted-foreground">(wajib)</span></label>
+              <textarea class="field min-h-36 resize-y" id="description" rows="6" maxlength="2000" required aria-describedby="description-help description-error"></textarea>
+            </div>
+            <div data-editor-wrap hidden>
+              <p class="label" id="description-label">Deskripsi <span class="font-normal text-muted-foreground">(wajib)</span></p>
+              <div class="editor" data-editor data-empty>
+                <div class="flex flex-wrap gap-0.5 border-b border-border p-1" role="toolbar" aria-label="Format teks"><button type="button" class="editor-tool" data-cmd="bold" aria-label="Tebal" title="Tebal" aria-pressed="false"><i class="ph ph-text-b icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="italic" aria-label="Miring" title="Miring" aria-pressed="false"><i class="ph ph-text-italic icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="bulletList" aria-label="Daftar berpoin" title="Daftar berpoin" aria-pressed="false"><i class="ph ph-list-bullets icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="orderedList" aria-label="Daftar bernomor" title="Daftar bernomor" aria-pressed="false"><i class="ph ph-list-numbers icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="blockquote" aria-label="Kutipan" title="Kutipan" aria-pressed="false"><i class="ph ph-quotes icon" aria-hidden="true"></i></button><button type="button" class="editor-tool" data-cmd="link" aria-label="Tautan" title="Tautan" aria-pressed="false"><i class="ph ph-link icon" aria-hidden="true"></i></button></div>
+              <div class="border-b border-border p-2" data-link-row hidden>
+                <label class="sr-only" for="link-url">Alamat tautan</label>
+                <div class="flex gap-2"><input class="field" id="link-url" type="url" placeholder="https://example.com"><button type="button" class="button button-outline" data-link-apply>Pasang</button></div>
+                <p class="mt-1 text-sm text-destructive" role="alert" data-link-error hidden>Masukkan alamat web yang valid.</p>
+              </div>
+                <div data-editor-body></div>
+              </div>
+            </div>
+            <p id="description-help" class="meta mt-1">Tulis tanggung jawab, kualifikasi, dan durasi bila kontrak atau magang. Paling banyak 2000 karakter.</p>
+            <p id="description-error" class="mt-1 text-sm text-destructive" hidden>Jelaskan pekerjaannya.</p>
+          </div>
+          <div>
+            <label class="label" for="url">Tautan lamaran <span class="font-normal text-muted-foreground">(wajib)</span></label>
+            <input class="field" id="url" type="url" inputmode="url" maxlength="300" placeholder="https://" required aria-describedby="url-help url-error">
+            <p id="url-help" class="meta mt-1 wrap-anywhere">Halaman resmi tempat pelamar mengirim lamaran.</p>
+            <p id="url-error" class="mt-1 text-sm text-destructive" hidden>Masukkan tautan lengkap yang diawali https:// atau http://.</p>
+          </div>
+          <div class="sm:w-64">
+            <label class="label" for="closes">Berlaku sampai <span class="font-normal text-muted-foreground">(wajib)</span></label>
+            <input class="field" id="closes" type="date" min="2026-12-05" required aria-describedby="closes-error">
+            <p id="closes-error" class="mt-1 text-sm text-destructive" hidden>Pilih tanggal setelah 4 Desember 2026.</p>
+          </div>
+          <div class="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
+            <a class="button button-quiet" href="index.html">Batal</a>
+            <button type="submit" class="button button-primary" id="submit">Kirim lowongan</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <section id="sent" class="panel row mt-4 py-8 text-center" tabindex="-1" aria-labelledby="sent-title" hidden>
+        <img src="../../assets/illustrations/submitted.svg" width="400" height="260" alt="" class="mx-auto mb-3 h-auto w-full max-w-56">
+        <span class="status bg-warning-surface text-warning"><i class="ph ph-clock" aria-hidden="true"></i> Menunggu peninjauan</span>
+        <h2 class="item-title mt-2" id="sent-title">Lowongan contoh dikirim</h2>
+        <p class="mt-1">Tidak ada data yang benar-benar dikirim. Pada produk nanti, lowongan tampil setelah ditinjau.</p>
+        <div class="mt-4 flex flex-wrap justify-center gap-2"><a class="button button-primary" href="index.html?tab=saya">Lihat lowongan saya</a><a class="button button-outline" href="index.html">Kembali ke daftar</a></div>
+      </section>
+
+      <p class="proto-note mt-4">Catatan prototipe: kebijakan peninjauan lowongan, termasuk apakah perubahan pada lowongan tayang ditinjau ulang, belum diputuskan.</p>
+    </div>
+  </main>
+
+  <footer class="wrap pb-20 lg:pb-4">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 border-t border-border">
+      <p class="meta py-3">Prototipe dengan nama dan data fiktif. Tidak ada data yang dikirim.</p>
+      <a class="inline-flex min-h-11 items-center text-sm text-link" href="../../index.html">Galeri prototipe</a>
+    </div>
+  </footer>
+
+  <nav aria-label="Navigasi bawah anggota" class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <a class="bottom-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
+    <a class="bottom-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span>Alumni</a>
+    <a class="bottom-link" href="index.html" aria-current="location"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span>Karier</a>
+    <a class="bottom-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span>Komunitas</a>
+    <button type="button" class="bottom-link" data-open-sheet="more-sheet" aria-haspopup="dialog"><i class="ph ph-dots-three icon" aria-hidden="true"></i>Lainnya</button>
+  </nav>
+
+  <dialog id="more-sheet" aria-labelledby="more-title" class="m-0 mt-auto w-full max-w-none rounded-t-lg border-t border-border bg-popover p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-popover-foreground backdrop:bg-scrim/55">
+    <form method="dialog" class="flex items-center justify-between pl-3">
+      <h2 id="more-title" class="item-title">Menu lainnya</h2>
+      <button class="button button-quiet">Tutup</button>
+    </form>
+    <a class="menu-item" href="../events/index.html"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i> Kegiatan</a>
+    <a class="menu-item" href="../mentorship/index.html"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</a>
+    <a class="menu-item" href="../news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita</a>
+    <a class="menu-item" href="../saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
+    <a class="menu-item border-t border-border" href="../../public/home.html"><i class="ph ph-globe icon" aria-hidden="true"></i> Beranda publik</a>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const themeRoot = document.documentElement;
+    const themeButton = document.querySelector('#theme-toggle');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const darkIsActive = () => themeRoot.dataset.theme ? themeRoot.dataset.theme === 'gelap' : systemTheme.matches;
+    const updateThemeButton = () => themeButton.setAttribute('aria-pressed', String(darkIsActive()));
+    function applyThemeToLinks() {
+      const theme = themeRoot.dataset.theme;
+      if (!theme) return;
+      for (const link of document.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href');
+        const path = href.split(/[?#]/, 1)[0];
+        if (!path.endsWith('.html') || path.startsWith('/') || path.includes(':')) continue;
+        const destination = new URL(href, location.href);
+        destination.searchParams.set('tema', theme);
+        link.setAttribute('href', path + destination.search + destination.hash);
+      }
+    }
+    themeButton.addEventListener('click', () => {
+      themeRoot.dataset.theme = darkIsActive() ? 'terang' : 'gelap';
+      const current = new URL(location.href);
+      current.searchParams.set('tema', themeRoot.dataset.theme);
+      try { history.replaceState(history.state, '', current); } catch { /* file previews keep the theme in links */ }
+      updateThemeButton();
+      applyThemeToLinks();
+    });
+    systemTheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    applyThemeToLinks();
+    themeButton.hidden = false;
+    document.querySelector('form[data-keep-theme]').addEventListener('formdata', (event) => {
+      if (themeRoot.dataset.theme) event.formData.set('tema', themeRoot.dataset.theme);
+    });
+
+    // TODO: give every data-planned control a real destination once its page exists.
+    const toast = document.querySelector('#toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    }
+    document.addEventListener('click', (event) => {
+      const planned = event.target.closest('[data-planned]');
+      if (planned) {
+        document.querySelectorAll('details.menu[open]').forEach((menu) => { menu.open = false; });
+        planned.closest('dialog')?.close();
+        showToast(planned.dataset.planned + ' belum tersedia di prototipe ini.');
+      }
+    });
+    document.querySelectorAll('[data-open-sheet]').forEach((trigger) => {
+      const sheet = document.getElementById(trigger.dataset.openSheet);
+      trigger.addEventListener('click', () => sheet.showModal());
+      sheet.addEventListener('click', (event) => { if (event.target === sheet) sheet.close(); });
+    });
+    document.addEventListener('pointerdown', (event) => {
+      document.querySelectorAll('details.menu[open]').forEach((menu) => { if (!menu.contains(event.target)) menu.open = false; });
+    });
+    document.addEventListener('keydown', (event) => {
+      const menu = document.querySelector('details.menu[open]');
+      if (event.key !== 'Escape' || !menu) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  </script>
+  <script>
+    const form = document.querySelector('#job-form');
+    const fields = ['title', 'org', 'kind', 'mode', 'city', 'description', 'url', 'closes'].map((id) => document.getElementById(id));
+    const mode = document.querySelector('#mode');
+    const city = document.querySelector('#city');
+    const url = document.querySelector('#url');
+    const params = new URLSearchParams(location.search);
+    const today = '2026-12-04'; // fixed so the sample dates stay meaningful
+
+    const samples = {
+      ubah: {
+        heading: 'Ubah lowongan', submit: 'Simpan perubahan',
+        html: '<p>Membantu pengguna internal saat aplikasi operasional bermasalah, mencatat laporan, dan meneruskannya ke tim pengembang.</p><p><strong>Kualifikasi</strong></p><ul><li><p>Sabar menjelaskan</p></li><li><p>Teliti mencatat</p></li></ul>',
+        values: { title: 'Staf Dukungan Aplikasi', org: 'Sagara Layanan Informatika', kind: 'full', mode: 'onsite', city: 'Bandung', description: 'Membantu pengguna internal saat aplikasi operasional bermasalah, mencatat laporan, dan meneruskannya ke tim pengembang.', url: 'https://example.com/karier/dukungan-aplikasi', closes: '2026-12-18' },
+      },
+      perbaiki: {
+        heading: 'Perbaiki lowongan', submit: 'Kirim ulang',
+        values: { title: 'Magang Dokumentasi Sistem', org: 'Sagara Layanan Informatika', kind: 'intern', mode: 'hybrid', city: 'Bandung', description: 'Membantu merapikan dokumentasi alur sistem dan panduan pengguna.', url: 'https://example.com/karier/halaman-lama', closes: '2026-12-28' },
+      },
+    };
+    const logo = document.querySelector('#logo');
+    const logoPreview = document.querySelector('#logo-preview');
+    const logoError = document.querySelector('#logo-error');
+    let logoUrl = '';
+    function showLogo(source) {
+      if (logoUrl && logoUrl !== source) URL.revokeObjectURL(logoUrl);
+      logoUrl = source.startsWith('blob:') ? source : '';
+      if (source) logoPreview.src = source; else logoPreview.removeAttribute('src');
+      logoPreview.hidden = !source;
+      document.querySelector('#logo-empty').hidden = Boolean(source);
+      document.querySelector('#logo-remove').hidden = !source;
+      document.querySelector('#logo-pick-text').textContent = source ? 'Ganti gambar' : 'Pilih gambar';
+    }
+    function rejectLogo(message) {
+      logoError.textContent = message;
+      logoError.hidden = false;
+    }
+    document.querySelector('#logo-pick').addEventListener('click', () => logo.click());
+    document.querySelector('#logo-remove').addEventListener('click', () => {
+      showLogo('');
+      logoError.hidden = true;
+      document.querySelector('#logo-pick').focus();
+    });
+    // client checks are for feedback only; the server must validate the uploaded file again
+    logo.addEventListener('change', async () => {
+      const file = logo.files[0];
+      logo.value = '';
+      if (!file) return;
+      logoError.hidden = true;
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) { rejectLogo('Gunakan berkas PNG, JPG, atau WebP.'); return; }
+      if (file.size > 1024 * 1024) { rejectLogo('Ukuran berkas melebihi 1 MB.'); return; }
+      const source = URL.createObjectURL(file);
+      const probe = new Image();
+      probe.src = source;
+      try {
+        await probe.decode();
+      } catch {
+        URL.revokeObjectURL(source);
+        rejectLogo('Berkas ini tidak bisa dibaca sebagai gambar.');
+        return;
+      }
+      showLogo(source);
+    });
+
+    // the description is a plain textarea until the rich text editor has loaded
+    const textarea = document.querySelector('#description');
+    let editorApi = {
+      isEmpty: () => !textarea.value.trim(),
+      length: () => textarea.value.length,
+      focus: () => textarea.focus(),
+      setInvalid: (invalid) => textarea.setAttribute('aria-invalid', invalid),
+      isInvalid: () => textarea.getAttribute('aria-invalid') === 'true',
+    };
+    function useEditor(api) { editorApi = api; }
+
+    const sample = samples[params.has('ubah') ? 'ubah' : params.has('perbaiki') ? 'perbaiki' : ''];
+    if (sample) {
+      document.querySelector('#form-title').textContent = sample.heading;
+      document.title = sample.heading + ' | IKASI Universitas Widyatama';
+      document.querySelector('#submit').textContent = sample.submit;
+      document.querySelector('#correction').hidden = !params.has('perbaiki');
+      for (const [id, value] of Object.entries(sample.values)) document.getElementById(id).value = value;
+      showLogo('../../assets/companies/sagara.svg');
+    }
+
+    // returns the destination host only for a complete web address without embedded credentials
+    function destination(value) {
+      try {
+        const link = new URL(value.trim());
+        const web = link.protocol === 'https:' || link.protocol === 'http:';
+        return web && link.hostname.includes('.') && !link.username && !link.password ? link.hostname : '';
+      } catch {
+        return '';
+      }
+    }
+    function syncCity() {
+      const remote = mode.value === 'remote';
+      city.required = !remote;
+      document.querySelector('#city-hint').textContent = remote ? '(opsional)' : '(wajib)';
+      if (remote && city.getAttribute('aria-invalid') === 'true') check(city);
+    }
+    function syncDestination() {
+      const host = destination(url.value);
+      document.querySelector('#url-help').textContent = host ? 'Pelamar akan diarahkan ke ' + host + '.' : 'Halaman resmi tempat pelamar mengirim lamaran.';
+    }
+    function checkDescription() {
+      const message = editorApi.isEmpty() ? 'Jelaskan pekerjaannya.' : editorApi.length() > 2000 ? 'Deskripsi paling banyak 2000 karakter.' : '';
+      const error = document.querySelector('#description-error');
+      if (message) error.textContent = message;
+      error.hidden = !message;
+      editorApi.setInvalid(Boolean(message));
+      return !message;
+    }
+    function check(field) {
+      if (field === textarea) return checkDescription();
+      const value = field.value.trim();
+      let valid = !field.required || Boolean(value);
+      if (field === url) valid = Boolean(destination(value));
+      if (field.id === 'closes') valid = value > today;
+      field.setAttribute('aria-invalid', !valid);
+      document.getElementById(field.id + '-error').hidden = valid;
+      return valid;
+    }
+    form.addEventListener('input', (event) => {
+      if (event.target === mode) syncCity();
+      if (event.target === url) syncDestination();
+      if (event.target.getAttribute('aria-invalid') === 'true') check(event.target);
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const invalid = fields.filter((field) => !check(field));
+      if (invalid.length) {
+        if (invalid[0] === textarea) editorApi.focus(); else invalid[0].focus();
+        return;
+      }
+      form.hidden = true;
+      document.querySelector('#correction').hidden = true;
+      const sent = document.querySelector('#sent');
+      sent.hidden = false;
+      sent.focus();
+    });
+    syncCity();
+    syncDestination();
+    form.querySelector('fieldset').disabled = false;
+  </script>
+  <script type="module">
+    // Rich text editor: Tiptap. The textarea stays in place if the library cannot be loaded.
+    const form = document.querySelector('#job-form');
+    if (form) {
+      // start from the prepared sample, or from whatever was typed while the library was loading
+      function initialContent() {
+        const typed = textarea.value;
+        if (sample?.html && typed === sample.values.description) return sample.html;
+        const paragraphs = typed.split('\n').map((line) => {
+          const paragraph = document.createElement('p');
+          paragraph.textContent = line;
+          return paragraph.outerHTML;
+        });
+        return typed ? paragraphs.join('') : '';
+      }
+      const [{ Editor }, { default: StarterKit }] = await Promise.all([
+        import('https://esm.sh/@tiptap/core@3.35.1'),
+        import('https://esm.sh/@tiptap/starter-kit@3.35.1'),
+      ]);
+      const box = form.querySelector('[data-editor]');
+      const tools = [...box.querySelectorAll('[data-cmd]')];
+      const linkRow = box.querySelector('[data-link-row]');
+      const linkInput = linkRow.querySelector('input');
+      const linkError = linkRow.querySelector('[data-link-error]');
+
+      function refresh({ editor }) {
+        box.toggleAttribute('data-empty', editor.isEmpty);
+        tools.forEach((tool) => tool.setAttribute('aria-pressed', editor.isActive(tool.dataset.cmd)));
+      }
+      const editor = new Editor({
+        element: box.querySelector('[data-editor-body]'),
+        extensions: [StarterKit.configure({
+          heading: false, code: false, codeBlock: false, horizontalRule: false, strike: false, underline: false,
+          link: { openOnClick: false, defaultProtocol: 'https' },
+        })],
+        editorProps: { attributes: { class: 'rich', role: 'textbox', 'aria-multiline': 'true', 'aria-labelledby': 'description-label', 'aria-describedby': 'description-help description-error' } },
+        onTransaction: refresh,
+        content: initialContent(),
+        onCreate: refresh,
+        onUpdate: () => { if (box.getAttribute('aria-invalid') === 'true') checkDescription(); },
+      });
+
+      const commands = { bold: 'toggleBold', italic: 'toggleItalic', bulletList: 'toggleBulletList', orderedList: 'toggleOrderedList', blockquote: 'toggleBlockquote' };
+      tools.forEach((tool) => tool.addEventListener('click', () => {
+        const name = tool.dataset.cmd;
+        if (name !== 'link') { editor.chain().focus()[commands[name]]().run(); return; }
+        if (editor.isActive('link')) { editor.chain().focus().extendMarkRange('link').unsetLink().run(); return; }
+        linkRow.hidden = !linkRow.hidden;
+        linkError.hidden = true;
+        linkInput.value = '';
+        if (!linkRow.hidden) linkInput.focus();
+      }));
+      function applyLink() {
+        const typed = linkInput.value.trim();
+        const url = URL.parse(/^[a-z][a-z0-9+.-]*:/i.test(typed) ? typed : 'https://' + typed);
+        const valid = Boolean(url) && ['http:', 'https:'].includes(url.protocol) && url.hostname.includes('.');
+        linkError.hidden = valid;
+        if (!valid) { linkInput.focus(); return; }
+        const href = url.href;
+        if (editor.state.selection.empty) {
+          editor.chain().focus().insertContent({ type: 'text', text: typed, marks: [{ type: 'link', attrs: { href } }] }).run();
+        } else {
+          editor.chain().focus().setLink({ href }).run();
+        }
+        linkRow.hidden = true;
+      }
+      linkRow.querySelector('[data-link-apply]').addEventListener('click', applyLink);
+      linkInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') { event.preventDefault(); applyLink(); }
+        if (event.key === 'Escape') { linkRow.hidden = true; editor.commands.focus(); }
+      });
+      linkInput.addEventListener('input', (event) => { event.stopPropagation(); linkError.hidden = true; });
+
+      useEditor({
+        isEmpty: () => !editor.getText().trim(),
+        length: () => editor.getText().length,
+        focus: () => editor.commands.focus(),
+        setInvalid: (invalid) => box.setAttribute('aria-invalid', invalid),
+        isInvalid: () => box.getAttribute('aria-invalid') === 'true',
+      });
+      document.querySelector('#description-label').addEventListener('click', () => editor.commands.focus());
+      form.querySelector('[data-editor-wrap]').hidden = false;
+      form.querySelector('[data-editor-fallback]').hidden = true;
+    }
+  </script>
+</body>
+</html>

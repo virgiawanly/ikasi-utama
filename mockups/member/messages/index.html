@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Pesan | IKASI Universitas Widyatama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <style>
+    /* One hover transition, and the brand surface of the header and navigation. */
+    a, button, summary, input, select, textarea, tr {
+      transition-property: color, background-color, border-color, box-shadow, opacity;
+      transition-duration: 160ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+    /* The main hall of the campus decorates the right side of the brand surface. Where a
+       navigation bar follows the header, one building runs across both. The drawing is
+       2720x860, so half its width is 1.58 times its height and each wing 0.72 times. */
+    .app-header, .app-nav {
+      --hall-height: 80px; --hall-x: calc(100% - 232px + var(--hall-height) * 1.58); --hall-y: 100%;
+      background-color: light-dark(#26166c, #222327);
+      /* The first layer repeats the surface color at half strength, so the building
+         stays faint behind the controls. */
+      background-image: linear-gradient(90deg, light-dark(rgb(37 21 107 / 0.5), rgb(34 35 39 / 0.5)), light-dark(rgb(38 55 112 / 0.5), rgb(34 35 39 / 0.5))), url("../../assets/patterns/mainhall.svg"), linear-gradient(90deg, light-dark(#25156b, #222327), light-dark(#263770, #222327));
+      background-repeat: no-repeat;
+      /* Paint under the divider too, so the translucent line tints what is behind it
+         instead of showing the flat violet base. */
+      background-origin: border-box;
+      background-size: 100% 100%, auto var(--hall-height), 100% 100%;
+      background-position: 0 0, var(--hall-x) var(--hall-y), 0 0;
+      box-shadow: 0 1px 0 light-dark(transparent, #3a3b42);
+    }
+    @media (max-width: 767px) {
+      .app-header { --hall-height: 60px; --hall-x: calc(100% + var(--hall-height) * 0.36); }
+    }
+    @media (min-width: 1024px) {
+      .app-header:has(+ .app-nav), .app-nav { --hall-height: 132px; }
+      .app-header:has(+ .app-nav) { --hall-y: calc(100% + 57px); }
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script>
+    const requestedTheme = new URLSearchParams(location.search).get('tema');
+    if (requestedTheme === 'terang' || requestedTheme === 'gelap') document.documentElement.dataset.theme = requestedTheme;
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="terang"] { color-scheme: light; }
+    :root[data-theme="gelap"] { color-scheme: dark; }
+  </style>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-heading: "Instrument Sans", var(--font-sans);
+      --color-brand-primary: #26166c;
+      --color-brand-secondary: #df731a;
+      --color-brand-gold: #cba661;
+      --color-header: #26166c;
+      --color-header-muted: #d3cdef;
+      --color-background: light-dark(#f4f4f7, #18191c);
+      --color-foreground: light-dark(#1b1a22, #ededf0);
+      --color-body: light-dark(#4a4855, #c2c3ca);
+      --color-card: light-dark(#ffffff, #222327);
+      --color-card-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-popover: light-dark(#ffffff, #2a2b30);
+      --color-popover-foreground: light-dark(#4a4855, #c2c3ca);
+      --color-primary: light-dark(#26166c, #4b38ad);
+      --color-primary-foreground: #ffffff;
+      --color-brand-text: light-dark(#26166c, #aea4e6);
+      --color-brand-text-hover: light-dark(#5a43c4, #d0caf5);
+      --color-secondary: light-dark(#edebf7, #2e2c42);
+      --color-secondary-foreground: light-dark(#26166c, #d3cdf3);
+      --color-muted: light-dark(#f1f1f5, #2c2d32);
+      --color-muted-foreground: light-dark(#696775, #a0a1aa);
+      --color-accent: light-dark(#fbefe3, #392919);
+      --color-accent-foreground: light-dark(#8a4310, #f5bd88);
+      --color-border: light-dark(#e9e8ee, #313238);
+      --color-input: light-dark(#d6d4de, #45464e);
+      --color-ring: light-dark(#5b43b5, #8f82d9);
+      --color-destructive: light-dark(#b42318, #ffb4a9);
+      --color-destructive-foreground: light-dark(#ffffff, #42120d);
+      --color-success: light-dark(#166534, #9fddb0);
+      --color-success-surface: light-dark(#e9f7ed, #203229);
+      --color-warning: light-dark(#92400e, #ffd093);
+      --color-warning-surface: light-dark(#fdf3df, #392b1d);
+      --color-info: light-dark(#1d4ed8, #b7cbff);
+      --color-info-surface: light-dark(#e8f0fe, #212b47);
+      --color-danger-surface: light-dark(#fdecec, #412723);
+      --color-scrim: light-dark(#242424, #000000);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+    @layer base {
+      body { @apply bg-background font-sans text-[15px] leading-[23px] text-body; }
+      h1, h2, h3, h4 { @apply font-heading text-foreground; }
+      strong { color: var(--color-foreground); }
+      a[href], button:enabled, select:enabled, summary, label[for] { cursor: pointer; }
+      a[href]:active, button:enabled:active, summary:active { opacity: 0.7; }
+      a[href]:has(> img):hover { opacity: 0.85; }
+      button:disabled { cursor: not-allowed; }
+      :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+      [hidden] { display: none !important; }
+      [id] { scroll-margin-top: 5rem; }
+      summary { list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      }
+    }
+    @layer components {
+      .wrap { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
+      .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-brand-text; }
+      .app-header { @apply relative z-40 bg-header text-white; }
+      .app-nav { @apply sticky top-0 z-30 border-t border-white/12 bg-header text-white; }
+      .app-header :focus-visible, .app-nav :focus-visible { outline-color: #fff; }
+      .app-header .menu-panel :focus-visible, .app-nav .menu-panel :focus-visible { outline-color: var(--color-ring); }
+      .masthead { @apply flex h-16 items-center gap-2 lg:h-22; }
+      .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-3; }
+      .brand img { @apply h-auto w-28 lg:w-40; }
+      .brand-context { @apply hidden border-l border-white/25 pl-3 text-[13px] leading-4 font-semibold sm:block lg:text-[15px] lg:leading-5; }
+      .header-search { @apply h-11 w-64 rounded-md border border-white/20 bg-white/10 pr-3 pl-9 text-sm placeholder:text-header-muted hover:border-white/40 lg:w-80; }
+      .top-link { @apply flex h-14 items-center gap-2 px-3.5 text-sm font-medium whitespace-nowrap text-header-muted hover:bg-white/10 hover:text-white active:bg-white/20; }
+      .top-link[aria-current], details[open] > .top-link { @apply font-semibold text-white; }
+      .top-link[aria-current] { box-shadow: inset 0 -3px 0 var(--color-brand-secondary); }
+      .top-link:focus-visible { outline-offset: -4px; }
+      .soon { @apply rounded-sm bg-white/15 px-1 text-[11px] leading-4 font-medium text-white; }
+      .tag-soon { @apply ml-auto rounded-sm bg-muted px-1.5 text-[11px] leading-4 font-medium text-muted-foreground; }
+      .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/10 active:bg-white/20; }
+      .header-button { @apply inline-flex min-h-11 items-center rounded-md border border-white/35 px-4 text-sm font-semibold hover:border-white/60 hover:bg-white/10 active:bg-white/20; }
+      .theme-toggle[aria-pressed="true"] .ph-moon, .theme-toggle[aria-pressed="false"] .ph-sun { display: none; }
+      .menu { @apply relative; }
+      .menu-panel { @apply absolute top-full right-0 z-40 mt-1 w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg; }
+      .menu-item { @apply flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-medium hover:bg-muted active:bg-border; }
+      .side-link { @apply flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-medium text-foreground hover:bg-muted active:bg-border; }
+      .side-link[data-planned] { @apply text-muted-foreground; }
+      .side-link[aria-current] { @apply bg-secondary font-semibold text-secondary-foreground; box-shadow: inset 3px 0 0 var(--color-brand-secondary); }
+      .side-group { @apply flex items-center px-3 pt-4 pb-1 text-xs font-semibold text-muted-foreground; }
+      .bottom-link { @apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 font-medium text-muted-foreground hover:bg-muted active:bg-border; }
+      .bottom-link[aria-current] { @apply font-semibold text-brand-text; box-shadow: inset 0 3px 0 var(--color-brand-secondary); }
+      .icon { @apply inline-grid size-5 shrink-0 place-items-center text-[20px] leading-none; }
+      .icon-inline { @apply size-4 text-base; }
+      .icon-state > .ph-fill { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph { display: none; }
+      :is([aria-current], [aria-pressed="true"]) > .icon-state > .ph-fill { display: inline; }
+      .panel { @apply rounded-lg border border-border bg-card text-card-foreground; }
+      .panel-head { @apply flex min-h-13 flex-wrap items-center justify-between gap-x-3 border-b border-border px-4 py-1 md:px-5; }
+      .panel-head:has(> .button) { @apply gap-y-2 py-4 md:py-5; }
+      .panel-title { @apply text-base leading-6 font-semibold; }
+      .row { @apply px-4 py-4 md:px-5; }
+      .page-title { @apply text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]; }
+      .item-title { @apply text-base leading-6 font-semibold; }
+      .meta { @apply text-[13px] leading-5 text-muted-foreground; }
+      .text-link { @apply font-semibold text-brand-text hover:text-brand-text-hover; }
+      .title-link { @apply hover:text-brand-text-hover; }
+      .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-sm leading-5 font-semibold; }
+      .button-primary { @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80; }
+      .button-outline { @apply border border-input bg-card text-foreground hover:bg-muted active:bg-border; }
+      .button-quiet { @apply text-foreground hover:bg-muted active:bg-border; }
+      .button:disabled { @apply bg-muted text-muted-foreground; }
+      .label { @apply mb-1.5 block text-[13px] leading-5 font-semibold; }
+      .field { @apply min-h-11 w-full rounded-md border border-input bg-card px-3 py-2 text-sm leading-5; }
+      .field::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+      .field:enabled:hover { border-color: var(--color-foreground); }
+      .field:focus { border-color: var(--color-primary); outline: 2px solid var(--color-ring); outline-offset: 0; }
+      .field[aria-invalid="true"] { border-color: var(--color-destructive); }
+      .field:disabled { color: var(--color-muted-foreground); }
+      .search-field, .select-field { @apply relative; }
+      .search-field > .icon, .select-field > .icon { @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground; }
+      .search-field > .field { @apply pl-9; }
+      .search-field > .icon { @apply left-3; }
+      .select-field > .field { @apply appearance-none pr-9; }
+      .select-field > .icon { @apply right-3; }
+      .avatar { @apply inline-grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground; }
+      .status { @apply inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs leading-5 font-semibold; }
+      .date-tile { @apply block w-12 shrink-0 rounded-sm border border-t-3 border-border border-t-brand-secondary py-1 text-center; }
+      .photo-slot { @apply flex flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-input bg-muted p-3 text-center text-[13px] leading-5 text-muted-foreground; }
+      .proto-note { @apply rounded-md border border-dashed border-input px-4 py-3 text-[13px] leading-5 text-muted-foreground; }
+      .toast { @apply fixed inset-x-4 bottom-20 z-50 mx-auto w-fit max-w-md lg:bottom-6; }
+      .toast:not(:empty) { @apply rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg; }
+      .post-icon { @apply grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border; }
+      .segment { @apply inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 border-b-3 border-transparent text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground active:bg-border aria-pressed:border-brand-secondary aria-pressed:font-semibold aria-pressed:text-foreground; }
+      .count { @apply inline-grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-primary px-1.5 text-[11px] leading-none font-bold text-primary-foreground; }
+      .conv { @apply flex min-h-18 w-full items-center gap-3 px-4 py-3 text-left hover:bg-muted active:bg-border; }
+      .conv[aria-current] { @apply bg-secondary; box-shadow: inset 3px 0 0 var(--color-brand-secondary); }
+      .conv:focus-visible { outline-offset: -2px; }
+      .conv-name { @apply min-w-0 truncate text-sm font-semibold text-foreground; }
+      .conv-preview { @apply min-w-0 flex-1 truncate text-[13px] leading-5 text-muted-foreground; }
+      .conv[data-unread] .conv-name { @apply font-bold; }
+      .conv[data-unread] .conv-preview { @apply font-semibold text-foreground; }
+      .day { @apply flex items-center gap-3 py-2 text-center text-xs leading-5 text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border; }
+      .msg { @apply flex flex-col items-start; }
+      .msg-own { @apply items-end; }
+      .bubble { @apply max-w-[min(85%,52ch)] rounded-lg border border-border bg-card px-3 py-2 text-sm leading-[21px] break-words whitespace-pre-wrap text-foreground; }
+      .msg-own .bubble { @apply border-transparent bg-secondary; }
+      .msg-time { @apply mt-0.5 text-xs leading-5 text-muted-foreground; }
+      .skeleton { @apply rounded-sm bg-muted; }
+    }
+  </style>
+</head>
+<body class="group" data-view="list">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="app-header max-lg:sticky max-lg:top-0">
+    <div class="wrap masthead">
+      <a class="brand" href="../dashboard.html">
+        <img src="../../assets/widyatama-logo-white.png" width="1810" height="552" alt="IKASI Universitas Widyatama">
+        <span class="brand-context">Alumni<br>Sistem Informasi</span>
+      </a>
+      <div class="ml-auto flex items-center gap-1">
+        <form action="../alumni/index.html" method="get" role="search" aria-label="Cari alumni" data-keep-theme class="relative mr-2 hidden md:block">
+          <i class="ph ph-magnifying-glass icon icon-inline pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-header-muted" aria-hidden="true"></i>
+          <input type="search" name="q" aria-label="Cari alumni" placeholder="Cari alumni" class="header-search">
+        </form>
+        <a class="icon-button max-sm:hidden md:hidden" href="../alumni/index.html" aria-label="Cari alumni"><i class="ph ph-magnifying-glass icon" aria-hidden="true"></i></a>
+        <button id="theme-toggle" type="button" class="theme-toggle icon-button" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap" hidden>
+          <i class="ph ph-moon icon" aria-hidden="true"></i><i class="ph ph-sun icon" aria-hidden="true"></i>
+        </button>
+        <a class="icon-button relative aria-[current]:bg-white/15" href="index.html" aria-current="page" aria-label="Pesan, 2 belum dibaca" title="Pesan" data-msg-link><span class="icon icon-state" aria-hidden="true"><i class="ph ph-chats"></i><i class="ph-fill ph-chats"></i></span><span class="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] leading-none font-bold text-brand-primary" aria-hidden="true" data-msg-count>2</span></a>
+        <details class="menu">
+          <summary class="icon-button relative" aria-label="Notifikasi, 3 belum dibaca" title="Notifikasi"><i class="ph ph-bell icon" aria-hidden="true"></i><span class="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[10px] leading-none font-bold text-brand-primary" aria-hidden="true" data-notif-count>3</span></summary>
+          <div class="menu-panel w-72" data-notif-panel><p class="px-3 py-2 text-sm font-semibold text-foreground">Notifikasi</p><a class="menu-item py-2" href="../mentorship/manage.html"><span><span class="block leading-5">Dimas Kertapati mengajukan mentoring</span><span class="meta block font-normal">2 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="../communities/manage.html"><span><span class="block leading-5">Ada permintaan bergabung di Data dan Analitik</span><span class="meta block font-normal">1 Desember · Belum dibaca</span></span></a><a class="menu-item py-2" href="../events/proposal-detail.html?status=perbaikan"><span><span class="block leading-5">Pengajuan kegiatan Anda perlu diperbaiki</span><span class="meta block font-normal">30 November · Belum dibaca</span></span></a><a class="menu-item justify-center border-t border-border text-link" href="../notifications.html">Lihat semua notifikasi</a></div>
+        </details>
+        <details class="menu">
+          <summary class="icon-button" aria-label="Menu akun Aditya Lazuardi"><span class="avatar size-9 bg-white text-xs text-brand-primary" aria-hidden="true">AL</span></summary>
+          <div class="menu-panel">
+            <p class="px-3 py-2 text-sm font-semibold">Aditya Lazuardi<span class="meta block font-normal">Alumni terverifikasi</span></p>
+            <a class="menu-item border-t border-border" href="../profile/index.html">Profil saya</a>
+            <a class="menu-item" href="../settings/account.html">Pengaturan</a>
+            <a class="menu-item" href="../../public/home.html">Beranda publik</a>
+            <a class="menu-item" href="../../auth/login.html">Keluar</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <nav aria-label="Navigasi anggota" class="app-nav hidden lg:block">
+    <div class="wrap">
+      <div class="-ml-3.5 flex">
+        <a class="top-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
+        <a class="top-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span>Alumni</a>
+        <a class="top-link" href="../careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span>Karier</a>
+        <a class="top-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span>Komunitas</a>
+        <a class="top-link" href="../events/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-calendar-blank"></i><i class="ph-fill ph-calendar-blank"></i></span>Kegiatan</a>
+        <details class="menu">
+          <summary class="top-link"><i class="ph ph-squares-four icon" aria-hidden="true"></i>Lainnya <i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i></summary>
+          <div class="menu-panel right-auto left-0">
+            <a class="menu-item" href="../mentorship/index.html"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</a>
+            <a class="menu-item" href="../news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita</a>
+            <a class="menu-item" href="../saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap py-4 md:py-6 max-md:group-data-[view=thread]:p-0" tabindex="-1">
+    <div class="panel overflow-hidden md:grid md:h-[calc(100dvh-64px-57px-3rem)] md:min-h-120 md:grid-cols-[300px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)] lg:h-[calc(100dvh-192px)] lg:grid-cols-[340px_minmax(0,1fr)] max-md:group-data-[view=thread]:rounded-none max-md:group-data-[view=thread]:border-0">
+
+      <section aria-labelledby="inbox-title" class="flex min-h-0 flex-col border-border md:border-r max-md:group-data-[view=thread]:hidden">
+        <div class="flex items-center justify-between gap-3 px-4 pt-4">
+          <h1 class="page-title" id="inbox-title">Pesan</h1>
+          <button type="button" class="button button-outline" id="new-message" disabled><i class="ph ph-note-pencil icon icon-inline" aria-hidden="true"></i> Pesan baru</button>
+        </div>
+        <div class="px-4 pt-3 pb-2">
+          <label class="label" for="search">Cari percakapan</label>
+          <div class="search-field">
+            <i class="ph ph-magnifying-glass icon icon-inline" aria-hidden="true"></i>
+            <input type="search" id="search" class="field text-foreground" placeholder="Nama alumni" autocomplete="off">
+          </div>
+        </div>
+        <div class="flex border-b border-border" role="group" aria-label="Kelompok pesan">
+          <button type="button" class="segment" data-box-button="inbox" aria-pressed="true">Kotak masuk</button>
+          <button type="button" class="segment" data-box-button="request" aria-pressed="false">Permintaan <span class="count" data-request-count>1</span></button>
+        </div>
+
+        <div class="min-h-0 flex-1 overflow-y-auto">
+          <ul class="divide-y divide-border" data-list="inbox" aria-label="Kotak masuk">
+            <li data-conv="nara">
+              <a class="conv" href="index.html?id=nara" aria-current="true">
+                <span class="avatar size-12" aria-hidden="true">NP</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-baseline justify-between gap-2"><span class="conv-name">Nara Prabaswari</span><span class="meta shrink-0" data-when>4 Des</span></span>
+                  <span class="flex items-center gap-2"><span class="conv-preview" data-preview>Anda: Siap, saya coba minggu depan. Terima kasih.</span></span>
+                </span>
+              </a>
+            </li>
+            <li data-conv="ratri">
+              <a class="conv" href="index.html?id=ratri" data-unread>
+                <span class="avatar size-12" aria-hidden="true">RT</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-baseline justify-between gap-2"><span class="conv-name">Ratri Tirtaningsih</span><span class="meta shrink-0" data-when>4 Des</span></span>
+                  <span class="flex items-center gap-2"><span class="conv-preview" data-preview>Ini contoh daftar skenario yang saya maksud</span><span class="count" data-unread-count>1<span class="sr-only"> pesan belum dibaca</span></span></span>
+                </span>
+              </a>
+            </li>
+            <li data-conv="lintang">
+              <a class="conv" href="index.html?id=lintang">
+                <span class="avatar size-12" aria-hidden="true">LA</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-baseline justify-between gap-2"><span class="conv-name">Lintang Ayuningtyas</span><span class="meta shrink-0" data-when>2 Des</span></span>
+                  <span class="flex items-center gap-2"><span class="conv-preview" data-preview>Menunggu persetujuan</span></span>
+                </span>
+              </a>
+            </li>
+            <li data-conv="bima">
+              <a class="conv" href="index.html?id=bima">
+                <span class="avatar size-12" aria-hidden="true">BR</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-baseline justify-between gap-2"><span class="conv-name">Bima Reksanata</span><span class="meta shrink-0" data-when>28 Nov</span></span>
+                  <span class="flex items-center gap-2"><span class="conv-preview" data-preview>Belum terkirim: Bagus, nanti malam saya baca.</span></span>
+                </span>
+              </a>
+            </li>
+          </ul>
+          <ul class="divide-y divide-border" data-list="request" aria-label="Permintaan pesan" hidden>
+            <li data-conv="hana">
+              <a class="conv" href="index.html?id=hana" data-unread>
+                <span class="avatar size-12" aria-hidden="true">HW</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-baseline justify-between gap-2"><span class="conv-name">Hana Wulandini</span><span class="meta shrink-0" data-when>4 Des</span></span>
+                  <span class="flex items-center gap-2"><span class="conv-preview" data-preview>Halo Aditya, saya Hana, angkatan 2015.</span></span>
+                </span>
+              </a>
+            </li>
+          </ul>
+          <div class="px-4 py-8 text-center text-sm" data-list-empty hidden>
+            <img data-list-empty-art src="../../assets/illustrations/empty-search.svg" width="400" height="260" alt="" class="mx-auto mb-3 h-auto w-full max-w-40">
+            <p data-list-empty-text role="status"></p>
+          </div>
+          <div class="space-y-4 p-4" data-list-loading aria-hidden="true" hidden>
+            <div class="flex gap-3"><span class="skeleton size-12 rounded-full"></span><span class="flex-1 space-y-2 py-1"><span class="skeleton block h-3 w-2/3"></span><span class="skeleton block h-3 w-full"></span></span></div>
+            <div class="flex gap-3"><span class="skeleton size-12 rounded-full"></span><span class="flex-1 space-y-2 py-1"><span class="skeleton block h-3 w-1/2"></span><span class="skeleton block h-3 w-5/6"></span></span></div>
+            <div class="flex gap-3"><span class="skeleton size-12 rounded-full"></span><span class="flex-1 space-y-2 py-1"><span class="skeleton block h-3 w-3/5"></span><span class="skeleton block h-3 w-4/5"></span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex min-h-0 min-w-0 flex-col max-md:h-[calc(100dvh-64px)] max-md:group-data-[view=list]:hidden">
+        <div class="m-auto max-w-[36ch] p-6 text-center" id="placeholder" hidden>
+          <img src="../../assets/illustrations/empty-messages.svg" width="400" height="260" alt="" class="mx-auto mb-3 h-auto w-full max-w-56" data-placeholder-art hidden>
+          <h2 class="item-title" data-placeholder-title></h2>
+          <p class="mt-1 text-sm" data-placeholder-text></p>
+          <button type="button" class="button button-outline mt-4" data-placeholder-action hidden></button>
+        </div>
+
+        <section class="flex min-h-0 flex-1 flex-col" id="thread" aria-labelledby="thread-name">
+          <div class="flex items-center gap-2 border-b border-border px-2 py-2 md:gap-3 md:px-4">
+            <a class="post-icon md:hidden" href="index.html" aria-label="Kembali ke daftar pesan" data-back><i class="ph ph-arrow-left icon" aria-hidden="true"></i></a>
+            <span class="avatar" aria-hidden="true" data-peer-initials>NP</span>
+            <div class="min-w-0 flex-1">
+              <h2 class="item-title truncate" id="thread-name">Nara Prabaswari</h2>
+              <p class="meta truncate" data-peer-headline>Analis Data · Logistik · Angkatan 2016</p>
+            </div>
+            <details class="menu">
+              <summary class="post-icon" aria-label="Opsi percakapan" title="Opsi percakapan"><i class="ph ph-dots-three-vertical icon" aria-hidden="true"></i></summary>
+              <div class="menu-panel">
+                <a class="menu-item" href="../alumni/detail.html" data-profile-link><i class="ph ph-user icon" aria-hidden="true"></i> Lihat profil</a>
+                <button type="button" class="menu-item" data-planned="Profil contoh alumni ini" data-profile-missing hidden><i class="ph ph-user icon" aria-hidden="true"></i> Lihat profil</button>
+                <button type="button" class="menu-item" data-action="block"><i class="ph ph-prohibit icon" aria-hidden="true"></i> <span data-block-label>Blokir</span></button>
+                <button type="button" class="menu-item text-destructive" data-action="report"><i class="ph ph-flag icon" aria-hidden="true"></i> Laporkan percakapan</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-3 md:px-5" id="log" role="log" aria-label="Isi percakapan" tabindex="0">
+            <ol class="mt-auto space-y-2" data-thread="nara">
+              <li class="day"><time datetime="2026-12-03">3 Desember 2026</time></li>
+              <li class="msg msg-own"><p class="bubble"><span class="sr-only">Anda: </span>Halo Nara, saya membaca posting soal dasbor selisih stok. Boleh tanya bagaimana tim gudang memakai angkanya sehari-hari?</p><span class="msg-time">10.02</span></li>
+              <li class="day">Permintaan pesan diterima</li>
+              <li class="msg"><p class="bubble"><span class="sr-only">Nara Prabaswari: </span>Halo Aditya. Dipakai saat pergantian giliran, sekitar sepuluh menit. Yang dibahas hanya tiga barang dengan selisih terbesar.</p><span class="msg-time">13.40</span></li>
+              <li class="day"><time datetime="2026-12-04">4 Desember 2026</time></li>
+              <li class="msg msg-own"><p class="bubble"><span class="sr-only">Anda: </span>Menarik. Di tim saya dasbornya jarang dibuka karena grafiknya terlalu banyak.</p><span class="msg-time">08.55</span></li>
+              <li class="msg"><p class="bubble"><span class="sr-only">Nara Prabaswari: </span>Coba mulai dari satu pertanyaan yang memang harus dijawab pagi itu. Grafik lain bisa disembunyikan dulu.</p><span class="msg-time">09.14</span></li>
+              <li class="msg msg-own"><p class="bubble"><span class="sr-only">Anda: </span>Siap, saya coba minggu depan. Terima kasih.</p><span class="msg-time">09.20</span></li>
+            </ol>
+            <ol class="mt-auto space-y-2" data-thread="ratri" hidden>
+              <li class="day"><time datetime="2026-12-01">1 Desember 2026</time></li>
+              <li class="msg msg-own"><p class="bubble"><span class="sr-only">Anda: </span>Ratri, jadi ikut obrolan daring soal pengujian integrasi?</p><span class="msg-time">19.05</span></li>
+              <li class="msg"><p class="bubble"><span class="sr-only">Ratri Tirtaningsih: </span>Jadi, saya sudah daftar.</p><span class="msg-time">19.31</span></li>
+              <li class="day"><time datetime="2026-12-04">4 Desember 2026</time></li>
+              <li class="msg"><p class="bubble"><span class="sr-only">Ratri Tirtaningsih: </span>Ini contoh daftar skenario yang saya maksud:
+<a class="text-link break-all" href="https://example.com/skenario-uji" target="_blank" rel="noopener noreferrer">example.com/skenario-uji <i class="ph ph-arrow-square-out" aria-hidden="true"></i><span class="sr-only">(situs eksternal, tab baru)</span></a></p><span class="msg-time">11.48</span></li>
+            </ol>
+            <ol class="mt-auto space-y-2" data-thread="lintang" hidden>
+              <li class="day"><time datetime="2026-12-02">2 Desember 2026</time></li>
+              <li class="msg msg-own"><p class="bubble"><span class="sr-only">Anda: </span>Halo Lintang, saya alumni angkatan 2017 juga. Boleh bertanya soal cara menyusun wawancara pengguna?</p><span class="msg-time">20.12</span></li>
+            </ol>
+            <ol class="mt-auto space-y-2" data-thread="bima" hidden>
+              <li class="day"><time datetime="2026-11-28">28 November 2026</time></li>
+              <li class="msg"><p class="bubble"><span class="sr-only">Bima Reksanata: </span>Catatan pemetaan proses kemarin sudah saya rapikan.</p><span class="msg-time">16.20</span></li>
+              <li class="msg msg-own" data-failed><p class="bubble"><span class="sr-only">Anda: </span>Bagus, nanti malam saya baca.</p><span class="msg-time flex flex-wrap items-center gap-x-1 text-destructive"><i class="ph ph-warning-circle" aria-hidden="true"></i> Belum terkirim. <button type="button" class="min-h-11 px-1 font-semibold underline" data-retry>Coba lagi</button></span></li>
+            </ol>
+            <ol class="mt-auto space-y-2" data-thread="hana" hidden>
+              <li class="day"><time datetime="2026-12-04">4 Desember 2026</time></li>
+              <li class="msg"><p class="bubble"><span class="sr-only">Hana Wulandini: </span>Halo Aditya, saya Hana, angkatan 2015. Saya sedang merapikan dokumentasi proses di tempat kerja dan ingin bertukar contoh. Boleh?</p><span class="msg-time">14.06</span></li>
+            </ol>
+            <p class="m-auto max-w-[36ch] text-center text-sm" data-thread-empty hidden></p>
+          </div>
+
+          <div class="border-t border-border px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:px-5">
+            <form data-footer="accepted" data-send="message" novalidate>
+              <label class="label" for="message">Tulis pesan untuk <span data-peer-first>Nara</span></label>
+              <div class="flex items-end gap-2">
+                <textarea id="message" class="field field-sizing-content max-h-32 resize-none text-foreground" rows="1" maxlength="2000" aria-describedby="message-error"></textarea>
+                <button type="submit" class="button button-primary shrink-0" disabled><i class="ph ph-paper-plane-right icon icon-inline" aria-hidden="true"></i> Kirim</button>
+              </div>
+              <p class="mt-1 text-[13px] leading-5 text-destructive" id="message-error" role="alert"></p>
+              <p class="meta hidden pointer-fine:block">Enter untuk mengirim, Shift+Enter untuk baris baru.</p>
+            </form>
+
+            <form data-footer="new" data-send="request" novalidate hidden>
+              <label class="label" for="intro">Pesan perkenalan untuk <span data-peer-first></span></label>
+              <textarea id="intro" class="field field-sizing-content min-h-20 max-h-40 resize-none text-foreground" rows="3" maxlength="500" aria-describedby="intro-hint intro-error"></textarea>
+              <p class="mt-1 text-[13px] leading-5 text-destructive" id="intro-error" role="alert"></p>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="meta" id="intro-hint"><span class="tabular-nums" data-intro-count>0</span>/500 karakter. Satu pesan sampai permintaan diterima.</p>
+                <button type="submit" class="button button-primary ml-auto">Kirim permintaan</button>
+              </div>
+            </form>
+
+            <div data-footer="incoming" hidden>
+              <p class="text-sm"><strong data-peer-first></strong> ingin berkirim pesan dengan Anda. Pengirim tidak tahu permintaan ini sudah dibaca.</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button type="button" class="button button-primary" data-action="accept">Terima</button>
+                <button type="button" class="button button-outline" data-action="decline">Tolak</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3" data-footer="outgoing" hidden>
+              <p class="max-w-[48ch] text-sm"><strong class="block">Menunggu persetujuan</strong>Anda bisa menulis lagi setelah <span data-peer-first></span> menerima permintaan ini.</p>
+              <button type="button" class="button button-outline" data-action="cancel">Batalkan permintaan</button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3" data-footer="blocked" hidden>
+              <p class="max-w-[48ch] text-sm">Anda memblokir <span data-peer-first></span>. Kalian tidak bisa saling mengirim pesan.</p>
+              <button type="button" class="button button-outline" data-action="unblock">Buka blokir</button>
+            </div>
+
+            <p class="flex gap-2 text-sm" data-footer="closed" hidden><i class="ph ph-lock-simple icon icon-inline mt-0.5" aria-hidden="true"></i><span><span data-peer-first></span> sedang tidak menerima permintaan pesan baru.</span></p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="proto-note mt-4 max-md:group-data-[view=thread]:hidden">
+      <p class="font-semibold text-foreground">Catatan prototipe</p>
+      <p>Aturan permintaan pesan, batas panjang, dan akses moderator masih usulan. Pesan baru hanya bertahan selama halaman terbuka.</p>
+      <p class="flex flex-wrap gap-x-4">
+        <a class="inline-flex min-h-11 items-center text-link" href="index.html?keadaan=kosong">Keadaan kosong</a>
+        <a class="inline-flex min-h-11 items-center text-link" href="index.html?keadaan=memuat">Sedang memuat</a>
+        <a class="inline-flex min-h-11 items-center text-link" href="index.html?keadaan=galat">Gagal dimuat</a>
+        <a class="inline-flex min-h-11 items-center text-link" href="index.html?id=hana">Permintaan masuk</a>
+        <a class="inline-flex min-h-11 items-center text-link" href="index.html?id=yoga">Mulai pesan baru</a>
+        <a class="inline-flex min-h-11 items-center text-link" href="index.html">Kembali ke awal</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="wrap pb-20 lg:pb-4 max-md:group-data-[view=thread]:hidden">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 border-t border-border">
+      <p class="meta py-3">Prototipe dengan nama dan data fiktif.</p>
+      <a class="inline-flex min-h-11 items-center text-sm text-link" href="../../index.html">Galeri prototipe</a>
+    </div>
+  </footer>
+
+  <nav aria-label="Navigasi bawah anggota" class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden max-md:group-data-[view=thread]:hidden">
+    <a class="bottom-link" href="../dashboard.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-house"></i><i class="ph-fill ph-house"></i></span>Beranda</a>
+    <a class="bottom-link" href="../alumni/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users"></i><i class="ph-fill ph-users"></i></span>Alumni</a>
+    <a class="bottom-link" href="../careers/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-briefcase"></i><i class="ph-fill ph-briefcase"></i></span>Karier</a>
+    <a class="bottom-link" href="../communities/index.html"><span class="icon icon-state" aria-hidden="true"><i class="ph ph-users-three"></i><i class="ph-fill ph-users-three"></i></span>Komunitas</a>
+    <button type="button" class="bottom-link" data-open-sheet="more-sheet" aria-haspopup="dialog"><i class="ph ph-dots-three icon" aria-hidden="true"></i>Lainnya</button>
+  </nav>
+
+  <dialog id="more-sheet" aria-labelledby="more-title" class="m-0 mt-auto w-full max-w-none rounded-t-lg border-t border-border bg-popover p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-popover-foreground backdrop:bg-scrim/55">
+    <form method="dialog" class="flex items-center justify-between pl-3">
+      <h2 id="more-title" class="panel-title">Menu lainnya</h2>
+      <button class="button button-quiet">Tutup</button>
+    </form>
+    <a class="menu-item" href="../events/index.html"><i class="ph ph-calendar-blank icon" aria-hidden="true"></i> Kegiatan</a>
+    <a class="menu-item" href="../mentorship/index.html"><i class="ph ph-handshake icon" aria-hidden="true"></i> Mentoring</a>
+    <a class="menu-item" href="../news/index.html"><i class="ph ph-newspaper icon" aria-hidden="true"></i> Berita</a>
+    <a class="menu-item" href="../saved.html"><i class="ph ph-bookmark-simple icon" aria-hidden="true"></i> Tersimpan</a>
+    <a class="menu-item border-t border-border" href="../../public/home.html"><i class="ph ph-globe icon" aria-hidden="true"></i> Beranda publik</a>
+  </dialog>
+
+  <dialog id="new-dialog" aria-labelledby="new-title" class="m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55">
+    <form method="dialog" class="flex items-center justify-between gap-3">
+      <h2 class="text-lg font-semibold" id="new-title">Pesan baru</h2>
+      <button class="button button-quiet">Tutup</button>
+    </form>
+    <label class="label mt-3" for="people-search">Cari alumni</label>
+    <div class="search-field">
+      <i class="ph ph-magnifying-glass icon icon-inline" aria-hidden="true"></i>
+      <input type="search" id="people-search" class="field text-foreground" placeholder="Nama alumni" autocomplete="off">
+    </div>
+    <ul class="mt-2 divide-y divide-border">
+      <li data-person="yoga"><button type="button" class="conv px-2" data-start="yoga"><span class="avatar" aria-hidden="true">YP</span><span class="min-w-0"><span class="conv-name block">Yoga Pranadipa</span><span class="meta block">Insinyur Data · Angkatan 2017</span></span></button></li>
+      <li data-person="ayudia"><button type="button" class="conv px-2" data-start="ayudia"><span class="avatar" aria-hidden="true">AK</span><span class="min-w-0"><span class="conv-name block">Ayudia Kirana</span><span class="meta block">Konsultan ERP · Angkatan 2016</span></span></button></li>
+      <li data-person="galih"><button type="button" class="conv px-2" data-start="galih"><span class="avatar" aria-hidden="true">GP</span><span class="min-w-0"><span class="conv-name block">Galih Prameswara</span><span class="meta block">Analis Keamanan Informasi · Angkatan 2015</span></span></button></li>
+    </ul>
+    <div class="py-4 text-center text-sm" data-people-empty hidden>
+      <img src="../../assets/illustrations/empty-search.svg" width="400" height="260" alt="" class="mx-auto mb-3 h-auto w-full max-w-40">
+      <p role="status">Tidak ada alumni dengan nama itu di contoh ini.</p>
+    </div>
+    <a class="mt-2 inline-flex min-h-11 items-center text-sm text-link" href="../alumni/index.html">Buka direktori alumni</a>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text" class="m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55">
+    <form method="dialog">
+      <h2 class="text-lg font-semibold" id="confirm-title"></h2>
+      <p class="mt-1 text-sm" id="confirm-text"></p>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
+        <button type="submit" value="confirm" class="button button-primary" id="confirm-button"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="report-dialog" aria-labelledby="report-title" class="m-auto w-[calc(100%-2rem)] max-w-105 rounded-lg border border-border bg-popover p-5 text-popover-foreground shadow-lg backdrop:bg-scrim/55">
+    <form method="dialog">
+      <h2 class="text-lg font-semibold" id="report-title">Laporkan percakapan</h2>
+      <p class="mt-1 text-sm">Moderator hanya melihat pesan terbaru dari percakapan yang dilaporkan. Pengirim tidak tahu siapa yang melapor.</p>
+      <label class="label mt-4" for="report-reason">Alasan laporan</label>
+      <div class="select-field">
+        <select class="field text-foreground" id="report-reason"><option>Spam atau promosi berulang</option><option>Pelecehan atau bahasa tidak pantas</option><option>Penipuan atau permintaan uang</option><option>Pelanggaran privasi</option></select>
+        <i class="ph ph-caret-down icon icon-inline" aria-hidden="true"></i>
+      </div>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Batal</button>
+        <button type="submit" value="report" class="button button-primary">Kirim laporan contoh</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast max-md:group-data-[view=thread]:top-32 max-md:group-data-[view=thread]:bottom-auto" role="status"></div>
+
+  <script>
+    const themeRoot = document.documentElement;
+    const themeButton = document.querySelector('#theme-toggle');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const darkIsActive = () => themeRoot.dataset.theme ? themeRoot.dataset.theme === 'gelap' : systemTheme.matches;
+    const updateThemeButton = () => themeButton.setAttribute('aria-pressed', String(darkIsActive()));
+    function applyThemeToLinks() {
+      const theme = themeRoot.dataset.theme;
+      if (!theme) return;
+      for (const link of document.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href');
+        const path = href.split(/[?#]/, 1)[0];
+        if (!path.endsWith('.html') || path.startsWith('/') || path.includes(':')) continue;
+        const destination = new URL(href, location.href);
+        destination.searchParams.set('tema', theme);
+        link.setAttribute('href', path + destination.search + destination.hash);
+      }
+    }
+    themeButton.addEventListener('click', () => {
+      themeRoot.dataset.theme = darkIsActive() ? 'terang' : 'gelap';
+      const current = new URL(location.href);
+      current.searchParams.set('tema', themeRoot.dataset.theme);
+      try { history.replaceState(history.state, '', current); } catch { /* file previews keep the theme in links */ }
+      updateThemeButton();
+      applyThemeToLinks();
+    });
+    systemTheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    applyThemeToLinks();
+    themeButton.hidden = false;
+    document.querySelector('form[data-keep-theme]').addEventListener('formdata', (event) => {
+      if (themeRoot.dataset.theme) event.formData.set('tema', themeRoot.dataset.theme);
+    });
+
+    // TODO: give every data-planned control a real destination once its page exists.
+    const toast = document.querySelector('#toast');
+    let toastTimer;
+    function notify(text) {
+      toast.textContent = text;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+    }
+    const closeMenus = () => document.querySelectorAll('details.menu[open]').forEach((menu) => { menu.open = false; });
+    document.addEventListener('click', (event) => {
+      const planned = event.target.closest('[data-planned]');
+      if (planned) {
+        closeMenus();
+        planned.closest('dialog')?.close();
+        notify(planned.dataset.planned + ' belum tersedia di prototipe ini.');
+      }
+    });
+    document.querySelectorAll('[data-open-sheet]').forEach((trigger) => {
+      const sheet = document.getElementById(trigger.dataset.openSheet);
+      trigger.addEventListener('click', () => sheet.showModal());
+      sheet.addEventListener('click', (event) => { if (event.target === sheet) sheet.close(); });
+    });
+    document.addEventListener('pointerdown', (event) => {
+      document.querySelectorAll('details.menu[open]').forEach((menu) => { if (!menu.contains(event.target)) menu.open = false; });
+    });
+    document.addEventListener('keydown', (event) => {
+      const menu = document.querySelector('details.menu[open]');
+      if (event.key !== 'Escape' || !menu) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  </script>
+  <script>
+    const people = {
+      nara: { name: 'Nara Prabaswari', initials: 'NP', headline: 'Analis Data · Logistik · Angkatan 2016', status: 'accepted', profile: true },
+      ratri: { name: 'Ratri Tirtaningsih', initials: 'RT', headline: 'Pengembang Sistem · Ritel · Angkatan 2017', status: 'accepted' },
+      lintang: { name: 'Lintang Ayuningtyas', initials: 'LA', headline: 'Analis Produk · Teknologi · Angkatan 2017', status: 'outgoing' },
+      bima: { name: 'Bima Reksanata', initials: 'BR', headline: 'Analis Proses Bisnis · Logistik · Angkatan 2015', status: 'accepted' },
+      hana: { name: 'Hana Wulandini', initials: 'HW', headline: 'Analis Sistem · Logistik · Angkatan 2015', status: 'incoming' },
+      yoga: { name: 'Yoga Pranadipa', initials: 'YP', headline: 'Insinyur Data · Teknologi · Angkatan 2017', status: 'new' },
+      ayudia: { name: 'Ayudia Kirana', initials: 'AK', headline: 'Konsultan ERP · Ritel · Angkatan 2016', status: 'new' },
+      galih: { name: 'Galih Prameswara', initials: 'GP', headline: 'Analis Keamanan Informasi · Teknologi · Angkatan 2015', status: 'closed' },
+    };
+    const body = document.body;
+    const wide = matchMedia('(min-width: 768px)');
+    const find = (selector) => document.querySelector(selector);
+    const findAll = (selector) => [...document.querySelectorAll(selector)];
+    const log = find('#log');
+    const thread = find('#thread');
+    const placeholder = find('#placeholder');
+    const search = find('#search');
+    const message = find('#message');
+    const intro = find('#intro');
+    const row = (id) => find(`[data-conv="${id}"]`);
+    const firstName = (id) => people[id].name.split(' ')[0];
+    const clock = () => new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+    let box = 'inbox';
+    let active = null;
+
+    // The Tailwind browser build styles the page after this script, so keep the newest message in view on resize.
+    new ResizeObserver(() => { log.scrollTop = log.scrollHeight; }).observe(log);
+
+    function threadList(id) {
+      let list = find(`[data-thread="${id}"]`);
+      if (!list) {
+        list = document.createElement('ol');
+        list.className = 'mt-auto space-y-2';
+        list.dataset.thread = id;
+        log.append(list);
+      }
+      return list;
+    }
+
+    function updateCounts() {
+      const requests = findAll('[data-list="request"] [data-conv]').length;
+      const requestCount = find('[data-request-count]');
+      requestCount.textContent = requests;
+      requestCount.hidden = requests === 0;
+      const unread = findAll('[data-list="inbox"] .conv[data-unread]').length + requests;
+      const badge = find('[data-msg-count]');
+      badge.textContent = unread;
+      badge.hidden = unread === 0;
+      find('[data-msg-link]').setAttribute('aria-label', unread ? `Pesan, ${unread} belum dibaca` : 'Pesan');
+    }
+
+    function filterList() {
+      const term = search.value.trim().toLowerCase();
+      let shown = 0;
+      findAll('[data-list]').forEach((list) => { list.hidden = list.dataset.list !== box; });
+      findAll(`[data-list="${box}"] [data-conv]`).forEach((item) => {
+        item.hidden = !item.querySelector('.conv-name').textContent.toLowerCase().includes(term);
+        if (!item.hidden) shown += 1;
+      });
+      const empty = find('[data-list-empty]');
+      empty.hidden = shown > 0;
+      const art = find('[data-list-empty-art]');
+      art.src = '../../assets/illustrations/' + (term ? 'empty-search' : 'empty-messages') + '.svg';
+      // From md up the thread column already shows the empty-inbox picture.
+      art.classList.toggle('md:hidden', !term);
+      find('[data-list-empty-text]').textContent = term ? 'Tidak ada percakapan dengan nama itu.' : box === 'request' ? 'Tidak ada permintaan pesan yang menunggu.' : 'Belum ada percakapan.';
+    }
+
+    function setBox(next) {
+      box = next;
+      findAll('[data-box-button]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.boxButton === box)));
+      filterList();
+    }
+
+    function showPlaceholder(title, text, action, run) {
+      thread.hidden = true;
+      placeholder.hidden = false;
+      find('[data-placeholder-art]').hidden = true;
+      find('[data-placeholder-title]').textContent = title;
+      find('[data-placeholder-text]').textContent = text;
+      const button = find('[data-placeholder-action]');
+      button.hidden = !action;
+      button.textContent = action || '';
+      button.onclick = run || null;
+    }
+
+    function renderFooter() {
+      const person = people[active];
+      findAll('[data-footer]').forEach((part) => { part.hidden = part.dataset.footer !== person.status; });
+      find('[data-block-label]').textContent = person.status === 'blocked' ? 'Buka blokir' : 'Blokir';
+      const empty = find('[data-thread-empty]');
+      const hasMessages = threadList(active).children.length > 0;
+      empty.hidden = hasMessages;
+      empty.textContent = person.status === 'closed' ? 'Belum ada pesan.' : `Belum ada pesan. Pesan pertama Anda dikirim sebagai permintaan kepada ${firstName(active)}.`;
+    }
+
+    function open(id) {
+      if (!people[id]) return;
+      active = id;
+      const person = people[id];
+      thread.hidden = false;
+      placeholder.hidden = true;
+      body.dataset.view = 'thread';
+      find('#thread-name').textContent = person.name;
+      find('[data-peer-initials]').textContent = person.initials;
+      find('[data-peer-headline]').textContent = person.headline;
+      findAll('[data-peer-first]').forEach((node) => { node.textContent = firstName(id); });
+      find('[data-profile-link]').hidden = !person.profile;
+      find('[data-profile-missing]').hidden = Boolean(person.profile);
+      threadList(id);
+      findAll('[data-thread]').forEach((list) => { list.hidden = list.dataset.thread !== id; });
+      message.value = '';
+      intro.value = '';
+      find('[data-intro-count]').textContent = '0';
+      find('#message-error').textContent = '';
+      find('#intro-error').textContent = '';
+      findAll('[data-conv] .conv').forEach((link) => link.removeAttribute('aria-current'));
+      const item = row(id);
+      if (item) {
+        const link = item.querySelector('.conv');
+        link.setAttribute('aria-current', 'true');
+        setBox(item.parentElement.dataset.list);
+        if (person.status !== 'incoming') {
+          link.removeAttribute('data-unread');
+          link.querySelector('[data-unread-count]')?.remove();
+        }
+      }
+      renderFooter();
+      updateCounts();
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function closeThread() {
+      active = null;
+      body.dataset.view = 'list';
+      findAll('[data-conv] .conv').forEach((link) => link.removeAttribute('aria-current'));
+      showPlaceholder('Pilih percakapan', 'Buka salah satu nama di daftar untuk membaca pesannya.');
+    }
+
+    function remember(id) {
+      const url = new URL(location.href);
+      if (id) url.searchParams.set('id', id); else url.searchParams.delete('id');
+      url.searchParams.delete('keadaan');
+      try { history.pushState({ id }, '', url); } catch { /* file previews may refuse history changes */ }
+    }
+
+    // Moves a conversation to the top of the inbox, creating its row when needed.
+    function touch(id, preview) {
+      let item = row(id);
+      if (!item) {
+        item = row('lintang')?.cloneNode(true) ?? row('nara').cloneNode(true);
+        item.dataset.conv = id;
+        item.querySelector('.conv').setAttribute('href', `index.html?id=${id}`);
+        item.querySelector('.avatar').textContent = people[id].initials;
+        item.querySelector('.conv-name').textContent = people[id].name;
+        item.querySelector('.conv').setAttribute('aria-current', 'true');
+      }
+      item.querySelector('[data-preview]').textContent = preview;
+      item.querySelector('[data-when]').textContent = clock();
+      find('[data-list="inbox"]').prepend(item);
+      setBox('inbox');
+      applyThemeToLinks();
+    }
+
+    function addMessage(text) {
+      const item = document.createElement('li');
+      item.className = 'msg msg-own';
+      const bubble = document.createElement('p');
+      bubble.className = 'bubble';
+      const sender = document.createElement('span');
+      sender.className = 'sr-only';
+      sender.textContent = 'Anda: ';
+      bubble.append(sender, text);
+      const time = document.createElement('span');
+      time.className = 'msg-time';
+      time.textContent = clock();
+      item.append(bubble, time);
+      threadList(active).append(item);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function ask(title, text, confirmLabel, run) {
+      const dialog = find('#confirm-dialog');
+      find('#confirm-title').textContent = title;
+      find('#confirm-text').textContent = text;
+      find('#confirm-button').textContent = confirmLabel;
+      dialog.returnValue = '';
+      dialog.onclose = () => { if (dialog.returnValue === 'confirm') run(); };
+      dialog.showModal();
+    }
+
+    function removeConversation() {
+      row(active)?.remove();
+      threadList(active).replaceChildren();
+      closeThread();
+      remember(null);
+      filterList();
+      updateCounts();
+    }
+
+    const actions = {
+      accept() {
+        people[active].status = 'accepted';
+        const item = row(active);
+        item.querySelector('.conv').removeAttribute('data-unread');
+        find('[data-list="inbox"]').prepend(item);
+        setBox('inbox');
+        const note = document.createElement('li');
+        note.className = 'day';
+        note.textContent = 'Permintaan pesan diterima';
+        threadList(active).append(note);
+        renderFooter();
+        updateCounts();
+        message.focus();
+      },
+      decline() {
+        const name = firstName(active);
+        ask('Tolak permintaan?', `${name} tidak diberi tahu dan tidak bisa mengirim permintaan lagi kepada Anda.`, 'Tolak permintaan', () => {
+          people[active].status = 'closed';
+          removeConversation();
+          notify('Permintaan ditolak.');
+        });
+      },
+      cancel() {
+        ask('Batalkan permintaan?', `Pesan perkenalan Anda ditarik dari ${firstName(active)}.`, 'Batalkan permintaan', () => {
+          people[active].status = 'new';
+          removeConversation();
+          notify('Permintaan dibatalkan.');
+        });
+      },
+      block() {
+        if (people[active].status === 'blocked') { actions.unblock(); return; }
+        const name = firstName(active);
+        ask(`Blokir ${name}?`, `Kalian tidak bisa saling mengirim pesan. ${name} tidak diberi tahu.`, 'Blokir', () => {
+          people[active].before = people[active].status;
+          people[active].status = 'blocked';
+          renderFooter();
+          notify(`${name} diblokir.`);
+        });
+      },
+      unblock() {
+        people[active].status = people[active].before;
+        renderFooter();
+        notify(`Blokir ${firstName(active)} dibuka.`);
+      },
+      report() {
+        const dialog = find('#report-dialog');
+        dialog.returnValue = '';
+        dialog.onclose = () => { if (dialog.returnValue === 'report') notify('Laporan contoh dikirim ke moderator.'); };
+        dialog.showModal();
+      },
+    };
+    findAll('[data-action]').forEach((button) => button.addEventListener('click', () => {
+      closeMenus();
+      actions[button.dataset.action]();
+    }));
+
+    find('[data-send="message"]').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = message.value.trim();
+      find('#message-error').textContent = text ? '' : 'Tulis pesan sebelum mengirim.';
+      if (!text) { message.focus(); return; }
+      addMessage(text);
+      touch(active, `Anda: ${text}`);
+      message.value = '';
+      message.focus();
+    });
+    message.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.shiftKey || event.isComposing || !matchMedia('(pointer: fine)').matches) return;
+      event.preventDefault();
+      message.form.requestSubmit();
+    });
+    intro.addEventListener('input', () => { find('[data-intro-count]').textContent = intro.value.length; });
+    find('[data-send="request"]').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = intro.value.trim();
+      find('#intro-error').textContent = text ? '' : 'Tulis pesan perkenalan sebelum mengirim.';
+      if (!text) { intro.focus(); return; }
+      addMessage(text);
+      people[active].status = 'outgoing';
+      touch(active, 'Menunggu persetujuan');
+      renderFooter();
+      remember(active);
+    });
+
+    log.addEventListener('click', (event) => {
+      const retry = event.target.closest('[data-retry]');
+      if (!retry) return;
+      const item = retry.closest('li');
+      const time = item.querySelector('.msg-time');
+      item.removeAttribute('data-failed');
+      time.className = 'msg-time';
+      time.textContent = clock();
+      touch('bima', 'Anda: Bagus, nanti malam saya baca.');
+      notify('Pesan terkirim.');
+      message.focus();
+    });
+
+    findAll('[data-box-button]').forEach((button) => button.addEventListener('click', () => setBox(button.dataset.boxButton)));
+    search.addEventListener('input', filterList);
+
+    find('[data-list="inbox"]').parentElement.addEventListener('click', (event) => {
+      const link = event.target.closest('.conv');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const id = link.closest('[data-conv]').dataset.conv;
+      open(id);
+      remember(id);
+      if (!wide.matches) { window.scrollTo(0, 0); find('[data-back]').focus(); }
+    });
+    find('[data-back]').addEventListener('click', (event) => {
+      event.preventDefault();
+      body.dataset.view = 'list';
+      row(active)?.querySelector('.conv').focus();
+      if (history.state?.id) { history.back(); return; }
+      const url = new URL(location.href);
+      url.searchParams.delete('id');
+      try { history.replaceState(null, '', url); } catch { /* file previews may refuse history changes */ }
+    });
+    addEventListener('popstate', () => {
+      const id = new URLSearchParams(location.search).get('id');
+      if (id) open(id);
+      else if (wide.matches) open(active || 'nara');
+      else body.dataset.view = 'list';
+    });
+
+    const newDialog = find('#new-dialog');
+    const peopleSearch = find('#people-search');
+    find('#new-message').addEventListener('click', () => {
+      peopleSearch.value = '';
+      peopleSearch.dispatchEvent(new Event('input'));
+      newDialog.showModal();
+    });
+    peopleSearch.addEventListener('input', () => {
+      const term = peopleSearch.value.trim().toLowerCase();
+      let shown = 0;
+      findAll('[data-person]').forEach((item) => {
+        item.hidden = !people[item.dataset.person].name.toLowerCase().includes(term);
+        if (!item.hidden) shown += 1;
+      });
+      find('[data-people-empty]').hidden = shown > 0;
+    });
+    findAll('[data-start]').forEach((button) => button.addEventListener('click', () => {
+      newDialog.close();
+      open(button.dataset.start);
+      remember(button.dataset.start);
+      if (people[active].status === 'new') intro.focus();
+    }));
+
+    find('#new-message').disabled = false;
+    find('[data-send="message"] button').disabled = false;
+
+    const params = new URLSearchParams(location.search);
+    const state = params.get('keadaan');
+    updateCounts();
+    if (state === 'kosong') {
+      findAll('[data-conv]').forEach((item) => item.remove());
+      setBox('inbox');
+      updateCounts();
+      showPlaceholder('Belum ada pesan', 'Mulai dari profil alumni atau tombol Pesan baru.', 'Pesan baru', () => find('#new-message').click());
+      find('[data-placeholder-art]').hidden = false;
+    } else if (state === 'memuat' || state === 'galat') {
+      findAll('[data-list]').forEach((list) => { list.hidden = true; });
+      search.disabled = true;
+      findAll('[data-box-button], #new-message').forEach((button) => { button.disabled = true; });
+      if (state === 'memuat') {
+        find('[data-list-loading]').hidden = false;
+        showPlaceholder('Memuat percakapan', 'Daftar pesan Anda sedang diambil.');
+        placeholder.setAttribute('role', 'status');
+      } else {
+        body.dataset.view = 'thread';
+        showPlaceholder('Pesan gagal dimuat', 'Periksa koneksi internet, lalu coba lagi. Pesan Anda tidak hilang.', 'Coba lagi', () => { location.href = 'index.html'; });
+      }
+    } else if (params.get('id')) {
+      open(params.get('id'));
+    } else if (wide.matches) {
+      open('nara');
+      body.dataset.view = 'list';
+    } else {
+      row('nara').querySelector('.conv').removeAttribute('aria-current');
+    }
+  </script>
+</body>
+</html>

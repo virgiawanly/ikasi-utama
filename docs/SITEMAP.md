@@ -21,14 +21,18 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
 ├── Public Website [G]
 │   ├── Beranda [P]
 │   │   ├── Pengenalan, statistik agregat [S]
-│   │   ├── Kegiatan mendatang [S]
-│   │   └── Berita dan cerita alumni [S]
+│   │   ├── Profil singkat IKASI [S]
+│   │   ├── Kegiatan mendatang / lowongan / berita publik [S]
+│   │   └── Cara menjadi anggota [S]
 │   ├── Tentang Kami [P]
 │   │   ├── Profil, visi dan misi [S]
 │   │   └── Struktur kepengurusan [S]
 │   ├── Kegiatan [P]
 │   │   ├── Mendatang / sebelumnya [S]
 │   │   └── Detail kegiatan publik [P]
+│   ├── Lowongan [P]
+│   │   ├── Pekerjaan / kontrak / magang / pencarian [S]
+│   │   └── Detail lowongan publik [P]
 │   ├── Berita [P]
 │   │   ├── Berita organisasi / pengumuman / cerita alumni [S]
 │   │   └── Detail artikel publik [P]
@@ -56,21 +60,16 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
 ├── Member Platform [G]
 │   ├── Beranda [P]
 │   │   ├── Ringkasan profil dan pengumuman [S]
-│   │   └── Diskusi, komunitas, kegiatan, peluang karier [S]
+│   │   ├── Feed diskusi dan artikel berita [S]
+│   │   │   └── Terbaru / aktif / tersemat / pencarian [S]
+│   │   ├── Buat dan edit diskusi di tempat [S]
+│   │   ├── Komentar / balasan (maks. 2 tingkat) / reaksi / simpan / laporkan [S]
+│   │   └── Komunitas, kegiatan, peluang karier [S]
 │   ├── Alumni [G]
 │   │   ├── Direktori Alumni [P]
 │   │   │   └── Cari / program / angkatan / tahun lulus / profesi / industri / skill [S]
 │   │   └── Detail Profil Alumni [P]
 │   │       └── Umum / akademik / profesional / keahlian / tautan [S]
-│   ├── Forum [G]
-│   │   ├── Semua Diskusi [P]
-│   │   │   └── Terbaru / aktif / tersemat / kategori / pencarian [S]
-│   │   ├── Detail Diskusi [P]
-│   │   │   └── Komentar / balasan / reaksi / simpan / laporkan [S]
-│   │   ├── Buat Diskusi [P]
-│   │   ├── Edit Diskusi [S] (reuse composer)
-│   │   ├── Diskusi Saya [S]
-│   │   └── Diskusi Tersimpan [S]
 │   ├── Komunitas [G]
 │   │   ├── Jelajahi Komunitas [P]
 │   │   │   └── Komunitas saya / pencarian / kategori [S]
@@ -79,7 +78,7 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
 │   │   ├── Detail Komunitas [P]
 │   │   │   ├── Ringkasan / diskusi / anggota / tentang / peraturan [S]
 │   │   │   ├── Gabung / ajukan keanggotaan / keluar [S]
-│   │   │   └── Detail diskusi dan composer (reuse Forum) [S]
+│   │   │   └── Diskusi dan composer (reuse feed Beranda) [S]
 │   │   └── Kelola Komunitas [P]
 │   │       └── Informasi / visibilitas / permintaan / anggota / moderator / moderasi [S]
 │   ├── Kegiatan [G]
@@ -116,6 +115,10 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
 │   ├── Berita dan Pengumuman [P]
 │   │   ├── Berita / pengumuman / cerita alumni / kategori [S]
 │   │   └── Detail Artikel [P]
+│   ├── Pesan [P]
+│   │   ├── Kotak masuk / permintaan / pencarian [S]
+│   │   ├── Percakapan / pesan baru [S]
+│   │   └── Terima / tolak / blokir / laporkan [S]
 │   ├── Tersimpan [P] (optional consolidated shortcut)
 │   │   └── Diskusi dan lowongan [S]
 │   ├── Notifikasi [P]
@@ -129,7 +132,7 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
 │       ├── Keamanan [P]
 │       │   └── Kata sandi / sesi [S]
 │       ├── Privasi [P]
-│       │   └── Visibilitas profil / kontak / profesional [S]
+│       │   └── Visibilitas profil / kontak / profesional / permintaan pesan / blokir [S]
 │       ├── Preferensi Notifikasi [P]
 │       └── Data dan Bantuan [P]
 │           └── Permintaan data / penonaktifan / dukungan [S]
@@ -150,8 +153,7 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
     │       ├── Import CSV [P]
     │       ├── Riwayat Import dan Hasil Validasi [P]
     │       └── Duplikat / export CSV (authorized) [S]
-    ├── Manajemen Forum [G]
-    │   ├── Kategori Forum [P]
+    ├── Manajemen Diskusi [G]
     │   ├── Daftar Diskusi [P]
     │   └── Detail Diskusi dan Moderasi [P]
     │       └── Komentar / sematkan / kunci / sembunyikan / pulihkan [S]
@@ -162,6 +164,7 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
     │       └── Informasi / anggota / moderator / keputusan / moderasi [S]
     ├── Manajemen Kegiatan [G]
     │   ├── Semua Kegiatan [P]
+    │   ├── Buat Kegiatan [P] (disetujui otomatis)
     │   ├── Pengajuan Kegiatan [P]
     │   ├── Detail Pengajuan dan Persetujuan [P]
     │   └── Detail Kegiatan [P]
@@ -182,6 +185,7 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
     │   ├── Semua Laporan [P]
     │   │   └── Filter jenis / status / riwayat [S]
     │   └── Detail Laporan [P]
+    │       └── Konten / percakapan yang dilaporkan / pelapor / tindakan [S]
     ├── Manajemen Organisasi [P]
     │   └── Universitas / fakultas / program studi [S]
     ├── Manajemen Hak Akses [P]
@@ -192,7 +196,7 @@ Ikatan Alumni Sistem Informasi Universitas Widyatama
         └── Organisasi / verifikasi / komunitas / kegiatan / publikasi / notifikasi / retensi [?]
 ```
 
-Forum category names, consolidated bookmarks, public informational page copy, exact route names and presentation groupings are design proposals, not new product policy. Policy pages are placeholders for approved institutional copy; they must not invent legal terms. No direct messaging, public full directory, student registration, recruitment pipeline, payments, or in-platform video.
+Consolidated bookmarks, public informational page copy, exact route names and presentation groupings are design proposals, not new product policy. Policy pages are placeholders for approved institutional copy; they must not invent legal terms. No group chat or message attachments, public full directory, student registration, recruitment pipeline, payments, or in-platform video.
 
 ## 3. Page and mockup inventory
 
@@ -206,6 +210,8 @@ Paths below are relative to `mockups/`. Each row represents one unique HTML temp
 | `public/about.html` | `/about` | Tentang kami |
 | `public/events.html` | `/events` | Kegiatan |
 | `public/event-detail.html` | `/events/[slug]` | Detail kegiatan publik |
+| `public/careers.html` | `/careers` | Lowongan publik |
+| `public/career-detail.html` | `/careers/[id]` | Detail lowongan publik |
 | `public/news.html` | `/news` | Berita |
 | `public/article-detail.html` | `/news/[slug]` | Detail artikel |
 | `public/alumni-profile.html` | `/people/[id]` | Profil publik opt-in |
@@ -233,12 +239,9 @@ Paths below are relative to `mockups/`. Each row represents one unique HTML temp
 
 | HTML reference | Proposed route | Purpose |
 |---|---|---|
-| `member/dashboard.html` | `/app` | Beranda |
+| `member/dashboard.html` | `/app` | Beranda dan feed diskusi; tautan langsung membuka posting di feed |
 | `member/alumni/index.html` | `/app/alumni` | Direktori |
 | `member/alumni/detail.html` | `/app/alumni/[id]` | Profil alumni |
-| `member/forum/index.html` | `/app/forum` | Diskusi, kategori, milik saya, tersimpan |
-| `member/forum/detail.html` | `/app/forum/[id]` | Detail dan balasan |
-| `member/forum/create.html` | `/app/forum/create (/app/forum/[id]/edit)` | Composer |
 | `member/communities/index.html` | `/app/communities` | Jelajahi dan komunitas saya |
 | `member/communities/create.html` | `/app/communities/create` | Buat atau ajukan |
 | `member/communities/proposals.html` | `/app/communities/proposals` | Pengajuan sendiri |
@@ -262,6 +265,7 @@ Paths below are relative to `mockups/`. Each row represents one unique HTML temp
 | `member/mentorship/manage.html` | `/app/mentorship/manage` | Ruang mentor |
 | `member/news/index.html` | `/app/news` | Berita |
 | `member/news/detail.html` | `/app/news/[slug]` | Detail artikel |
+| `member/messages/index.html` | `/app/messages (/app/messages/[id])` | Pesan dan permintaan pesan |
 | `member/saved.html` | `/app/saved` | Tersimpan (optional shortcut) |
 | `member/notifications.html` | `/app/notifications` | Notifikasi |
 | `member/profile/index.html` | `/app/profile` | Profil saya |
@@ -286,13 +290,13 @@ Paths below are relative to `mockups/`. Each row represents one unique HTML temp
 | `admin/references/detail.html` | `/admin/references/[id]` | Detail referensi |
 | `admin/references/import.html` | `/admin/references/import` | Import CSV |
 | `admin/references/imports.html` | `/admin/references/imports` | Riwayat dan hasil validasi |
-| `admin/forum/categories.html` | `/admin/forum/categories` | Kategori |
 | `admin/forum/index.html` | `/admin/forum` | Daftar diskusi |
 | `admin/forum/detail.html` | `/admin/forum/[id]` | Moderasi diskusi |
 | `admin/communities/index.html` | `/admin/communities` | Daftar komunitas |
 | `admin/communities/proposals.html` | `/admin/communities/proposals` | Antrean pengajuan |
 | `admin/communities/detail.html` | `/admin/communities/[id] (/admin/communities/proposals/[id])` | Detail dan review |
 | `admin/events/index.html` | `/admin/events` | Daftar kegiatan |
+| `admin/events/create.html` | `/admin/events/create` | Buat kegiatan |
 | `admin/events/proposals.html` | `/admin/events/proposals` | Antrean pengajuan |
 | `admin/events/proposal-detail.html` | `/admin/events/proposals/[id]` | Review dan keputusan |
 | `admin/events/detail.html` | `/admin/events/[id]` | Detail kegiatan |
@@ -318,12 +322,12 @@ Paths below are relative to `mockups/`. Each row represents one unique HTML temp
 
 | Area | Primary navigation | Secondary / contextual navigation |
 |---|---|---|
-| Public | Beranda, Tentang Kami, Kegiatan, Berita | Bantuan, Masuk, Daftar; legal links in footer |
+| Public | Beranda, Tentang Kami, Kegiatan, Lowongan, Berita | Masuk in the header; Bantuan, Daftar and legal links in the footer |
 | Auth/onboarding | Brand, progress steps where applicable | Bantuan, account settings, logout; no member navigation |
-| Member | Beranda, Alumni, Forum, Komunitas, Kegiatan | Karier, Mentoring, Berita, Tersimpan; notification and profile menus |
+| Member | Beranda, Alumni, Karier, Komunitas, Kegiatan | Mentoring, Berita, Tersimpan; message link, notification and profile menus |
 | Admin | Ringkasan, Keanggotaan, Aktivitas, Konten, Tata Kelola, Sistem | Scope indicator, breadcrumbs, back to member platform if eligible |
 
-Desktop member navigation may use a left rail with primary/secondary links and a compact top header. On mobile, use Beranda, Alumni, Forum, Komunitas, Lainnya as the proposed bottom navigation, with Kegiatan and secondary modules reachable from Lainnya; include an event shortcut on the dashboard. Admin mobile navigation uses a drawer and compact header rather than a second bottom bar. All navigation must indicate the current location and support keyboard use.
+Desktop member navigation uses a two-row top bar: logo, search, messages, notifications and the account menu above; primary links with icons and a Lainnya menu for secondary modules below. Public pages use a single header row instead: logo, text-only links without icons, theme toggle and Masuk; below the desktop breakpoint the links move into a menu. Following another member is an action on directory cards and profiles, not a separate page. Desktop admin navigation uses a grouped sidebar under a top bar. On mobile, use Beranda, Alumni, Karier, Komunitas, Lainnya as the proposed bottom navigation, with Kegiatan and secondary modules reachable from Lainnya; include an event shortcut on the dashboard. Admin mobile navigation uses a drawer and compact header rather than a second bottom bar. All navigation must indicate the current location and support keyboard use.
 
 ## 5. Access and visibility
 
@@ -347,18 +351,20 @@ Public home -> Register -> Verify email -> Identity -> Evidence if required
   -> Needs correction -> Identity/evidence -> Resubmit -> Status
 
 Member dashboard -> Alumni directory -> Alumni profile -> Professional link
-Forum -> Thread -> Reply/react/bookmark/report -> Notification -> Thread
+Member dashboard feed -> Reply/react/bookmark/report -> Notification -> Post in feed
 Community discovery -> Detail -> Join/request -> Permitted discussions -> Leave
 Events -> Proposal -> Review queue -> Approved -> Publish -> Register -> Attendance
+Admin events -> Create -> Approved -> Publish (no review)
 Careers -> Job detail -> External application (no internal ATS)
 Mentorship -> Mentor detail -> Request -> Accept/decline -> External coordination -> Close
 Admin dashboard -> Queue -> Detail -> Authorized decision -> Audit event
+Alumni profile -> Message request -> Accept/decline -> Conversation -> Block/report
 ```
 
 ## 7. Prototype gallery and link contract
 
 - `mockups/index.html` lists all existing HTML files grouped by area, with human-readable names and links. Mark missing files as planned; do not create broken links or claim approval.
-- Within nested pages, use actual relative paths (e.g. from `member/forum/detail.html` to `../alumni/detail.html`). Do not use future Next.js routes as browser links during mockup work.
+- Within nested pages, use actual relative paths (e.g. from `member/events/detail.html` to `../alumni/detail.html`). Do not use future Next.js routes as browser links during mockup work.
 - Link a single representative fictional record to its corresponding detail template. Use query parameters or lightweight in-page state for variants when helpful. No HTML includes, shared CSS/JS imports, or component runtime.
 - For unfinished destinations, use a clearly labeled disabled control or a local placeholder explanation, never a misleading dead button. All core journeys should be navigable once their mockups exist.
 - Include empty/loading/error, access restrictions and relevant status variants in the applicable page or gallery demo controls. Do not make one file per status or record unless explicitly requested.
