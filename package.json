@@ -1,0 +1,27 @@
+{
+	"name": "ikasi-utama-mvp",
+	"private": true,
+	"workspaces": [
+		"apps/*"
+	],
+	"type": "module",
+	"scripts": {
+		"dev": "turbo run dev",
+		"build": "turbo run build",
+		"lint": "biome check .",
+		"check": "biome check --write .",
+		"check-types": "turbo run check-types",
+		"db:push": "turbo run db:push -F web --",
+		"db:studio": "turbo run db:studio -F web --",
+		"db:generate": "turbo run db:generate -F web --",
+		"db:migrate": "turbo run db:migrate -F web --",
+		"env:generate": "pnpm --filter web run env:generate",
+		"auth:generate": "pnpm --filter web run auth:generate",
+		"postinstall": "pnpm run env:generate"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.7",
+		"turbo": "^2.11.11"
+	},
+	"packageManager": "pnpm@12.21.0"
+}
