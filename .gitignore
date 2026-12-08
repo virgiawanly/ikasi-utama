@@ -1,2 +1,27 @@
 # macOS system files
 .DS_Store
+
+# Dependencies
+node_modules
+
+# Build outputs
+.next/
+out/
+*.tsbuildinfo
+
+# Environment files: only the schema and example files are committed
+.env*
+!.env.schema
+!.env.example
+
+# Tooling
+.turbo
+coverage
+*.log
+*.pem
+.vercel
+
+# Editors
+.idea
+.vscode/*
+!.vscode/extensions.json
