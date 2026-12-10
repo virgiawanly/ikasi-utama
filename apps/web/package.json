@@ -13,6 +13,7 @@
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
 		"db:seed": "varlock run -- tsx src/server/db/seed/index.ts",
+		"email:preview": "varlock run -- tsx src/server/email/preview.ts",
 		"env:generate": "varlock codegen",
 		"auth:generate": "varlock run -- pnpm dlx auth@latest generate --config src/server/auth/index.ts --output src/server/db/schema/auth.ts --yes"
 	},

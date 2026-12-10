@@ -75,6 +75,7 @@ refuses to run when `NODE_ENV` is `production`. Every account uses the password
 | `pnpm services:up` / `services:down`                        | Start or stop local services (MailHog)                             |
 | `pnpm db:generate` / `db:migrate` / `db:push` / `db:studio` | Drizzle tasks (need a database)                                    |
 | `pnpm db:seed`                                              | Add the starting organization (`-- --dev-users` for test accounts) |
+| `pnpm email:preview`                                        | Send a sample of every email template to MailHog                   |
 | `pnpm env:generate`                                         | Regenerate `src/env.ts` after editing `.env.schema`                |
 | `pnpm auth:generate`                                        | Regenerate the Better Auth schema after changing auth options      |
 

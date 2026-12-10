@@ -18,6 +18,7 @@
 		"db:generate": "turbo run db:generate -F web --",
 		"db:migrate": "turbo run db:migrate -F web --",
 		"db:seed": "turbo run db:seed -F web --",
+		"email:preview": "pnpm --filter web run email:preview",
 		"env:generate": "pnpm --filter web run env:generate",
 		"auth:generate": "pnpm --filter web run auth:generate",
 		"postinstall": "pnpm run env:generate"
