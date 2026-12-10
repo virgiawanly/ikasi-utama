@@ -34,7 +34,11 @@ export async function requireSession(returnTo: string) {
 	return session;
 }
 
-async function requireVerifiedSession(returnTo: string) {
+/**
+ * A signed-in account with a confirmed email address, and what it may access.
+ * Pages that any such account may open, whatever its membership, use this.
+ */
+export async function requireVerifiedSession(returnTo: string) {
 	const session = await requireSession(returnTo);
 	if (!session.user.emailVerified) redirect(VERIFY_EMAIL);
 	const access = await getAccountAccess(session.user.id);
