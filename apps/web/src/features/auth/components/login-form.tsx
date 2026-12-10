@@ -12,6 +12,8 @@ import { Label, LabelHint } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/password-input";
 import { authClient } from "@/lib/auth-client";
 
+import { errorText, retryAfterSeconds, waitText } from "../form-errors";
+
 const loginSchema = z.object({
 	email: z
 		.string()
@@ -34,18 +36,7 @@ const UNEXPECTED_ERROR =
 	"Masuk gagal karena gangguan pada sistem. Coba lagi beberapa saat lagi.";
 
 function rateLimitMessage(retryAfter: number | null) {
-	const wait =
-		retryAfter && retryAfter > 0 ? `${retryAfter} detik` : "beberapa saat";
-	return `Terlalu banyak percobaan masuk. Coba lagi dalam ${wait}.`;
-}
-
-function errorText(errors: unknown[]) {
-	const first = errors[0];
-	if (typeof first === "string") return first;
-	if (first && typeof first === "object" && "message" in first) {
-		return String(first.message);
-	}
-	return undefined;
+	return `Terlalu banyak percobaan masuk. Coba lagi dalam ${waitText(retryAfter)}.`;
 }
 
 function signInErrorMessage(
@@ -89,8 +80,7 @@ export function LoginForm() {
 					{ email: value.email.trim(), password: value.password },
 					{
 						onError: ({ response }) => {
-							const header = response.headers.get("X-Retry-After");
-							retryAfter = header ? Number.parseInt(header, 10) : null;
+							retryAfter = retryAfterSeconds(response);
 						},
 					},
 				));

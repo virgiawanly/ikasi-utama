@@ -68,7 +68,7 @@ export const publicFooterNav: NavGroup[] = [
 		label: "Akun",
 		items: [
 			{ label: "Masuk", href: "/login", ready: true },
-			{ label: "Daftar", href: "/register" },
+			{ label: "Daftar", href: "/register", ready: true },
 		],
 	},
 ];
