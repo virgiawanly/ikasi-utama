@@ -271,10 +271,10 @@
 		.brand-surface[data-hall="bottom"] {
 			--hall-height: 132px;
 		}
-		/* Masthead (88px) above a 56px navigation row: the building's base sits
-		   at the bottom of the navigation row. */
+		/* Masthead (88px) above a 57px navigation row (56px plus its 1px top
+		   divider): the building's base sits at the bottom of the navigation row. */
 		.brand-surface[data-hall="top"] {
-			--hall-y: calc(100% + 56px);
+			--hall-y: calc(100% + 57px);
 		}
 	}
 	/* The same gradient without the drawing: public header and footer. */

@@ -119,7 +119,7 @@ export function MemberNavRow() {
 	return (
 		<nav
 			aria-label="Navigasi anggota"
-			className="brand-surface on-brand sticky top-0 z-30 hidden text-white lg:block"
+			className="brand-surface on-brand sticky top-0 z-30 hidden border-t border-white/12 text-white lg:block"
 			data-hall="bottom"
 		>
 			<div className="mx-auto w-full max-w-[1200px] px-6">
