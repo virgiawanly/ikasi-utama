@@ -11,8 +11,9 @@ import { Input } from "@/components/ui/input";
 import { Label, LabelHint } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/password-input";
 import { authClient } from "@/lib/auth-client";
+import { errorText } from "@/lib/form-errors";
 
-import { errorText, retryAfterSeconds, waitText } from "../form-errors";
+import { retryAfterSeconds, waitText } from "../form-errors";
 
 const loginSchema = z.object({
 	email: z

@@ -24,8 +24,9 @@ import {
 	PASSWORD_MIN_LENGTH,
 } from "@/lib/account-rules";
 import { authClient } from "@/lib/auth-client";
+import { errorText } from "@/lib/form-errors";
 
-import { errorText, retryAfterSeconds, waitText } from "../form-errors";
+import { retryAfterSeconds, waitText } from "../form-errors";
 import { RegistrationSteps } from "./registration-steps";
 import { ResendVerification } from "./resend-verification";
 
