@@ -5,76 +5,110 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.145 0 0);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
-	--secondary: oklch(0.97 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
-	--destructive: oklch(0.58 0.22 27);
-	--border: oklch(0.922 0 0);
-	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
+	/* Colors follow docs/DESIGN_SYSTEM.md section 2 and the mockup theme. */
+	--background: #f4f4f7;
+	--foreground: #1b1a22;
+	--body: #4a4855;
+	--card: #ffffff;
+	--card-foreground: #4a4855;
+	--popover: #ffffff;
+	--popover-foreground: #4a4855;
+	--primary: #26166c;
+	--primary-foreground: #ffffff;
+	--secondary: #edebf7;
+	--secondary-foreground: #26166c;
+	--muted: #f1f1f5;
+	--muted-foreground: #696775;
+	--accent: #fbefe3;
+	--accent-foreground: #8a4310;
+	--destructive: #b42318;
+	--destructive-foreground: #ffffff;
+	--border: #e9e8ee;
+	--input: #d6d4de;
+	--ring: #5b43b5;
+	--brand-primary: #26166c;
+	--brand-secondary: #df731a;
+	--brand-text: #26166c;
+	--brand-text-hover: #5a43c4;
+	--header: #26166c;
+	--header-muted: #d3cdef;
+	--success: #166534;
+	--success-surface: #e9f7ed;
+	--warning: #92400e;
+	--warning-surface: #fdf3df;
+	--danger-surface: #fdecec;
 	--chart-1: oklch(0.809 0.105 251.813);
 	--chart-2: oklch(0.623 0.214 259.815);
 	--chart-3: oklch(0.546 0.245 262.881);
 	--chart-4: oklch(0.488 0.243 264.376);
 	--chart-5: oklch(0.424 0.199 265.638);
-	--radius: 0.625rem;
-	--sidebar: oklch(0.985 0 0);
-	--sidebar-foreground: oklch(0.145 0 0);
-	--sidebar-primary: oklch(0.205 0 0);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.97 0 0);
-	--sidebar-accent-foreground: oklch(0.205 0 0);
-	--sidebar-border: oklch(0.922 0 0);
-	--sidebar-ring: oklch(0.708 0 0);
+	--radius: 8px;
+	--sidebar: #ffffff;
+	--sidebar-foreground: #1b1a22;
+	--sidebar-primary: #26166c;
+	--sidebar-primary-foreground: #ffffff;
+	--sidebar-accent: #edebf7;
+	--sidebar-accent-foreground: #26166c;
+	--sidebar-border: #e9e8ee;
+	--sidebar-ring: #5b43b5;
 }
 
 .dark {
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-	--card: oklch(0.205 0 0);
-	--card-foreground: oklch(0.985 0 0);
-	--popover: oklch(0.205 0 0);
-	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.87 0 0);
-	--primary-foreground: oklch(0.205 0 0);
-	--secondary: oklch(0.269 0 0);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.371 0 0);
-	--accent-foreground: oklch(0.985 0 0);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
-	--chart-1: oklch(0.809 0.105 251.813);
-	--chart-2: oklch(0.623 0.214 259.815);
-	--chart-3: oklch(0.546 0.245 262.881);
-	--chart-4: oklch(0.488 0.243 264.376);
-	--chart-5: oklch(0.424 0.199 265.638);
-	--sidebar: oklch(0.205 0 0);
-	--sidebar-foreground: oklch(0.985 0 0);
-	--sidebar-primary: oklch(0.488 0.243 264.376);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.269 0 0);
-	--sidebar-accent-foreground: oklch(0.985 0 0);
-	--sidebar-border: oklch(1 0 0 / 10%);
-	--sidebar-ring: oklch(0.556 0 0);
+	--background: #18191c;
+	--foreground: #ededf0;
+	--body: #c2c3ca;
+	--card: #222327;
+	--card-foreground: #c2c3ca;
+	--popover: #2a2b30;
+	--popover-foreground: #c2c3ca;
+	--primary: #4b38ad;
+	--primary-foreground: #ffffff;
+	--secondary: #2e2c42;
+	--secondary-foreground: #d3cdf3;
+	--muted: #2c2d32;
+	--muted-foreground: #a0a1aa;
+	--accent: #392919;
+	--accent-foreground: #f5bd88;
+	--destructive: #ffb4a9;
+	--destructive-foreground: #42120d;
+	--border: #313238;
+	--input: #45464e;
+	--ring: #8f82d9;
+	--brand-text: #aea4e6;
+	--brand-text-hover: #d0caf5;
+	--header: #222327;
+	--success: #9fddb0;
+	--success-surface: #203229;
+	--warning: #ffd093;
+	--warning-surface: #392b1d;
+	--danger-surface: #412723;
+	--sidebar: #222327;
+	--sidebar-foreground: #ededf0;
+	--sidebar-primary: #4b38ad;
+	--sidebar-primary-foreground: #ffffff;
+	--sidebar-accent: #2e2c42;
+	--sidebar-accent-foreground: #d3cdf3;
+	--sidebar-border: #313238;
+	--sidebar-ring: #8f82d9;
+	color-scheme: dark;
 }
 
 @theme inline {
-	--font-sans: "Inter Variable", sans-serif;
+	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+	--font-heading: var(--font-instrument-sans), var(--font-sans);
+	--color-body: var(--body);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-brand-primary: var(--brand-primary);
+	--color-brand-secondary: var(--brand-secondary);
+	--color-brand-text: var(--brand-text);
+	--color-brand-text-hover: var(--brand-text-hover);
+	--color-header: var(--header);
+	--color-header-muted: var(--header-muted);
+	--color-success: var(--success);
+	--color-success-surface: var(--success-surface);
+	--color-warning: var(--warning);
+	--color-warning-surface: var(--warning-surface);
+	--color-danger-surface: var(--danger-surface);
 	--color-sidebar-ring: var(--sidebar-ring);
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -120,9 +154,57 @@
 		@apply border-border outline-ring/50;
 	}
 	body {
-		@apply font-sans bg-background text-foreground;
+		@apply font-sans bg-background text-[15px] leading-[23px] text-body;
+	}
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-heading text-foreground;
 	}
 	html {
 		@apply font-sans;
+	}
+}
+
+@layer components {
+	/* Brand surface of the header (DESIGN_SYSTEM.md section 8): a violet
+	   gradient with the campus main hall faint on the right. The drawing is
+	   2720x860, so half its width is 1.58 times its height. */
+	.brand-surface {
+		--hall-height: 80px;
+		--hall-x: calc(100% - 232px + var(--hall-height) * 1.58);
+		--surface-from: #25156b;
+		--surface-to: #263770;
+		background-color: var(--header);
+		background-image:
+			linear-gradient(
+				90deg,
+				color-mix(in srgb, var(--surface-from) 50%, transparent),
+				color-mix(in srgb, var(--surface-to) 50%, transparent)
+			),
+			url("/images/mainhall.svg"),
+			linear-gradient(90deg, var(--surface-from), var(--surface-to));
+		background-repeat: no-repeat;
+		background-origin: border-box;
+		background-size:
+			100% 100%,
+			auto var(--hall-height),
+			100% 100%;
+		background-position:
+			0 0,
+			var(--hall-x) 100%,
+			0 0;
+	}
+	.dark .brand-surface {
+		--surface-from: #222327;
+		--surface-to: #222327;
+		box-shadow: 0 1px 0 #3a3b42;
+	}
+	@media (max-width: 767px) {
+		.brand-surface {
+			--hall-height: 60px;
+			--hall-x: calc(100% + var(--hall-height) * 0.36);
+		}
 	}
 }
