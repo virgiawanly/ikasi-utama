@@ -1,0 +1,13 @@
+# Supporting services for local development only. Start with
+# `pnpm services:up` and stop with `pnpm services:down`.
+name: ikasi-utama-dev
+
+services:
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    # The image is published for amd64 only; Apple Silicon runs it emulated.
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:1025:1025" # SMTP
+      - "127.0.0.1:8025:8025" # Web UI and API
+    restart: unless-stopped
