@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" aria-hidden="true">
+  <!-- Verification email on its way. Used on auth/verify-email.html. -->
+
+  <!-- envelope back -->
+  <path fill="#b9b7c6" d="M108 118l92-62 92 62z"/>
+
+  <!-- letter -->
+  <rect x="132" y="68" width="136" height="130" rx="10" fill="#e9e8ee"/>
+  <circle cx="200" cy="106" r="21" fill="#4b38ad"/>
+  <path d="M190 106l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="158" y="138" width="84" height="8" rx="4" fill="#ffffff"/>
+  <rect x="170" y="154" width="60" height="8" rx="4" fill="#ffffff"/>
+
+  <!-- envelope front -->
+  <path fill="#d6d4de" d="M108 118l92 60 92-60v98a10 10 0 0 1-10 10H118a10 10 0 0 1-10-10z"/>
+  <path fill="#cbc9d6" d="M108 118l66 43-66 54zM292 118l-66 43 66 54z"/>
+  <path fill="#dedde6" d="M111 222l76-57q13-9 26 0l76 57q-3 4-8 4H119q-5 0-8-4z"/>
+
+  <!-- paper plane and its trail -->
+  <path d="M276 110c28 0 44-14 38-30-5-17-27-9-16 4 10 12 34 4 40-28" fill="none" stroke="#b9b7c6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8"/>
+  <path fill="#df731a" d="M320 44l54-24-18 52-11-19z"/>
+  <path fill="#f5bd88" d="M345 53l29-33-54 24z"/>
+
+  <circle cx="86" cy="96" r="9" fill="#e9e8ee"/>
+  <circle cx="102" cy="66" r="4" fill="#8f82d9"/>
+  <circle cx="82" cy="168" r="7" fill="none" stroke="#d6d4de" stroke-width="4"/>
+</svg>

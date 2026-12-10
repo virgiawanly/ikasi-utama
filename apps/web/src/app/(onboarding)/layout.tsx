@@ -2,8 +2,9 @@ import { AuthShell } from "@/components/layout/auth-shell";
 import { SignOutButton } from "@/features/auth/components/sign-out-button";
 
 /**
- * Signed-in pages before membership: email verification and the alumni
- * verification steps. Only Bantuan, account settings and logout, no member
+ * Signed-in pages before membership: the alumni verification steps. Email
+ * verification lives under `(auth)`, since a verification link can open it
+ * signed out. Only Bantuan, account settings and logout, no member
  * navigation (SITEMAP.md section 4).
  */
 export default function OnboardingLayout({ children }: LayoutProps<"/">) {
