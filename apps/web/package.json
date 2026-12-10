@@ -37,6 +37,7 @@
 		"drizzle-orm": "catalog:",
 		"next": "^16.4.6",
 		"next-themes": "catalog:",
+		"nodemailer": "10.6.1",
 		"pg": "^8.23.1",
 		"react": "catalog:",
 		"react-dom": "catalog:",
