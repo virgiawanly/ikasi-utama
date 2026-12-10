@@ -4,6 +4,10 @@ Transactional email: account verification, password reset and notices.
 Delivery settings and providers per environment are in the
 [root README](../../../../../README.md#email).
 
+Better Auth sends the verification and password reset emails through the
+hooks in [`server/auth/index.ts`](../auth/index.ts), after the response is
+sent. Other features call `sendEmail` with a template directly.
+
 ```text
 email/
 ├── mailer.ts          sendEmail(to, message) over SMTP
