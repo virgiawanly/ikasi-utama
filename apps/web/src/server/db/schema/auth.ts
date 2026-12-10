@@ -20,6 +20,9 @@ export const user = pgTable("user", {
 		.defaultNow()
 		.$onUpdate(() => /* @__PURE__ */ new Date())
 		.notNull(),
+	status: text("status", { enum: ["active", "suspended", "deactivated"] })
+		.default("active")
+		.notNull(),
 });
 
 export const session = pgTable(

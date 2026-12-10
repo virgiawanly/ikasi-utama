@@ -2,6 +2,7 @@
 // `pnpm auth:generate` cannot load a config that includes it.
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
+import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 
 import { ENV } from "@/env";
@@ -14,6 +15,39 @@ export const auth = betterAuth({
 		schema,
 	}),
 	trustedOrigins: [ENV.BETTER_AUTH_URL],
+	user: {
+		additionalFields: {
+			// `active`, `suspended` or `deactivated`. Set by administrators only.
+			// A suspended account can still sign in and read (PRD 9.9); a
+			// deactivated one cannot sign in.
+			status: {
+				type: ["active", "suspended", "deactivated"],
+				required: true,
+				defaultValue: "active",
+				input: false,
+			},
+		},
+	},
+	databaseHooks: {
+		session: {
+			create: {
+				before: async (session) => {
+					const owner = await db.query.user.findFirst({
+						columns: { status: true },
+						where: { id: session.userId },
+					});
+					// Runs only after the password matched, so this message does not
+					// reveal whether an email is registered.
+					if (owner?.status === "deactivated") {
+						throw new APIError("FORBIDDEN", {
+							code: "ACCOUNT_DEACTIVATED",
+							message: "This account has been deactivated.",
+						});
+					}
+				},
+			},
+		},
+	},
 	emailAndPassword: {
 		enabled: true,
 		// Closed until the registration and alumni verification flow exists.
