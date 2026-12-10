@@ -27,7 +27,17 @@ BETTER_AUTH_URL=http://localhost:3001
 DATABASE_URL=         # postgresql://USER:PASSWORD@HOST:5432/DATABASE
 ```
 
-Never commit this file. Create the tables, add the starting organization
+Never commit this file.
+
+Local supporting services run with Docker Compose from `compose.dev.yaml`. It
+holds MailHog, which catches every email the app sends; read them at
+<http://localhost:8025>.
+
+```bash
+pnpm services:up
+```
+
+Create the tables, add the starting organization
 (Universitas Widyatama → Fakultas Teknik → Sistem Informasi), then start the app
 at <http://localhost:3001>:
 
@@ -59,6 +69,7 @@ refuses to run when `NODE_ENV` is `production`. Every account uses the password
 | `pnpm lint`                                                 | Check formatting and lint rules without changing files        |
 | `pnpm check`                                                | Apply safe Biome fixes                                        |
 | `pnpm check-types`                                          | Type-check the app                                            |
+| `pnpm services:up` / `services:down`                        | Start or stop local services (MailHog)                        |
 | `pnpm db:generate` / `db:migrate` / `db:push` / `db:studio` | Drizzle tasks (need a database)                               |
 | `pnpm db:seed`                                              | Add the starting organization (`-- --dev-users` for test accounts) |
 | `pnpm env:generate`                                         | Regenerate `src/env.ts` after editing `.env.schema`           |
