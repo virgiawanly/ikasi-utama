@@ -19,6 +19,18 @@ export const auth = betterAuth({
 		// Closed until the registration and alumni verification flow exists.
 		disableSignUp: true,
 	},
+	// AUTH-05. Better Auth only limits requests that reach its HTTP handler, so
+	// sign-in must go through `authClient`, not `auth.api` in a Server Action.
+	// Counters live in the database so they survive restarts and are shared by
+	// every server instance. Enabled in development too, so the limit can be
+	// tried locally.
+	rateLimit: {
+		enabled: true,
+		storage: "database",
+		customRules: {
+			"/sign-in/email": { window: 60, max: 5 },
+		},
+	},
 	secret: ENV.BETTER_AUTH_SECRET,
 	baseURL: ENV.BETTER_AUTH_URL,
 	plugins: [nextCookies()],
