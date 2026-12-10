@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
+import { Panel } from "@/components/ui/panel";
 import { LoginForm } from "@/features/auth/components/login-form";
+import { getAccountAccess } from "@/server/auth/access";
 import { resolveSignedInPath } from "@/server/auth/redirect";
 import { getSession } from "@/server/auth/session";
 
@@ -16,13 +18,18 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
 	// Also runs after a successful sign-in, when the form refreshes this page.
 	if (session) {
+		const access = await getAccountAccess(session.user.id);
 		redirect(
-			resolveSignedInPath(session.user, typeof next === "string" ? next : null),
+			resolveSignedInPath(
+				session.user,
+				access,
+				typeof next === "string" ? next : null,
+			),
 		);
 	}
 
 	return (
-		<div className="border-border border-t-brand-secondary bg-card text-card-foreground rounded-lg border border-t-3 px-5 py-6 md:px-8 md:py-8">
+		<Panel accent className="px-5 py-6 md:px-8 md:py-8">
 			<h1 className="text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]">
 				Masuk ke IKASI
 			</h1>
@@ -31,6 +38,6 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 				verifikasi.
 			</p>
 			<LoginForm />
-		</div>
+		</Panel>
 	);
 }

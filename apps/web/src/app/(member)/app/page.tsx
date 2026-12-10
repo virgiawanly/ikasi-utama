@@ -1,28 +1,28 @@
 import type { Metadata } from "next";
 
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
-import { requireSession } from "@/server/auth/session";
+import { Panel, PanelContent } from "@/components/ui/panel";
+import { requireMember } from "@/server/auth/session";
 
-export const metadata: Metadata = {
-	title: "Beranda anggota",
-	robots: { index: false },
-};
+export const metadata: Metadata = { title: "Beranda" };
 
-// Placeholder until the member layout and dashboard exist (#9). It gives
-// sign-in a destination and sign-out a place to start.
+// Placeholder until the member dashboard ships. It gives sign-in a
+// destination inside the member shell.
 export default async function MemberHomePage() {
-	const { user } = await requireSession("/app");
+	const { session } = await requireMember("/app");
 
 	return (
-		<main className="mx-auto w-full max-w-3xl px-4 py-12 md:px-6">
+		<>
 			<h1 className="text-[22px] leading-[30px] font-bold tracking-[-0.02em] md:text-[26px] md:leading-[34px]">
-				Halo, {user.name}
+				Halo, {session.user.name}
 			</h1>
-			<p className="text-muted-foreground mt-2">
-				Ruang anggota sedang disiapkan. Anda masuk sebagai{" "}
-				<strong className="text-foreground">{user.email}</strong>.
-			</p>
-			<SignOutButton className="mt-6" />
-		</main>
+			<Panel className="mt-5">
+				<PanelContent>
+					<p>
+						Ruang anggota sedang disiapkan. Diskusi, direktori alumni, kegiatan,
+						dan fitur lainnya akan muncul di sini.
+					</p>
+				</PanelContent>
+			</Panel>
+		</>
 	);
 }
