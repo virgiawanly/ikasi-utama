@@ -5,9 +5,12 @@ import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import z from "zod";
 
+import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Label, LabelHint } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import { authClient } from "@/lib/auth-client";
-import { cn } from "@/lib/utils";
 
 const loginSchema = z.object({
 	email: z
@@ -24,6 +27,9 @@ const loginSchema = z.object({
 // reveals whether an address is registered (AUTH-05).
 const INVALID_CREDENTIALS =
 	"Email atau kata sandi salah. Periksa lalu coba lagi.";
+// Shown only after the password matched, so it reveals nothing new.
+const ACCOUNT_DEACTIVATED =
+	"Akun ini sudah dinonaktifkan. Hubungi pengurus melalui halaman Bantuan untuk memulihkannya.";
 const UNEXPECTED_ERROR =
 	"Masuk gagal karena gangguan pada sistem. Coba lagi beberapa saat lagi.";
 
@@ -42,8 +48,15 @@ function errorText(errors: unknown[]) {
 	return undefined;
 }
 
-const fieldClass =
-	"h-auto min-h-11 rounded-md bg-card px-3 py-2 text-sm leading-5 text-foreground hover:border-muted-foreground focus-visible:border-brand-text focus-visible:ring-2 focus-visible:ring-ring aria-invalid:ring-0 aria-invalid:focus-visible:ring-2 dark:bg-card md:text-sm";
+function signInErrorMessage(
+	error: { status: number; code?: string },
+	retryAfter: number | null,
+) {
+	if (error.status === 429) return rateLimitMessage(retryAfter);
+	if (error.code === "ACCOUNT_DEACTIVATED") return ACCOUNT_DEACTIVATED;
+	if (error.status === 401 || error.status === 400) return INVALID_CREDENTIALS;
+	return UNEXPECTED_ERROR;
+}
 
 export function LoginForm() {
 	const router = useRouter();
@@ -70,7 +83,7 @@ export function LoginForm() {
 			setFormError(null);
 			let retryAfter: number | null = null;
 
-			let error: { status: number } | null;
+			let error: { status: number; code?: string } | null;
 			try {
 				({ error } = await authClient.signIn.email(
 					{ email: value.email.trim(), password: value.password },
@@ -89,10 +102,7 @@ export function LoginForm() {
 			if (error) {
 				formApi.setFieldValue("password", "", { dontValidate: true });
 				setShowPassword(false);
-				if (error.status === 429) setFormError(rateLimitMessage(retryAfter));
-				else if (error.status === 401 || error.status === 400)
-					setFormError(INVALID_CREDENTIALS);
-				else setFormError(UNEXPECTED_ERROR);
+				setFormError(signInErrorMessage(error, retryAfter));
 				return;
 			}
 
@@ -107,77 +117,29 @@ export function LoginForm() {
 		<form
 			ref={formRef}
 			noValidate
-			className="mt-6 space-y-4"
+			className="mt-6"
 			onSubmit={(event) => {
 				event.preventDefault();
 				form.handleSubmit();
 			}}
 		>
-			<form.Field name="email">
-				{(field) => {
-					const error = errorText(field.state.meta.errors);
-					return (
-						<div>
-							<label
-								htmlFor={`${id}-email`}
-								className="text-foreground mb-1.5 block text-[13px] leading-5 font-semibold"
-							>
-								Alamat email{" "}
-								<span className="text-muted-foreground font-normal">
-									(wajib)
-								</span>
-							</label>
-							<Input
-								id={`${id}-email`}
-								name={field.name}
-								type="email"
-								inputMode="email"
-								autoComplete="username"
-								placeholder="nama@email.com"
-								required
-								value={field.state.value}
-								onBlur={field.handleBlur}
-								onChange={(event) => {
-									setFormError(null);
-									field.handleChange(event.target.value);
-								}}
-								aria-invalid={error ? true : undefined}
-								aria-describedby={error ? `${id}-email-error` : undefined}
-								className={fieldClass}
-							/>
-							{error ? (
-								<p
-									id={`${id}-email-error`}
-									className="text-destructive mt-1 text-sm"
-								>
-									{error}
-								</p>
-							) : null}
-						</div>
-					);
-				}}
-			</form.Field>
-
-			<form.Field name="password">
-				{(field) => {
-					const error = errorText(field.state.meta.errors);
-					return (
-						<div>
-							<label
-								htmlFor={`${id}-password`}
-								className="text-foreground mb-1.5 block text-[13px] leading-5 font-semibold"
-							>
-								Kata sandi{" "}
-								<span className="text-muted-foreground font-normal">
-									(wajib)
-								</span>
-							</label>
-							<div className="relative">
+			<FieldGroup>
+				<form.Field name="email">
+					{(field) => {
+						const error = errorText(field.state.meta.errors);
+						const errorId = `${id}-email-error`;
+						return (
+							<Field>
+								<Label htmlFor={`${id}-email`}>
+									Alamat email <LabelHint>(wajib)</LabelHint>
+								</Label>
 								<Input
-									id={`${id}-password`}
+									id={`${id}-email`}
 									name={field.name}
-									type={showPassword ? "text" : "password"}
-									autoComplete="current-password"
+									type="email"
+									inputMode="email"
+									autoComplete="username"
+									placeholder="nama@email.com"
 									required
 									value={field.state.value}
 									onBlur={field.handleBlur}
@@ -186,53 +148,63 @@ export function LoginForm() {
 										field.handleChange(event.target.value);
 									}}
 									aria-invalid={error ? true : undefined}
-									aria-describedby={error ? `${id}-password-error` : undefined}
-									className={cn(fieldClass, "pr-28")}
+									aria-describedby={error ? errorId : undefined}
 								/>
-								<button
-									type="button"
-									aria-controls={`${id}-password`}
-									aria-pressed={showPassword}
-									onClick={() => setShowPassword((shown) => !shown)}
-									className="text-foreground hover:bg-muted focus-visible:outline-ring active:bg-border absolute inset-y-0 right-0 inline-flex min-h-11 items-center rounded-md px-3 text-xs font-semibold transition-colors focus-visible:outline-2"
-								>
-									{showPassword ? "Sembunyikan" : "Tampilkan"}
-								</button>
-							</div>
-							{error ? (
-								<p
-									id={`${id}-password-error`}
-									className="text-destructive mt-1 text-sm"
-								>
-									{error}
-								</p>
-							) : null}
-						</div>
-					);
-				}}
-			</form.Field>
+								<FieldError id={errorId}>{error}</FieldError>
+							</Field>
+						);
+					}}
+				</form.Field>
 
-			<p
-				role="alert"
-				className="bg-danger-surface text-destructive rounded-md px-4 py-3 text-sm empty:hidden"
-			>
-				{formError}
-			</p>
+				<form.Field name="password">
+					{(field) => {
+						const error = errorText(field.state.meta.errors);
+						const errorId = `${id}-password-error`;
+						return (
+							<Field>
+								<Label htmlFor={`${id}-password`}>
+									Kata sandi <LabelHint>(wajib)</LabelHint>
+								</Label>
+								<PasswordInput
+									id={`${id}-password`}
+									name={field.name}
+									autoComplete="current-password"
+									required
+									visible={showPassword}
+									onVisibleChange={setShowPassword}
+									value={field.state.value}
+									onBlur={field.handleBlur}
+									onChange={(event) => {
+										setFormError(null);
+										field.handleChange(event.target.value);
+									}}
+									aria-invalid={error ? true : undefined}
+									aria-describedby={error ? errorId : undefined}
+								/>
+								<FieldError id={errorId}>{error}</FieldError>
+							</Field>
+						);
+					}}
+				</form.Field>
 
-			<form.Subscribe selector={(state) => state.isSubmitting}>
-				{(submitting) => {
-					const busy = submitting || redirecting;
-					return (
-						<button
-							type="submit"
-							disabled={busy}
-							className="bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:outline-ring active:bg-primary/80 disabled:bg-muted disabled:text-muted-foreground inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-sm leading-5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed"
-						>
-							{busy ? "Memproses…" : "Masuk"}
-						</button>
-					);
-				}}
-			</form.Subscribe>
+				<p
+					role="alert"
+					className="bg-danger-surface text-destructive rounded-md px-4 py-3 text-sm empty:hidden"
+				>
+					{formError}
+				</p>
+
+				<form.Subscribe selector={(state) => state.isSubmitting}>
+					{(submitting) => {
+						const busy = submitting || redirecting;
+						return (
+							<Button type="submit" disabled={busy} className="w-full">
+								{busy ? "Memproses…" : "Masuk"}
+							</Button>
+						);
+					}}
+				</form.Subscribe>
+			</FieldGroup>
 		</form>
 	);
 }
