@@ -2,15 +2,26 @@ import Link from "next/link";
 
 import { AuthShell } from "@/components/layout/auth-shell";
 import { buttonVariants } from "@/components/ui/button";
+import { SignOutButton } from "@/features/auth/components/sign-out-button";
+import { getSession } from "@/server/auth/session";
 
-/** Signed-out pages: login now; registration and password reset later. */
-export default function AuthLayout({ children }: LayoutProps<"/">) {
+/**
+ * Login, registration and email verification. Only `/verify-email` renders
+ * for a signed-in account, which gets Keluar to switch accounts.
+ */
+export default async function AuthLayout({ children }: LayoutProps<"/">) {
+	const session = await getSession();
+
 	return (
 		<AuthShell
 			actions={
-				<Link href="/" className={buttonVariants({ variant: "on-brand" })}>
-					Beranda publik
-				</Link>
+				session ? (
+					<SignOutButton variant="on-brand" />
+				) : (
+					<Link href="/" className={buttonVariants({ variant: "on-brand" })}>
+						Beranda publik
+					</Link>
+				)
 			}
 		>
 			<div className="mx-auto w-full max-w-[452px] px-4 py-8 md:py-14">

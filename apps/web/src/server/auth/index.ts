@@ -2,15 +2,27 @@
 // `pnpm auth:generate` cannot load a config that includes it.
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
-import { APIError } from "better-auth/api";
+import {
+	APIError,
+	createAuthMiddleware,
+	createEmailVerificationToken,
+} from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { after } from "next/server";
 
 import { ENV } from "@/env";
+import {
+	NAME_MAX_LENGTH,
+	PASSWORD_MAX_LENGTH,
+	PASSWORD_MIN_LENGTH,
+	VERIFY_EMAIL_CALLBACK,
+} from "@/lib/account-rules";
 import { db } from "@/server/db";
 import * as schema from "@/server/db/schema/auth";
 import { sendEmail } from "@/server/email/mailer";
 import {
+	accountExistsTemplate,
+	type EmailMessage,
 	resetPasswordTemplate,
 	verifyEmailTemplate,
 } from "@/server/email/templates";
@@ -19,6 +31,20 @@ import {
 // the email states the real expiry.
 const VERIFY_EMAIL_TTL = 60 * 60;
 const RESET_PASSWORD_TTL = 60 * 60;
+
+/**
+ * Sends after the response. Better Auth awaits the verification email when it
+ * is resent without a session, so a slow SMTP server would otherwise show
+ * which addresses are registered and unverified (AUTH-05). The error carries
+ * no address or token (see `sendEmail`).
+ */
+function sendInBackground(to: string, message: EmailMessage) {
+	after(() =>
+		sendEmail(to, message).catch((error: unknown) => {
+			console.error(error instanceof Error ? error.message : error);
+		}),
+	);
+}
 
 export const auth = betterAuth({
 	database: drizzleAdapter(db, {
@@ -61,8 +87,46 @@ export const auth = betterAuth({
 	},
 	emailAndPassword: {
 		enabled: true,
-		// Closed until the registration and alumni verification flow exists.
-		disableSignUp: true,
+		minPasswordLength: PASSWORD_MIN_LENGTH,
+		maxPasswordLength: PASSWORD_MAX_LENGTH,
+		// Sign-up never signs in. Better Auth then answers a registered address
+		// exactly like a new one, instead of "user already exists" (AUTH-05).
+		// The session starts when the verification link is opened.
+		autoSignIn: false,
+		onExistingUserSignUp: async ({ user }) => {
+			if (!user.emailVerified) {
+				// Registered before but never verified: send a fresh link, built the
+				// way Better Auth builds the one it sends on sign-up.
+				const token = await createEmailVerificationToken(
+					ENV.BETTER_AUTH_SECRET,
+					user.email,
+					undefined,
+					VERIFY_EMAIL_TTL,
+					{ userId: user.id },
+				);
+				const url = new URL("/api/auth/verify-email", ENV.BETTER_AUTH_URL);
+				url.search = new URLSearchParams({
+					token,
+					callbackURL: VERIFY_EMAIL_CALLBACK,
+				}).toString();
+				sendInBackground(
+					user.email,
+					verifyEmailTemplate({
+						name: user.name,
+						url: url.toString(),
+						expiresInSeconds: VERIFY_EMAIL_TTL,
+					}),
+				);
+				return;
+			}
+			sendInBackground(
+				user.email,
+				accountExistsTemplate({
+					name: user.name,
+					url: `${ENV.BETTER_AUTH_URL}/login`,
+				}),
+			);
+		},
 		resetPasswordTokenExpiresIn: RESET_PASSWORD_TTL,
 		revokeSessionsOnPasswordReset: true,
 		sendResetPassword: async ({ user, url }) => {
@@ -78,8 +142,11 @@ export const auth = betterAuth({
 	},
 	emailVerification: {
 		expiresIn: VERIFY_EMAIL_TTL,
+		sendOnSignUp: true,
+		// Opening the link signs the person in, since sign-up did not.
+		autoSignInAfterVerification: true,
 		sendVerificationEmail: async ({ user, url }) => {
-			await sendEmail(
+			sendInBackground(
 				user.email,
 				verifyEmailTemplate({
 					name: user.name,
@@ -99,7 +166,40 @@ export const auth = betterAuth({
 		storage: "database",
 		customRules: {
 			"/sign-in/email": { window: 60, max: 5 },
+			"/sign-up/email": { window: 60, max: 5 },
+			// `/send-verification-email` keeps Better Auth's default: 3 a minute.
 		},
+	},
+	hooks: {
+		before: createAuthMiddleware(async (ctx) => {
+			// Verification links always lead to the verify-email page, whatever
+			// the client asked for.
+			if (ctx.path === "/send-verification-email") {
+				return {
+					context: {
+						body: { ...ctx.body, callbackURL: VERIFY_EMAIL_CALLBACK },
+					},
+				};
+			}
+			if (ctx.path !== "/sign-up/email") return;
+
+			// Better Auth accepts any string as a name. Checked before the
+			// endpoint runs, so an invalid name is refused the same way for a
+			// registered address and a new one.
+			const name =
+				typeof ctx.body?.name === "string" ? ctx.body.name.trim() : "";
+			if (!name || name.length > NAME_MAX_LENGTH) {
+				throw new APIError("BAD_REQUEST", {
+					code: "INVALID_NAME",
+					message: `Name must be 1 to ${NAME_MAX_LENGTH} characters.`,
+				});
+			}
+			return {
+				context: {
+					body: { ...ctx.body, name, callbackURL: VERIFY_EMAIL_CALLBACK },
+				},
+			};
+		}),
 	},
 	advanced: {
 		// Emails are sent after the response, so a password reset request for a

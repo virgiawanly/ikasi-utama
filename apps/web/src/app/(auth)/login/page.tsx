@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { buttonVariants } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { LoginForm } from "@/features/auth/components/login-form";
 import { getAccountAccess } from "@/server/auth/access";
@@ -38,6 +40,12 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 				verifikasi.
 			</p>
 			<LoginForm />
+			<p className="border-border mt-5 border-t pt-3 text-center text-sm">
+				Belum terdaftar?{" "}
+				<Link href="/register" className={buttonVariants({ variant: "link" })}>
+					Daftar sebagai alumni
+				</Link>
+			</p>
 		</Panel>
 	);
 }

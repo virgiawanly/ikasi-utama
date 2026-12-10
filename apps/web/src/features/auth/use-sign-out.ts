@@ -1,13 +1,14 @@
 "use client";
 
+import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
 
-/** Ends the session on the server, then returns to the login page. */
-export function useSignOut() {
+/** Ends the session on the server, then opens `to` (the login page). */
+export function useSignOut(to: Route = "/login") {
 	const router = useRouter();
 	const [pending, setPending] = useState(false);
 
@@ -21,7 +22,7 @@ export function useSignOut() {
 			toast.error("Gagal keluar. Coba lagi.");
 			return;
 		}
-		router.replace("/login");
+		router.replace(to);
 		router.refresh();
 	}
 
