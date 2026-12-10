@@ -27,11 +27,28 @@ BETTER_AUTH_URL=http://localhost:3001
 DATABASE_URL=         # postgresql://USER:PASSWORD@HOST:5432/DATABASE
 ```
 
-Never commit this file. Then start the app at <http://localhost:3001>:
+Never commit this file. Create the tables, add the starting organization
+(Universitas Widyatama → Fakultas Teknik → Sistem Informasi), then start the app
+at <http://localhost:3001>:
 
 ```bash
+pnpm db:migrate
+pnpm db:seed
 pnpm dev
 ```
+
+To try each kind of account locally, run `pnpm db:seed -- --dev-users`. It
+refuses to run when `NODE_ENV` is `production`. Every account uses the password
+`ikasi-dev-123`:
+
+| Email                          | Account                                   | Opens after sign-in  |
+| ------------------------------ | ----------------------------------------- | -------------------- |
+| `alumni@example.com`           | Verified alumnus                          | `/app`               |
+| `pengurus@example.com`         | Alumnus who is also an officer            | `/app` and `/admin`  |
+| `admin@example.com`            | Program admin                             | `/admin`             |
+| `pemohon@example.com`          | Applicant waiting for verification        | `/onboarding/status` |
+| `belum-verifikasi@example.com` | Email address not verified yet            | `/verify-email`      |
+| `nonaktif@example.com`         | Deactivated account                       | Sign-in refused      |
 
 ## Commands
 
@@ -43,6 +60,7 @@ pnpm dev
 | `pnpm check`                                                | Apply safe Biome fixes                                        |
 | `pnpm check-types`                                          | Type-check the app                                            |
 | `pnpm db:generate` / `db:migrate` / `db:push` / `db:studio` | Drizzle tasks (need a database)                               |
+| `pnpm db:seed`                                              | Add the starting organization (`-- --dev-users` for test accounts) |
 | `pnpm env:generate`                                         | Regenerate `src/env.ts` after editing `.env.schema`           |
 | `pnpm auth:generate`                                        | Regenerate the Better Auth schema after changing auth options |
 

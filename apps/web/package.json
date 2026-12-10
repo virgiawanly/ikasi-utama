@@ -12,6 +12,7 @@
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
+		"db:seed": "varlock run -- tsx src/server/db/seed/index.ts",
 		"env:generate": "varlock codegen",
 		"auth:generate": "varlock run -- pnpm dlx auth@latest generate --config src/server/auth/index.ts --output src/server/db/schema/auth.ts --yes"
 	},
@@ -24,6 +25,7 @@
 		"@orpc/server": "catalog:",
 		"@orpc/tanstack-query": "^1.16.2",
 		"@orpc/zod": "catalog:",
+		"@phosphor-icons/react": "2.1.10",
 		"@swc/helpers": "^0.5.24",
 		"@tanstack/react-form": "^1.33.5",
 		"@tanstack/react-query": "^5.107.1",
@@ -33,7 +35,6 @@
 		"class-variance-authority": "^0.7.1",
 		"cn": "^0.5.2",
 		"drizzle-orm": "catalog:",
-		"lucide-react": "catalog:",
 		"next": "^16.4.6",
 		"next-themes": "catalog:",
 		"pg": "^8.23.1",
@@ -55,6 +56,7 @@
 		"@types/react-dom": "catalog:",
 		"drizzle-kit": "1.0.0-rc.6",
 		"tailwindcss": "catalog:",
+		"tsx": "4.21.0",
 		"typescript": "catalog:"
 	}
 }

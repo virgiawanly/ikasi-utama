@@ -2,127 +2,284 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark mode follows the `dark` class next-themes puts on <html>. The public
+   website is light only (DESIGN_SYSTEM.md section 2), so `.theme-light`
+   switches both the tokens and the `dark:` variant back for its subtree. */
+@custom-variant dark (
+	&:where(.dark, .dark *):not(:where(.theme-light, .theme-light *))
+);
 
-:root {
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.145 0 0);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
-	--secondary: oklch(0.97 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
-	--destructive: oklch(0.58 0.22 27);
-	--border: oklch(0.922 0 0);
-	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
+/* Colors follow docs/DESIGN_SYSTEM.md section 2. */
+:root,
+.theme-light {
+	color-scheme: light;
+	--background: #f4f4f7;
+	--foreground: #1b1a22;
+	--body: #4a4855;
+	--card: #ffffff;
+	--card-foreground: #4a4855;
+	--popover: #ffffff;
+	--popover-foreground: #4a4855;
+	--primary: #26166c;
+	--primary-foreground: #ffffff;
+	--secondary: #edebf7;
+	--secondary-foreground: #26166c;
+	--muted: #f1f1f5;
+	--muted-foreground: #696775;
+	--accent: #fbefe3;
+	--accent-foreground: #8a4310;
+	--destructive: #b42318;
+	--destructive-foreground: #ffffff;
+	--border: #e9e8ee;
+	--input: #d6d4de;
+	--ring: #5b43b5;
+	--brand-primary: #26166c;
+	--brand-secondary: #df731a;
+	--brand-gold: #cba661;
+	--brand-text: #26166c;
+	--brand-text-hover: #5a43c4;
+	--header: #26166c;
+	--header-muted: #d3cdef;
+	--success: #166534;
+	--success-surface: #e9f7ed;
+	--warning: #92400e;
+	--warning-surface: #fdf3df;
+	--info: #1d4ed8;
+	--info-surface: #e8f0fe;
+	--danger-surface: #fdecec;
+	--scrim: #242424;
 	--chart-1: oklch(0.809 0.105 251.813);
 	--chart-2: oklch(0.623 0.214 259.815);
 	--chart-3: oklch(0.546 0.245 262.881);
 	--chart-4: oklch(0.488 0.243 264.376);
 	--chart-5: oklch(0.424 0.199 265.638);
-	--radius: 0.625rem;
-	--sidebar: oklch(0.985 0 0);
-	--sidebar-foreground: oklch(0.145 0 0);
-	--sidebar-primary: oklch(0.205 0 0);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.97 0 0);
-	--sidebar-accent-foreground: oklch(0.205 0 0);
-	--sidebar-border: oklch(0.922 0 0);
-	--sidebar-ring: oklch(0.708 0 0);
+	/* 8px panels and dialogs; radius-md gives 6px buttons and fields and
+	   radius-sm 4px tags and menu items. */
+	--radius: 8px;
+	/* Brand surface gradient (section 2): violet to blue. */
+	--surface-from: #25156b;
+	--surface-to: #263770;
 }
 
 .dark {
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-	--card: oklch(0.205 0 0);
-	--card-foreground: oklch(0.985 0 0);
-	--popover: oklch(0.205 0 0);
-	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.87 0 0);
-	--primary-foreground: oklch(0.205 0 0);
-	--secondary: oklch(0.269 0 0);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.371 0 0);
-	--accent-foreground: oklch(0.985 0 0);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
-	--chart-1: oklch(0.809 0.105 251.813);
-	--chart-2: oklch(0.623 0.214 259.815);
-	--chart-3: oklch(0.546 0.245 262.881);
-	--chart-4: oklch(0.488 0.243 264.376);
-	--chart-5: oklch(0.424 0.199 265.638);
-	--sidebar: oklch(0.205 0 0);
-	--sidebar-foreground: oklch(0.985 0 0);
-	--sidebar-primary: oklch(0.488 0.243 264.376);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.269 0 0);
-	--sidebar-accent-foreground: oklch(0.985 0 0);
-	--sidebar-border: oklch(1 0 0 / 10%);
-	--sidebar-ring: oklch(0.556 0 0);
+	color-scheme: dark;
+	--background: #18191c;
+	--foreground: #ededf0;
+	--body: #c2c3ca;
+	--card: #222327;
+	--card-foreground: #c2c3ca;
+	--popover: #2a2b30;
+	--popover-foreground: #c2c3ca;
+	--primary: #4b38ad;
+	--primary-foreground: #ffffff;
+	--secondary: #2e2c42;
+	--secondary-foreground: #d3cdf3;
+	--muted: #2c2d32;
+	--muted-foreground: #a0a1aa;
+	--accent: #392919;
+	--accent-foreground: #f5bd88;
+	--destructive: #ffb4a9;
+	--destructive-foreground: #42120d;
+	--border: #313238;
+	--input: #45464e;
+	--ring: #8f82d9;
+	--brand-text: #aea4e6;
+	--brand-text-hover: #d0caf5;
+	--header: #222327;
+	--success: #9fddb0;
+	--success-surface: #203229;
+	--warning: #ffd093;
+	--warning-surface: #392b1d;
+	--info: #b7cbff;
+	--info-surface: #212b47;
+	--danger-surface: #412723;
+	--scrim: #000000;
+	/* In dark mode the brand surface is the flat card color. */
+	--surface-from: #222327;
+	--surface-to: #222327;
 }
 
 @theme inline {
-	--font-sans: "Inter Variable", sans-serif;
-	--color-sidebar-ring: var(--sidebar-ring);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar: var(--sidebar);
-	--color-chart-5: var(--chart-5);
-	--color-chart-4: var(--chart-4);
-	--color-chart-3: var(--chart-3);
-	--color-chart-2: var(--chart-2);
-	--color-chart-1: var(--chart-1);
-	--color-ring: var(--ring);
-	--color-input: var(--input);
-	--color-border: var(--border);
-	--color-destructive: var(--destructive);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-accent: var(--accent);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-muted: var(--muted);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-secondary: var(--secondary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-primary: var(--primary);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-popover: var(--popover);
-	--color-card-foreground: var(--card-foreground);
-	--color-card: var(--card);
-	--color-foreground: var(--foreground);
+	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+	--font-heading: var(--font-instrument-sans), var(--font-sans);
 	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-body: var(--body);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-brand-primary: var(--brand-primary);
+	--color-brand-secondary: var(--brand-secondary);
+	--color-brand-gold: var(--brand-gold);
+	--color-brand-text: var(--brand-text);
+	--color-brand-text-hover: var(--brand-text-hover);
+	--color-header: var(--header);
+	--color-header-muted: var(--header-muted);
+	--color-success: var(--success);
+	--color-success-surface: var(--success-surface);
+	--color-warning: var(--warning);
+	--color-warning-surface: var(--warning-surface);
+	--color-info: var(--info);
+	--color-info-surface: var(--info-surface);
+	--color-danger-surface: var(--danger-surface);
+	--color-scrim: var(--scrim);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
 	--radius-xl: calc(var(--radius) + 4px);
-	--radius-2xl: calc(var(--radius) + 8px);
-	--radius-3xl: calc(var(--radius) + 12px);
-	--radius-4xl: calc(var(--radius) + 16px);
+	/* The one hover transition (section 4). */
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @layer base {
 	* {
-		@apply border-border outline-ring/50;
-	}
-	body {
-		@apply font-sans bg-background text-foreground;
+		@apply border-border;
 	}
 	html {
 		@apply font-sans;
+	}
+	body {
+		@apply bg-background font-sans text-[15px] leading-[23px] text-body;
+	}
+	.theme-light {
+		@apply text-body;
+	}
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-heading text-foreground;
+	}
+	strong {
+		color: var(--foreground);
+	}
+	/* Every link, button, summary, field and table row shares one hover
+	   transition; nothing animates size or position on hover. */
+	a,
+	button,
+	summary,
+	input,
+	select,
+	textarea,
+	tr {
+		transition-property:
+			color, background-color, border-color, box-shadow, opacity;
+		transition-duration: 160ms;
+		transition-timing-function: var(--ease-standard);
+	}
+	a[href],
+	button:enabled,
+	select:enabled,
+	summary,
+	label[for] {
+		cursor: pointer;
+	}
+	button:disabled {
+		cursor: not-allowed;
+	}
+	/* Visible keyboard focus everywhere: a 2px ring, white on the brand
+	   surface. Fields draw their own ring instead. */
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+	.on-brand :focus-visible {
+		outline-color: #ffffff;
+	}
+	.on-brand [data-slot="popover"] :focus-visible,
+	.on-brand [role="menu"] :focus-visible {
+		outline-color: var(--ring);
+	}
+	[id] {
+		scroll-margin-top: 5rem;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		/* Reduced motion must win over every component's own transition. */
+		*,
+		*::before,
+		*::after {
+			/* biome-ignore lint/complexity/noImportantStyles: see above */
+			animation-duration: 0.01ms !important;
+			/* biome-ignore lint/complexity/noImportantStyles: see above */
+			transition-duration: 0.01ms !important;
+			/* biome-ignore lint/complexity/noImportantStyles: see above */
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+@layer components {
+	/* Brand surface (section 2): the violet-to-blue gradient, flat card color
+	   in dark mode, with the campus main hall faint on the right. The drawing
+	   is 2720x860, so half its width is 1.58 times its height and each wing
+	   0.72 times. `--hall-height` sets its size; a masthead followed by a
+	   navigation row shares one building across both rows. */
+	.brand-surface {
+		--hall-height: 80px;
+		--hall-x: calc(100% - 232px + var(--hall-height) * 1.58);
+		--hall-y: 100%;
+		background-color: var(--surface-from);
+		background-image:
+			linear-gradient(
+				90deg,
+				color-mix(in srgb, var(--surface-from) 50%, transparent),
+				color-mix(in srgb, var(--surface-to) 50%, transparent)
+			),
+			url("/images/mainhall.svg"),
+			linear-gradient(90deg, var(--surface-from), var(--surface-to));
+		background-repeat: no-repeat;
+		background-origin: border-box;
+		background-size:
+			100% 100%,
+			auto var(--hall-height),
+			100% 100%;
+		background-position:
+			0 0,
+			var(--hall-x) var(--hall-y),
+			0 0;
+	}
+	.dark .brand-surface {
+		box-shadow: 0 1px 0 #3a3b42;
+	}
+	@media (max-width: 767px) {
+		.brand-surface {
+			--hall-height: 60px;
+			--hall-x: calc(100% + var(--hall-height) * 0.36);
+		}
+	}
+	@media (min-width: 1024px) {
+		.brand-surface[data-hall="top"],
+		.brand-surface[data-hall="bottom"] {
+			--hall-height: 132px;
+		}
+		/* Masthead (88px) above a 57px navigation row (56px plus its 1px top
+		   divider): the building's base sits at the bottom of the navigation row. */
+		.brand-surface[data-hall="top"] {
+			--hall-y: calc(100% + 57px);
+		}
+	}
+	/* The same gradient without the drawing: public header and footer. */
+	.brand-gradient {
+		background-color: #26166c;
+		background-image: linear-gradient(90deg, #25156b, #263770);
 	}
 }
