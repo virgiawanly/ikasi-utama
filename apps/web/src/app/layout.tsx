@@ -31,7 +31,10 @@ export default function RootLayout({
 			className={cn(inter.variable, instrumentSans.variable)}
 			suppressHydrationWarning
 		>
-			<body className="antialiased">
+			{/* Browser extensions (e.g. Video Speed Controller) add classes to
+			    <body> before hydration. This only ignores attribute differences
+			    on <body> itself, not its children. */}
+			<body className="antialiased" suppressHydrationWarning>
 				<Providers>{children}</Providers>
 			</body>
 		</html>
