@@ -1,0 +1,772 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "fe3cb4bf-f153-4bb1-ba81-332a7ba67775",
+	"prevIds": ["1ef996ce-a3fa-46bc-bdc0-c2c1a4f7a307"],
+	"footprints": [
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "verification_status"],
+			"writes": [
+				"s|enum|public.verification_status",
+				"n|enum|public.verification_status",
+				"e|enum|public.verification_status",
+				"n|type|public.verification_status"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "verification_application"],
+			"writes": [
+				"s|tbl|public.verification_application",
+				"n|tbl|public.verification_application",
+				"e|tbl|public.verification_application",
+				"n|rel|public.verification_application",
+				"n|type|public.verification_application",
+				"n|rel|public.verification_application_pkey"
+			],
+			"reads": ["n|sch|public", "n|enum|public.verification_status"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "verification_event"],
+			"writes": [
+				"s|tbl|public.verification_event",
+				"n|tbl|public.verification_event",
+				"e|tbl|public.verification_event",
+				"n|rel|public.verification_event",
+				"n|type|public.verification_event",
+				"n|rel|public.verification_event_pkey"
+			],
+			"reads": ["n|sch|public", "n|enum|public.verification_status"]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"verification_application",
+				"verification_application_open_user_key"
+			],
+			"writes": [
+				"s|idx|public.verification_application_open_user_key",
+				"n|idx|public.verification_application_open_user_key",
+				"e|idx|public.verification_application_open_user_key",
+				"n|rel|public.verification_application_open_user_key"
+			],
+			"reads": [
+				"n|tbl|public.verification_application",
+				"n|sch|public",
+				"n|col|public.verification_application.user_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"verification_application",
+				"verification_application_status_idx"
+			],
+			"writes": [
+				"s|idx|public.verification_application_status_idx",
+				"n|idx|public.verification_application_status_idx",
+				"e|idx|public.verification_application_status_idx",
+				"n|rel|public.verification_application_status_idx"
+			],
+			"reads": [
+				"n|tbl|public.verification_application",
+				"n|sch|public",
+				"n|col|public.verification_application.status"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"verification_application",
+				"verification_application_program_nim_idx"
+			],
+			"writes": [
+				"s|idx|public.verification_application_program_nim_idx",
+				"n|idx|public.verification_application_program_nim_idx",
+				"e|idx|public.verification_application_program_nim_idx",
+				"n|rel|public.verification_application_program_nim_idx"
+			],
+			"reads": [
+				"n|tbl|public.verification_application",
+				"n|sch|public",
+				"n|col|public.verification_application.study_program_id",
+				"n|col|public.verification_application.nim"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"verification_event",
+				"verification_event_application_id_idx"
+			],
+			"writes": [
+				"s|idx|public.verification_event_application_id_idx",
+				"n|idx|public.verification_event_application_id_idx",
+				"e|idx|public.verification_event_application_id_idx",
+				"n|rel|public.verification_event_application_id_idx"
+			],
+			"reads": [
+				"n|tbl|public.verification_event",
+				"n|sch|public",
+				"n|col|public.verification_event.application_id",
+				"n|col|public.verification_event.created_at"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "verification_application"],
+			"writes": [
+				"s|fk|public.verification_application.verification_application_user_id_user_id_fkey",
+				"n|fk|public.verification_application.verification_application_user_id_user_id_fkey",
+				"e|fk|public.verification_application.verification_application_user_id_user_id_fkey",
+				"n|con|public.verification_application.verification_application_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.verification_application",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.verification_application.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "verification_application"],
+			"writes": [
+				"s|fk|public.verification_application.verification_application_study_program_id_study_program_id_fkey",
+				"n|fk|public.verification_application.verification_application_study_program_id_study_program_id_fkey",
+				"e|fk|public.verification_application.verification_application_study_program_id_study_program_id_fkey",
+				"n|con|public.verification_application.verification_application_study_program_id_study_program_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.verification_application",
+				"n|sch|public",
+				"n|tbl|public.study_program",
+				"n|sch|public",
+				"n|col|public.verification_application.study_program_id",
+				"n|col|public.study_program.id",
+				"e|uniqueness|public.study_program.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "verification_event"],
+			"writes": [
+				"s|fk|public.verification_event.verification_event_i8JijspVtHNU_fkey",
+				"n|fk|public.verification_event.verification_event_i8JijspVtHNU_fkey",
+				"e|fk|public.verification_event.verification_event_i8JijspVtHNU_fkey",
+				"n|con|public.verification_event.verification_event_i8JijspVtHNU_fkey"
+			],
+			"reads": [
+				"n|tbl|public.verification_event",
+				"n|sch|public",
+				"n|tbl|public.verification_application",
+				"n|sch|public",
+				"n|col|public.verification_event.application_id",
+				"n|col|public.verification_application.id",
+				"e|uniqueness|public.verification_application.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "verification_event"],
+			"writes": [
+				"s|fk|public.verification_event.verification_event_actor_id_user_id_fkey",
+				"n|fk|public.verification_event.verification_event_actor_id_user_id_fkey",
+				"e|fk|public.verification_event.verification_event_actor_id_user_id_fkey",
+				"n|con|public.verification_event.verification_event_actor_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.verification_event",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.verification_event.actor_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "verification_application",
+				"isRlsEnabled": false,
+				"entityType": "tables"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "verification_event",
+				"isRlsEnabled": false,
+				"entityType": "tables"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "verification_status",
+				"values": [
+					"draft",
+					"submitted",
+					"under_review",
+					"needs_correction",
+					"approved",
+					"rejected"
+				],
+				"entityType": "enums"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "gen_random_uuid()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "user_id",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "status",
+				"type": "verification_status",
+				"typeSchema": "public",
+				"notNull": true,
+				"dimensions": 0,
+				"default": "'draft'",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "full_name",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "nim",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "study_program_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "entry_year",
+				"type": "smallint",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "graduation_year",
+				"type": "smallint",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "nim_conflict",
+				"type": "boolean",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "false",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "declared_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "submitted_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "created_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "updated_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "gen_random_uuid()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "application_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "status",
+				"type": "verification_status",
+				"typeSchema": "public",
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "actor_id",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "note",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "internal_reason",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "created_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "verification_application_open_user_key",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "user_id",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": true,
+				"where": "\"status\" not in ('approved', 'rejected')",
+				"with": "",
+				"method": "btree",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "verification_application_status_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "status",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "btree",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "verification_application_program_nim_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "study_program_id",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					},
+					{
+						"value": "nim",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "btree",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "verification_event_application_id_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "application_id",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					},
+					{
+						"value": "created_at",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "btree",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "verification_application_user_id_user_id_fkey",
+				"nameExplicit": false,
+				"columns": ["user_id"],
+				"schemaTo": "public",
+				"tableTo": "user",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "CASCADE",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "verification_application_study_program_id_study_program_id_fkey",
+				"nameExplicit": false,
+				"columns": ["study_program_id"],
+				"schemaTo": "public",
+				"tableTo": "study_program",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "RESTRICT",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "verification_event_i8JijspVtHNU_fkey",
+				"nameExplicit": false,
+				"columns": ["application_id"],
+				"schemaTo": "public",
+				"tableTo": "verification_application",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "CASCADE",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "verification_event_actor_id_user_id_fkey",
+				"nameExplicit": false,
+				"columns": ["actor_id"],
+				"schemaTo": "public",
+				"tableTo": "user",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "SET NULL",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "verification_application_pkey",
+				"columns": ["id"],
+				"nameExplicit": false,
+				"entityType": "pks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_event",
+				"name": "verification_event_pkey",
+				"columns": ["id"],
+				"nameExplicit": false,
+				"entityType": "pks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "verification_application_complete_check",
+				"value": "\"status\" = 'draft' or (\"full_name\" is not null and \"nim\" is not null and \"study_program_id\" is not null and \"entry_year\" is not null and \"graduation_year\" is not null and \"declared_at\" is not null and \"submitted_at\" is not null)",
+				"entityType": "checks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "verification_application",
+				"name": "verification_application_years_check",
+				"value": "\"entry_year\" is null or \"graduation_year\" is null or \"entry_year\" <= \"graduation_year\"",
+				"entityType": "checks"
+			}
+		}
+	]
+}

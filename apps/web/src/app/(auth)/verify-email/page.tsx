@@ -118,7 +118,7 @@ function Verified({ email, home }: { email: string; home: Route }) {
 					</p>
 				)}
 				<Link
-					href={home}
+					href={applicant ? "/onboarding/identity" : home}
 					className={buttonVariants({ className: "mt-5 w-full" })}
 				>
 					{applicant ? "Isi data alumni" : "Lanjutkan"}
