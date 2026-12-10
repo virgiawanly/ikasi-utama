@@ -3,6 +3,7 @@
 // production so samples never reach real inboxes.
 import { sendEmail } from "./mailer";
 import {
+	accountExistsTemplate,
 	notificationTemplate,
 	resetPasswordTemplate,
 	verifyEmailTemplate,
@@ -21,6 +22,10 @@ const samples = [
 		name: "Rina Kartika",
 		url: `${base}/api/auth/verify-email?token=contoh-token`,
 		expiresInSeconds: 3600,
+	}),
+	accountExistsTemplate({
+		name: "Rina Kartika",
+		url: `${base}/login`,
 	}),
 	resetPasswordTemplate({
 		name: "Rina Kartika",
