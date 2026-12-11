@@ -10,4 +10,5 @@ export const relations = {
 	...schema.organizationRelations,
 	...schema.membershipRelations,
 	...schema.verificationRelations,
+	...schema.auditRelations,
 };
