@@ -12,3 +12,10 @@ export const PASSWORD_MAX_LENGTH = 128;
  * nothing when the address was verified or had been verified already.
  */
 export const VERIFY_EMAIL_CALLBACK = "/verify-email?dari=tautan";
+
+/**
+ * Where Better Auth sends the browser after a password reset link. The auth
+ * config sets it on every reset request. Better Auth appends `token=` when the
+ * link is valid and `error=INVALID_TOKEN` when it is not.
+ */
+export const RESET_PASSWORD_CALLBACK = "/reset-password";
