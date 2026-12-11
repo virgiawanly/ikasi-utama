@@ -1,0 +1,285 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark mode follows the `dark` class next-themes puts on <html>. The public
+   website is light only (DESIGN_SYSTEM.md section 2), so `.theme-light`
+   switches both the tokens and the `dark:` variant back for its subtree. */
+@custom-variant dark (
+	&:where(.dark, .dark *):not(:where(.theme-light, .theme-light *))
+);
+
+/* Colors follow docs/DESIGN_SYSTEM.md section 2. */
+:root,
+.theme-light {
+	color-scheme: light;
+	--background: #f4f4f7;
+	--foreground: #1b1a22;
+	--body: #4a4855;
+	--card: #ffffff;
+	--card-foreground: #4a4855;
+	--popover: #ffffff;
+	--popover-foreground: #4a4855;
+	--primary: #26166c;
+	--primary-foreground: #ffffff;
+	--secondary: #edebf7;
+	--secondary-foreground: #26166c;
+	--muted: #f1f1f5;
+	--muted-foreground: #696775;
+	--accent: #fbefe3;
+	--accent-foreground: #8a4310;
+	--destructive: #b42318;
+	--destructive-foreground: #ffffff;
+	--border: #e9e8ee;
+	--input: #d6d4de;
+	--ring: #5b43b5;
+	--brand-primary: #26166c;
+	--brand-secondary: #df731a;
+	--brand-gold: #cba661;
+	--brand-text: #26166c;
+	--brand-text-hover: #5a43c4;
+	--header: #26166c;
+	--header-muted: #d3cdef;
+	--success: #166534;
+	--success-surface: #e9f7ed;
+	--warning: #92400e;
+	--warning-surface: #fdf3df;
+	--info: #1d4ed8;
+	--info-surface: #e8f0fe;
+	--danger-surface: #fdecec;
+	--scrim: #242424;
+	--chart-1: oklch(0.809 0.105 251.813);
+	--chart-2: oklch(0.623 0.214 259.815);
+	--chart-3: oklch(0.546 0.245 262.881);
+	--chart-4: oklch(0.488 0.243 264.376);
+	--chart-5: oklch(0.424 0.199 265.638);
+	/* 8px panels and dialogs; radius-md gives 6px buttons and fields and
+	   radius-sm 4px tags and menu items. */
+	--radius: 8px;
+	/* Brand surface gradient (section 2): violet to blue. */
+	--surface-from: #25156b;
+	--surface-to: #263770;
+}
+
+.dark {
+	color-scheme: dark;
+	--background: #18191c;
+	--foreground: #ededf0;
+	--body: #c2c3ca;
+	--card: #222327;
+	--card-foreground: #c2c3ca;
+	--popover: #2a2b30;
+	--popover-foreground: #c2c3ca;
+	--primary: #4b38ad;
+	--primary-foreground: #ffffff;
+	--secondary: #2e2c42;
+	--secondary-foreground: #d3cdf3;
+	--muted: #2c2d32;
+	--muted-foreground: #a0a1aa;
+	--accent: #392919;
+	--accent-foreground: #f5bd88;
+	--destructive: #ffb4a9;
+	--destructive-foreground: #42120d;
+	--border: #313238;
+	--input: #45464e;
+	--ring: #8f82d9;
+	--brand-text: #aea4e6;
+	--brand-text-hover: #d0caf5;
+	--header: #222327;
+	--success: #9fddb0;
+	--success-surface: #203229;
+	--warning: #ffd093;
+	--warning-surface: #392b1d;
+	--info: #b7cbff;
+	--info-surface: #212b47;
+	--danger-surface: #412723;
+	--scrim: #000000;
+	/* In dark mode the brand surface is the flat card color. */
+	--surface-from: #222327;
+	--surface-to: #222327;
+}
+
+@theme inline {
+	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+	--font-heading: var(--font-instrument-sans), var(--font-sans);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-body: var(--body);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-brand-primary: var(--brand-primary);
+	--color-brand-secondary: var(--brand-secondary);
+	--color-brand-gold: var(--brand-gold);
+	--color-brand-text: var(--brand-text);
+	--color-brand-text-hover: var(--brand-text-hover);
+	--color-header: var(--header);
+	--color-header-muted: var(--header-muted);
+	--color-success: var(--success);
+	--color-success-surface: var(--success-surface);
+	--color-warning: var(--warning);
+	--color-warning-surface: var(--warning-surface);
+	--color-info: var(--info);
+	--color-info-surface: var(--info-surface);
+	--color-danger-surface: var(--danger-surface);
+	--color-scrim: var(--scrim);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	/* The one hover transition (section 4). */
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+	html {
+		@apply font-sans;
+	}
+	body {
+		@apply bg-background font-sans text-[15px] leading-[23px] text-body;
+	}
+	.theme-light {
+		@apply text-body;
+	}
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-heading text-foreground;
+	}
+	strong {
+		color: var(--foreground);
+	}
+	/* Every link, button, summary, field and table row shares one hover
+	   transition; nothing animates size or position on hover. */
+	a,
+	button,
+	summary,
+	input,
+	select,
+	textarea,
+	tr {
+		transition-property:
+			color, background-color, border-color, box-shadow, opacity;
+		transition-duration: 160ms;
+		transition-timing-function: var(--ease-standard);
+	}
+	a[href],
+	button:enabled,
+	select:enabled,
+	summary,
+	label[for] {
+		cursor: pointer;
+	}
+	button:disabled {
+		cursor: not-allowed;
+	}
+	/* Visible keyboard focus everywhere: a 2px ring, white on the brand
+	   surface. Fields draw their own ring instead. */
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+	.on-brand :focus-visible {
+		outline-color: #ffffff;
+	}
+	.on-brand [data-slot="popover"] :focus-visible,
+	.on-brand [role="menu"] :focus-visible {
+		outline-color: var(--ring);
+	}
+	[id] {
+		scroll-margin-top: 5rem;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		/* Reduced motion must win over every component's own transition. */
+		*,
+		*::before,
+		*::after {
+			/* biome-ignore lint/complexity/noImportantStyles: see above */
+			animation-duration: 0.01ms !important;
+			/* biome-ignore lint/complexity/noImportantStyles: see above */
+			transition-duration: 0.01ms !important;
+			/* biome-ignore lint/complexity/noImportantStyles: see above */
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+@layer components {
+	/* Brand surface (section 2): the violet-to-blue gradient, flat card color
+	   in dark mode, with the campus main hall faint on the right. The drawing
+	   is 2720x860, so half its width is 1.58 times its height and each wing
+	   0.72 times. `--hall-height` sets its size; a masthead followed by a
+	   navigation row shares one building across both rows. */
+	.brand-surface {
+		--hall-height: 80px;
+		--hall-x: calc(100% - 232px + var(--hall-height) * 1.58);
+		--hall-y: 100%;
+		background-color: var(--surface-from);
+		background-image:
+			linear-gradient(
+				90deg,
+				color-mix(in srgb, var(--surface-from) 50%, transparent),
+				color-mix(in srgb, var(--surface-to) 50%, transparent)
+			),
+			url("/images/mainhall.svg"),
+			linear-gradient(90deg, var(--surface-from), var(--surface-to));
+		background-repeat: no-repeat;
+		background-origin: border-box;
+		background-size:
+			100% 100%,
+			auto var(--hall-height),
+			100% 100%;
+		background-position:
+			0 0,
+			var(--hall-x) var(--hall-y),
+			0 0;
+	}
+	.dark .brand-surface {
+		box-shadow: 0 1px 0 #3a3b42;
+	}
+	@media (max-width: 767px) {
+		.brand-surface {
+			--hall-height: 60px;
+			--hall-x: calc(100% + var(--hall-height) * 0.36);
+		}
+	}
+	@media (min-width: 1024px) {
+		.brand-surface[data-hall="top"],
+		.brand-surface[data-hall="bottom"] {
+			--hall-height: 132px;
+		}
+		/* Masthead (88px) above a 57px navigation row (56px plus its 1px top
+		   divider): the building's base sits at the bottom of the navigation row. */
+		.brand-surface[data-hall="top"] {
+			--hall-y: calc(100% + 57px);
+		}
+	}
+	/* The same gradient without the drawing: public header and footer. */
+	.brand-gradient {
+		background-color: #26166c;
+		background-image: linear-gradient(90deg, #25156b, #263770);
+	}
+}

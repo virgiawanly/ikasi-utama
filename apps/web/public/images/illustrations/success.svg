@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" aria-hidden="true">
+  <!-- A finished step. Used after confirming an email, changing a password and activating a mentor profile. -->
+  <path fill="#b9b7c6" d="M164 150l-30 74 28-8 18 22 24-70zM236 150l30 74-28-8-18 22-24-70z"/>
+  <circle cx="200" cy="112" r="78" fill="#e9e8ee"/>
+  <circle cx="200" cy="112" r="62" fill="none" stroke="#d6d4de" stroke-width="6"/>
+  <circle cx="200" cy="112" r="44" fill="#4b38ad"/>
+  <path d="M179 113l15 15 29-31" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M90 84l16 8M88 118h18M310 84l-16 8M312 118h-18" stroke="#d6d4de" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="308" cy="44" r="8" fill="none" stroke="#df731a" stroke-width="5"/>
+  <circle cx="96" cy="46" r="5" fill="#8f82d9"/>
+  <circle cx="312" cy="184" r="7" fill="#e9e8ee"/>
+</svg>
