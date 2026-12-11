@@ -1,11 +1,12 @@
 "use client";
 
 import { revalidateLogic, useForm } from "@tanstack/react-form";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import z from "zod";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label, LabelHint } from "@/components/ui/label";
@@ -173,6 +174,15 @@ export function LoginForm() {
 									aria-describedby={error ? errorId : undefined}
 								/>
 								<FieldError id={errorId}>{error}</FieldError>
+								<Link
+									href="/forgot-password"
+									className={buttonVariants({
+										variant: "link",
+										className: "self-start text-sm",
+									})}
+								>
+									Lupa kata sandi?
+								</Link>
 							</Field>
 						);
 					}}

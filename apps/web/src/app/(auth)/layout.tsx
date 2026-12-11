@@ -6,8 +6,9 @@ import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getSession } from "@/server/auth/session";
 
 /**
- * Login, registration and email verification. Only `/verify-email` renders
- * for a signed-in account, which gets Keluar to switch accounts.
+ * Login, registration, email verification and password reset. Only
+ * `/verify-email` and `/reset-password` render for a signed-in account, which
+ * gets Keluar to switch accounts.
  */
 export default async function AuthLayout({ children }: LayoutProps<"/">) {
 	const session = await getSession();

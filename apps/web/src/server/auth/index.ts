@@ -15,8 +15,13 @@ import {
 	NAME_MAX_LENGTH,
 	PASSWORD_MAX_LENGTH,
 	PASSWORD_MIN_LENGTH,
+	RESET_PASSWORD_CALLBACK,
 	VERIFY_EMAIL_CALLBACK,
 } from "@/lib/account-rules";
+import {
+	claimResetEmail,
+	discardResetToken,
+} from "@/server/auth/password-reset";
 import { db } from "@/server/db";
 import * as schema from "@/server/db/schema/auth";
 import { sendEmail } from "@/server/email/mailer";
@@ -129,7 +134,15 @@ export const auth = betterAuth({
 		},
 		resetPasswordTokenExpiresIn: RESET_PASSWORD_TTL,
 		revokeSessionsOnPasswordReset: true,
-		sendResetPassword: async ({ user, url }) => {
+		// Runs after the response (see `advanced.backgroundTasks`), so nothing
+		// here changes what the requester sees.
+		sendResetPassword: async ({ user, url, token }) => {
+			// A deactivated account cannot sign in with any password.
+			if ((user as { status?: string }).status === "deactivated") {
+				await discardResetToken(token);
+				return;
+			}
+			if (!(await claimResetEmail(user.id, token))) return;
 			await sendEmail(
 				user.email,
 				resetPasswordTemplate({
@@ -167,6 +180,9 @@ export const auth = betterAuth({
 		customRules: {
 			"/sign-in/email": { window: 60, max: 5 },
 			"/sign-up/email": { window: 60, max: 5 },
+			// Per IP address. `claimResetEmail` also limits emails per address.
+			"/request-password-reset": { window: 60, max: 3 },
+			"/reset-password": { window: 60, max: 5 },
 			// `/send-verification-email` keeps Better Auth's default: 3 a minute.
 		},
 	},
@@ -178,6 +194,14 @@ export const auth = betterAuth({
 				return {
 					context: {
 						body: { ...ctx.body, callbackURL: VERIFY_EMAIL_CALLBACK },
+					},
+				};
+			}
+			// Reset links always lead to the reset page.
+			if (ctx.path === "/request-password-reset") {
+				return {
+					context: {
+						body: { ...ctx.body, redirectTo: RESET_PASSWORD_CALLBACK },
 					},
 				};
 			}
