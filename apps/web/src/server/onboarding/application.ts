@@ -4,7 +4,7 @@ import { and, desc, eq, ne } from "drizzle-orm";
 
 import type { IdentityDraft } from "@/features/onboarding/identity-rules";
 import { identitySchema } from "@/features/onboarding/identity-rules";
-import { db } from "@/server/db";
+import { db, type Transaction } from "@/server/db";
 import {
 	alumniAffiliation,
 	studyProgram,
@@ -151,7 +151,7 @@ export async function saveIdentity(userId: string, draft: IdentityDraft) {
  * application for the reviewer.
  */
 async function hasNimConflict(
-	tx: Parameters<Parameters<typeof db.transaction>[0]>[0],
+	tx: Transaction,
 	userId: string,
 	studyProgramId: string,
 	nim: string,

@@ -1,0 +1,616 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "32f5a456-565a-435e-8e08-bf3a24d0b1fb",
+	"prevIds": ["fe3cb4bf-f153-4bb1-ba81-332a7ba67775"],
+	"footprints": [
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "audit_outcome"],
+			"writes": [
+				"s|enum|public.audit_outcome",
+				"n|enum|public.audit_outcome",
+				"e|enum|public.audit_outcome",
+				"n|type|public.audit_outcome"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "audit_log"],
+			"writes": [
+				"s|tbl|public.audit_log",
+				"n|tbl|public.audit_log",
+				"e|tbl|public.audit_log",
+				"n|rel|public.audit_log",
+				"n|type|public.audit_log",
+				"n|rel|public.audit_log_pkey",
+				"n|rel|public.audit_log_number_key"
+			],
+			"reads": [
+				"n|sch|public",
+				"n|enum|public.audit_outcome",
+				"n|enum|public.role"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"audit_log",
+				"audit_log_created_at_idx"
+			],
+			"writes": [
+				"s|idx|public.audit_log_created_at_idx",
+				"n|idx|public.audit_log_created_at_idx",
+				"e|idx|public.audit_log_created_at_idx",
+				"n|rel|public.audit_log_created_at_idx"
+			],
+			"reads": [
+				"n|tbl|public.audit_log",
+				"n|sch|public",
+				"n|col|public.audit_log.created_at"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"audit_log",
+				"audit_log_actor_id_idx"
+			],
+			"writes": [
+				"s|idx|public.audit_log_actor_id_idx",
+				"n|idx|public.audit_log_actor_id_idx",
+				"e|idx|public.audit_log_actor_id_idx",
+				"n|rel|public.audit_log_actor_id_idx"
+			],
+			"reads": [
+				"n|tbl|public.audit_log",
+				"n|sch|public",
+				"n|col|public.audit_log.actor_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"audit_log",
+				"audit_log_study_program_id_idx"
+			],
+			"writes": [
+				"s|idx|public.audit_log_study_program_id_idx",
+				"n|idx|public.audit_log_study_program_id_idx",
+				"e|idx|public.audit_log_study_program_id_idx",
+				"n|rel|public.audit_log_study_program_id_idx"
+			],
+			"reads": [
+				"n|tbl|public.audit_log",
+				"n|sch|public",
+				"n|col|public.audit_log.study_program_id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "audit_log"],
+			"writes": [
+				"s|fk|public.audit_log.audit_log_university_id_university_id_fkey",
+				"n|fk|public.audit_log.audit_log_university_id_university_id_fkey",
+				"e|fk|public.audit_log.audit_log_university_id_university_id_fkey",
+				"n|con|public.audit_log.audit_log_university_id_university_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.audit_log",
+				"n|sch|public",
+				"n|tbl|public.university",
+				"n|sch|public",
+				"n|col|public.audit_log.university_id",
+				"n|col|public.university.id",
+				"e|uniqueness|public.university.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "audit_log"],
+			"writes": [
+				"s|fk|public.audit_log.audit_log_faculty_id_faculty_id_fkey",
+				"n|fk|public.audit_log.audit_log_faculty_id_faculty_id_fkey",
+				"e|fk|public.audit_log.audit_log_faculty_id_faculty_id_fkey",
+				"n|con|public.audit_log.audit_log_faculty_id_faculty_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.audit_log",
+				"n|sch|public",
+				"n|tbl|public.faculty",
+				"n|sch|public",
+				"n|col|public.audit_log.faculty_id",
+				"n|col|public.faculty.id",
+				"e|uniqueness|public.faculty.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "audit_log"],
+			"writes": [
+				"s|fk|public.audit_log.audit_log_study_program_id_study_program_id_fkey",
+				"n|fk|public.audit_log.audit_log_study_program_id_study_program_id_fkey",
+				"e|fk|public.audit_log.audit_log_study_program_id_study_program_id_fkey",
+				"n|con|public.audit_log.audit_log_study_program_id_study_program_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.audit_log",
+				"n|sch|public",
+				"n|tbl|public.study_program",
+				"n|sch|public",
+				"n|col|public.audit_log.study_program_id",
+				"n|col|public.study_program.id",
+				"e|uniqueness|public.study_program.id"
+			]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "audit_log",
+				"isRlsEnabled": false,
+				"entityType": "tables"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "audit_outcome",
+				"values": ["success", "denied"],
+				"entityType": "enums"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "gen_random_uuid()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "number",
+				"type": "integer",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": {
+					"type": "always",
+					"name": "audit_log_number_seq",
+					"increment": "1",
+					"startWith": "1",
+					"minValue": "1",
+					"maxValue": "2147483647",
+					"cache": 1,
+					"cycle": false
+				},
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "action",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "category",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "outcome",
+				"type": "audit_outcome",
+				"typeSchema": "public",
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "actor_id",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "actor_name",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "actor_role",
+				"type": "role",
+				"typeSchema": "public",
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "university_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "faculty_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "study_program_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "resource_id",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "resource_label",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "reason",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "note",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "changes",
+				"type": "jsonb",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "'[]'",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "created_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "audit_log_created_at_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "created_at",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "btree",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "audit_log_actor_id_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "actor_id",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "btree",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "audit_log_study_program_id_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "study_program_id",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "btree",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "audit_log_university_id_university_id_fkey",
+				"nameExplicit": false,
+				"columns": ["university_id"],
+				"schemaTo": "public",
+				"tableTo": "university",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "RESTRICT",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "audit_log_faculty_id_faculty_id_fkey",
+				"nameExplicit": false,
+				"columns": ["faculty_id"],
+				"schemaTo": "public",
+				"tableTo": "faculty",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "RESTRICT",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "audit_log_study_program_id_study_program_id_fkey",
+				"nameExplicit": false,
+				"columns": ["study_program_id"],
+				"schemaTo": "public",
+				"tableTo": "study_program",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "RESTRICT",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "audit_log_pkey",
+				"columns": ["id"],
+				"nameExplicit": false,
+				"entityType": "pks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "audit_log_number_key",
+				"nameExplicit": false,
+				"columns": ["number"],
+				"nullsNotDistinct": false,
+				"entityType": "uniques"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "audit_log_actor_check",
+				"value": "(\"actor_id\" is null) = (\"actor_name\" is null) and (\"actor_id\" is not null or \"actor_role\" is null)",
+				"entityType": "checks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "audit_log",
+				"name": "audit_log_one_scope_check",
+				"value": "num_nonnulls(\"university_id\", \"faculty_id\", \"study_program_id\") <= 1",
+				"entityType": "checks"
+			}
+		}
+	]
+}
