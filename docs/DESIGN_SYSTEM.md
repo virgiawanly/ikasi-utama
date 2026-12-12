@@ -95,7 +95,7 @@ Use a 4px spacing foundation: 16px page gutters on mobile and 24px from `md`, 20
 | Auth shell | Centered form panel, max 452px including gutters, orange top edge, prototype note below |
 | Member shell | Two branded rows from `lg`: 88px masthead with the logo, header search, theme, messages, notifications and account menu (below `sm` the search icon is hidden to make room), then a 56px sticky row with an icon beside each of Beranda, Alumni, Karier, Komunitas, Kegiatan and Lainnya. Below `lg`: sticky 64px masthead, fixed bottom navigation (Beranda, Alumni, Karier, Komunitas, Lainnya) and a bottom sheet. The directory page has its own search, so it omits the header search |
 | Auth and gallery header | One branded row, 64px, 88px from `lg` |
-| Admin shell | Full-width top bar 72px with scope indicator; 248px grouped sidebar from `lg`, drawer below it; content max 1120px, left aligned |
+| Admin shell | Full-width top bar 72px with scope indicator; 248px grouped sidebar from `lg`, drawer below it; content max 1120px, centered in the space beside the sidebar. On every admin page, a block narrower than its container (a form, a single panel) is centered too, never left aligned; text inside it stays left aligned. The admin mockups predate this and still align left; follow this rule |
 | Member content | One column, or main column plus 280–320px aside from `lg` |
 | Member feed | Dashboard: profile 240px (from `xl`), feed, aside 300px. |
 | Banner | 1200×480 WebP source cropped with `object-cover`: community card 96px high, community header 5:2 (4:1 from `md`), event row 5:2 thumbnail (160px wide from `md`), event page 5:2 |

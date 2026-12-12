@@ -6,8 +6,17 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 
 import { auth } from "@/server/auth";
-import { getAccountAccess } from "@/server/auth/access";
-import { homePath, MEMBER_HOME, VERIFY_EMAIL } from "@/server/auth/redirect";
+import {
+	type AdminRequirement,
+	getAccountAccess,
+	rolesWith,
+} from "@/server/auth/access";
+import {
+	ADMIN_HOME,
+	homePath,
+	MEMBER_HOME,
+	VERIFY_EMAIL,
+} from "@/server/auth/redirect";
 
 /**
  * The current session, read once per request. A deactivated account counts as
@@ -59,6 +68,20 @@ export async function requireAdmin(returnTo: string) {
 		redirect(homePath(result.access));
 	}
 	return result;
+}
+
+/**
+ * An administration page that needs a permission. Read only what `roles`
+ * reach. Mirrors `adminProcedure` for pages.
+ */
+export async function requireAdminPermission(
+	returnTo: string,
+	requirement: AdminRequirement,
+) {
+	const result = await requireAdmin(returnTo);
+	const roles = rolesWith(result.access, requirement);
+	if (roles.length === 0) redirect(ADMIN_HOME);
+	return { ...result, roles };
 }
 
 /** Onboarding: signed-in accounts that are not verified alumni yet. */

@@ -6,6 +6,7 @@ import {
 	type AuditChange,
 	type AuditValue,
 	auditLog,
+	type OrganizationScope,
 	type roleEnum,
 } from "@/server/db/schema";
 
@@ -18,17 +19,12 @@ export type AuditActor = {
 	role: (typeof roleEnum.enumValues)[number] | null;
 };
 
-/** The organizational unit the resource belongs to. */
-export type AuditScope =
-	| { universityId: string }
-	| { facultyId: string }
-	| { studyProgramId: string };
-
 type AuditAttempt<A extends AuditAction> = {
 	action: A;
 	/** Null when the system acted on its own. */
 	actor: AuditActor | null;
-	scope?: AuditScope;
+	/** The organizational unit the resource belongs to. */
+	scope?: OrganizationScope;
 	/** `id` is stored as is: pass the record's ID, never an NIM or email. */
 	resource: { id?: string; label: string };
 	/** The reason the operator stated. */

@@ -18,7 +18,7 @@ type AuditActionDefinition = {
 export const auditActions = {
 	"reference.import": {
 		category: "alumni_data",
-		fields: { rowCount: "plain" },
+		fields: { createdCount: "plain", updatedCount: "plain" },
 	},
 	"verification.approve": {
 		category: "verification",

@@ -1,0 +1,861 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "63d223e6-c970-4753-80dd-54c9f0aaa059",
+	"prevIds": ["32f5a456-565a-435e-8e08-bf3a24d0b1fb"],
+	"footprints": [
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "reference_import_status"],
+			"writes": [
+				"s|enum|public.reference_import_status",
+				"n|enum|public.reference_import_status",
+				"e|enum|public.reference_import_status",
+				"n|type|public.reference_import_status"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "alumni_reference_record"],
+			"writes": [
+				"s|tbl|public.alumni_reference_record",
+				"n|tbl|public.alumni_reference_record",
+				"e|tbl|public.alumni_reference_record",
+				"n|rel|public.alumni_reference_record",
+				"n|type|public.alumni_reference_record",
+				"n|rel|public.alumni_reference_record_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "reference_import"],
+			"writes": [
+				"s|tbl|public.reference_import",
+				"n|tbl|public.reference_import",
+				"e|tbl|public.reference_import",
+				"n|rel|public.reference_import",
+				"n|type|public.reference_import",
+				"n|rel|public.reference_import_pkey",
+				"n|rel|public.reference_import_number_key"
+			],
+			"reads": ["n|sch|public", "n|enum|public.reference_import_status"]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"alumni_reference_record",
+				"alumni_reference_record_program_nim_key"
+			],
+			"writes": [
+				"s|idx|public.alumni_reference_record_program_nim_key",
+				"n|idx|public.alumni_reference_record_program_nim_key",
+				"e|idx|public.alumni_reference_record_program_nim_key",
+				"n|rel|public.alumni_reference_record_program_nim_key"
+			],
+			"reads": [
+				"n|tbl|public.alumni_reference_record",
+				"n|sch|public",
+				"n|col|public.alumni_reference_record.study_program_id",
+				"n|col|public.alumni_reference_record.nim"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "alumni_reference_record"],
+			"writes": [
+				"s|fk|public.alumni_reference_record.alumni_reference_record_study_program_id_study_program_id_fkey",
+				"n|fk|public.alumni_reference_record.alumni_reference_record_study_program_id_study_program_id_fkey",
+				"e|fk|public.alumni_reference_record.alumni_reference_record_study_program_id_study_program_id_fkey",
+				"n|con|public.alumni_reference_record.alumni_reference_record_study_program_id_study_program_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.alumni_reference_record",
+				"n|sch|public",
+				"n|tbl|public.study_program",
+				"n|sch|public",
+				"n|col|public.alumni_reference_record.study_program_id",
+				"n|col|public.study_program.id",
+				"e|uniqueness|public.study_program.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "alumni_reference_record"],
+			"writes": [
+				"s|fk|public.alumni_reference_record.alumni_reference_record_WdOS05ke4rXL_fkey",
+				"n|fk|public.alumni_reference_record.alumni_reference_record_WdOS05ke4rXL_fkey",
+				"e|fk|public.alumni_reference_record.alumni_reference_record_WdOS05ke4rXL_fkey",
+				"n|con|public.alumni_reference_record.alumni_reference_record_WdOS05ke4rXL_fkey"
+			],
+			"reads": [
+				"n|tbl|public.alumni_reference_record",
+				"n|sch|public",
+				"n|tbl|public.reference_import",
+				"n|sch|public",
+				"n|col|public.alumni_reference_record.first_import_id",
+				"n|col|public.reference_import.id",
+				"e|uniqueness|public.reference_import.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "alumni_reference_record"],
+			"writes": [
+				"s|fk|public.alumni_reference_record.alumni_reference_record_last_import_id_reference_import_id_fkey",
+				"n|fk|public.alumni_reference_record.alumni_reference_record_last_import_id_reference_import_id_fkey",
+				"e|fk|public.alumni_reference_record.alumni_reference_record_last_import_id_reference_import_id_fkey",
+				"n|con|public.alumni_reference_record.alumni_reference_record_last_import_id_reference_import_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.alumni_reference_record",
+				"n|sch|public",
+				"n|tbl|public.reference_import",
+				"n|sch|public",
+				"n|col|public.alumni_reference_record.last_import_id",
+				"n|col|public.reference_import.id",
+				"e|uniqueness|public.reference_import.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "reference_import"],
+			"writes": [
+				"s|fk|public.reference_import.reference_import_university_id_university_id_fkey",
+				"n|fk|public.reference_import.reference_import_university_id_university_id_fkey",
+				"e|fk|public.reference_import.reference_import_university_id_university_id_fkey",
+				"n|con|public.reference_import.reference_import_university_id_university_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.reference_import",
+				"n|sch|public",
+				"n|tbl|public.university",
+				"n|sch|public",
+				"n|col|public.reference_import.university_id",
+				"n|col|public.university.id",
+				"e|uniqueness|public.university.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "reference_import"],
+			"writes": [
+				"s|fk|public.reference_import.reference_import_faculty_id_faculty_id_fkey",
+				"n|fk|public.reference_import.reference_import_faculty_id_faculty_id_fkey",
+				"e|fk|public.reference_import.reference_import_faculty_id_faculty_id_fkey",
+				"n|con|public.reference_import.reference_import_faculty_id_faculty_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.reference_import",
+				"n|sch|public",
+				"n|tbl|public.faculty",
+				"n|sch|public",
+				"n|col|public.reference_import.faculty_id",
+				"n|col|public.faculty.id",
+				"e|uniqueness|public.faculty.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "reference_import"],
+			"writes": [
+				"s|fk|public.reference_import.reference_import_study_program_id_study_program_id_fkey",
+				"n|fk|public.reference_import.reference_import_study_program_id_study_program_id_fkey",
+				"e|fk|public.reference_import.reference_import_study_program_id_study_program_id_fkey",
+				"n|con|public.reference_import.reference_import_study_program_id_study_program_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.reference_import",
+				"n|sch|public",
+				"n|tbl|public.study_program",
+				"n|sch|public",
+				"n|col|public.reference_import.study_program_id",
+				"n|col|public.study_program.id",
+				"e|uniqueness|public.study_program.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "reference_import"],
+			"writes": [
+				"s|fk|public.reference_import.reference_import_imported_by_id_user_id_fkey",
+				"n|fk|public.reference_import.reference_import_imported_by_id_user_id_fkey",
+				"e|fk|public.reference_import.reference_import_imported_by_id_user_id_fkey",
+				"n|con|public.reference_import.reference_import_imported_by_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.reference_import",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.reference_import.imported_by_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "alumni_reference_record",
+				"isRlsEnabled": false,
+				"entityType": "tables"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "reference_import",
+				"isRlsEnabled": false,
+				"entityType": "tables"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "reference_import_status",
+				"values": ["completed", "rejected"],
+				"entityType": "enums"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "gen_random_uuid()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "study_program_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "nim",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "full_name",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "entry_year",
+				"type": "smallint",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "graduation_year",
+				"type": "smallint",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "first_import_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "last_import_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "created_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "updated_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "gen_random_uuid()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "number",
+				"type": "integer",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": {
+					"type": "always",
+					"name": "reference_import_number_seq",
+					"increment": "1",
+					"startWith": "1",
+					"minValue": "1",
+					"maxValue": "2147483647",
+					"cache": 1,
+					"cycle": false
+				},
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "status",
+				"type": "reference_import_status",
+				"typeSchema": "public",
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "file_name",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "rejection",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "row_count",
+				"type": "integer",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "0",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "created_count",
+				"type": "integer",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "0",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "updated_count",
+				"type": "integer",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "0",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "skipped_count",
+				"type": "integer",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "0",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "error_count",
+				"type": "integer",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "0",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "row_errors",
+				"type": "jsonb",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "'[]'",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "university_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "faculty_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "study_program_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "imported_by_id",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "created_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "alumni_reference_record_program_nim_key",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "study_program_id",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					},
+					{
+						"value": "nim",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": true,
+				"where": null,
+				"with": "",
+				"method": "btree",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "alumni_reference_record_study_program_id_study_program_id_fkey",
+				"nameExplicit": false,
+				"columns": ["study_program_id"],
+				"schemaTo": "public",
+				"tableTo": "study_program",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "RESTRICT",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "alumni_reference_record_WdOS05ke4rXL_fkey",
+				"nameExplicit": false,
+				"columns": ["first_import_id"],
+				"schemaTo": "public",
+				"tableTo": "reference_import",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "RESTRICT",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "alumni_reference_record_last_import_id_reference_import_id_fkey",
+				"nameExplicit": false,
+				"columns": ["last_import_id"],
+				"schemaTo": "public",
+				"tableTo": "reference_import",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "RESTRICT",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "reference_import_university_id_university_id_fkey",
+				"nameExplicit": false,
+				"columns": ["university_id"],
+				"schemaTo": "public",
+				"tableTo": "university",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "RESTRICT",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "reference_import_faculty_id_faculty_id_fkey",
+				"nameExplicit": false,
+				"columns": ["faculty_id"],
+				"schemaTo": "public",
+				"tableTo": "faculty",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "RESTRICT",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "reference_import_study_program_id_study_program_id_fkey",
+				"nameExplicit": false,
+				"columns": ["study_program_id"],
+				"schemaTo": "public",
+				"tableTo": "study_program",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "RESTRICT",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "reference_import_imported_by_id_user_id_fkey",
+				"nameExplicit": false,
+				"columns": ["imported_by_id"],
+				"schemaTo": "public",
+				"tableTo": "user",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "SET NULL",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "alumni_reference_record_pkey",
+				"columns": ["id"],
+				"nameExplicit": false,
+				"entityType": "pks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "reference_import_pkey",
+				"columns": ["id"],
+				"nameExplicit": false,
+				"entityType": "pks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "reference_import_number_key",
+				"nameExplicit": false,
+				"columns": ["number"],
+				"nullsNotDistinct": false,
+				"entityType": "uniques"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "alumni_reference_record",
+				"name": "alumni_reference_record_years_check",
+				"value": "\"entry_year\" <= \"graduation_year\"",
+				"entityType": "checks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "reference_import_one_scope_check",
+				"value": "num_nonnulls(\"university_id\", \"faculty_id\", \"study_program_id\") = 1",
+				"entityType": "checks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "reference_import",
+				"name": "reference_import_result_check",
+				"value": "case when \"status\" = 'completed' then \"rejection\" is null and \"created_count\" + \"updated_count\" + \"skipped_count\" + \"error_count\" = \"row_count\" else \"rejection\" is not null and \"created_count\" + \"updated_count\" = 0 end",
+				"entityType": "checks"
+			}
+		}
+	]
+}

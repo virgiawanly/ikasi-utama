@@ -16,7 +16,13 @@ import { headerIconButtonClass, sideLinkClass } from "./header-styles";
 import { adminNav } from "./nav-items";
 import { NavLink, SoonTag } from "./nav-link";
 
-function AdminNavLinks({ onNavigate }: { onNavigate?: () => void }) {
+/** `hidden` lists the destinations the account's roles cannot open. */
+type AdminNavProps = { hidden: string[] };
+
+function AdminNavLinks({
+	hidden,
+	onNavigate,
+}: AdminNavProps & { onNavigate?: () => void }) {
 	return adminNav.map((group, index) => (
 		<div key={group.label ?? index}>
 			{group.label ? (
@@ -24,47 +30,52 @@ function AdminNavLinks({ onNavigate }: { onNavigate?: () => void }) {
 					{group.label}
 				</p>
 			) : null}
-			{group.items.map((item) => (
-				<NavLink
-					key={item.href}
-					item={item}
-					className={sideLinkClass}
-					onNavigate={onNavigate}
-				>
-					{(current) => (
-						<>
-							{item.icon ? (
-								<item.icon
-									weight={current ? "fill" : "regular"}
-									aria-hidden="true"
-								/>
-							) : null}
-							{item.label}
-							{item.ready ? null : <SoonTag />}
-						</>
-					)}
-				</NavLink>
-			))}
+			{group.items
+				.filter((item) => !hidden.includes(item.href))
+				.map((item) => (
+					<NavLink
+						key={item.href}
+						item={item}
+						className={sideLinkClass}
+						onNavigate={onNavigate}
+					>
+						{(current) => (
+							<>
+								{item.icon ? (
+									<item.icon
+										weight={current ? "fill" : "regular"}
+										aria-hidden="true"
+									/>
+								) : null}
+								{item.label}
+								{item.ready ? null : <SoonTag />}
+							</>
+						)}
+					</NavLink>
+				))}
 		</div>
 	));
 }
 
 /** Grouped sidebar from `lg` (248px), under the top bar. */
-export function AdminSidebar() {
+export function AdminSidebar({ hidden }: AdminNavProps) {
 	return (
 		<aside className="border-border bg-card hidden border-r lg:block">
 			<nav
 				aria-label="Navigasi pengelola"
 				className="sticky top-18 max-h-[calc(100dvh-4.5rem)] overflow-y-auto p-3"
 			>
-				<AdminNavLinks />
+				<AdminNavLinks hidden={hidden} />
 			</nav>
 		</aside>
 	);
 }
 
 /** Below `lg` the sidebar becomes a drawer opened from the top bar. */
-export function AdminDrawer({ className }: { className?: string }) {
+export function AdminDrawer({
+	hidden,
+	className,
+}: AdminNavProps & { className?: string }) {
 	const [open, setOpen] = useState(false);
 
 	return (
@@ -80,7 +91,7 @@ export function AdminDrawer({ className }: { className?: string }) {
 					<SheetTitle>Menu pengelola</SheetTitle>
 				</SheetHeader>
 				<nav aria-label="Menu pengelola">
-					<AdminNavLinks onNavigate={() => setOpen(false)} />
+					<AdminNavLinks hidden={hidden} onNavigate={() => setOpen(false)} />
 				</nav>
 			</SheetContent>
 		</Sheet>
