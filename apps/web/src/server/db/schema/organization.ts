@@ -65,6 +65,12 @@ export const studyProgram = pgTable(
 	(table) => [index("study_program_faculty_id_idx").on(table.facultyId)],
 );
 
+/** One organizational unit, for a role or a record that belongs to it. */
+export type OrganizationScope =
+	| { universityId: string }
+	| { facultyId: string }
+	| { studyProgramId: string };
+
 export const organizationRelations = defineRelationsPart(
 	{ university, faculty, studyProgram },
 	(r) => ({
