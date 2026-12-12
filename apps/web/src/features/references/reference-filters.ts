@@ -1,5 +1,12 @@
 import z from "zod";
 
+import {
+	firstParam,
+	pageParam,
+	queryParam,
+	type SearchParams,
+} from "@/lib/list-params";
+
 /** Whether an account or an open application claims a record's NIM. */
 export const linkStates = ["linked", "pending", "unlinked"] as const;
 export type LinkState = (typeof linkStates)[number];
@@ -25,33 +32,17 @@ export type ReferenceFilters = {
 	page: number;
 };
 
-type SearchParams = Record<string, string | string[] | undefined>;
-
-const QUERY_MAX_LENGTH = 100;
-
-const first = (value: string | string[] | undefined) =>
-	Array.isArray(value) ? value[0] : value;
-
-/** A page number from the address, 1 when it is missing or nonsense. */
-export function pageParam(value: string | string[] | undefined) {
-	const page = first(value);
-	return page && /^[1-9]\d{0,5}$/.test(page) ? Number(page) : 1;
-}
-
 /** Reads the filters from the address. Anything invalid counts as not set. */
 export function parseFilters(params: SearchParams): ReferenceFilters {
-	const entryYear = first(params.angkatan);
-	const program = z.uuid().safeParse(first(params.program));
+	const entryYear = firstParam(params.angkatan);
+	const program = z.uuid().safeParse(firstParam(params.program));
 	return {
-		// NUL is the one character PostgreSQL refuses in a parameter.
-		query:
-			first(params.q)?.replaceAll("\0", "").trim().slice(0, QUERY_MAX_LENGTH) ||
-			undefined,
+		query: queryParam(params.q),
 		entryYear:
 			entryYear && /^\d{4}$/.test(entryYear) ? Number(entryYear) : undefined,
 		studyProgramId: program.success ? program.data : undefined,
 		link: linkStates.find(
-			(state) => LINK_PARAMS[state] === first(params.keterkaitan),
+			(state) => LINK_PARAMS[state] === firstParam(params.keterkaitan),
 		),
 		page: pageParam(params.halaman),
 	};

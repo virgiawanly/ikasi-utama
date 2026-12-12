@@ -15,6 +15,7 @@ import {
 } from "@/server/audit/audit-log";
 import type { AdminRole } from "@/server/auth/access";
 import { db, type Transaction } from "@/server/db";
+import { withoutRowData } from "@/server/db/query-error";
 import {
 	alumniReferenceRecord,
 	type OrganizationScope,
@@ -193,7 +194,9 @@ export async function runImport(request: ImportRequest) {
 			return { number: entry.number, counts };
 		});
 	} catch (error) {
-		if (!(error instanceof ImportRejectedError)) throw withoutRowData(error);
+		if (!(error instanceof ImportRejectedError)) {
+			throw withoutRowData("Reference import", error);
+		}
 
 		const entry = await insertImport(db, request, {
 			...findings,
@@ -269,19 +272,6 @@ async function writeRecords(
 
 function cleanFileName(name: string) {
 	return name.replace(/[\p{Cc}\p{Cf}]/gu, "").slice(0, FILE_NAME_MAX_LENGTH);
-}
-
-/**
- * A failed query carries its parameters, here names and NIMs, and the API
- * logs every error. Keep only the PostgreSQL error code.
- */
-function withoutRowData(error: unknown) {
-	const cause = error instanceof Error ? (error.cause ?? error) : error;
-	const code =
-		cause && typeof cause === "object" && "code" in cause
-			? String(cause.code)
-			: "unknown";
-	return new Error(`Reference import failed (${code}).`);
 }
 
 function fail(message: string): never {

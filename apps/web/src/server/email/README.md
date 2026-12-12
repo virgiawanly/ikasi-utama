@@ -8,11 +8,13 @@ Better Auth sends the verification and password reset emails through the
 hooks in [`server/auth/index.ts`](../auth/index.ts), after the response is
 sent. A registration with an address that already has a verified account
 sends `accountExists` instead, so the form itself never says the address is
-taken. Other features call `sendEmail` with a template directly.
+taken. Other features call `sendEmailInBackground` with a template, after the
+change they report is stored.
 
 ```text
 email/
 ├── mailer.ts          sendEmail(to, message) over SMTP
+├── background.ts      sendEmailInBackground: after the response, errors logged
 ├── preview.ts         `pnpm email:preview`: one sample of each template
 └── templates/
     ├── index.ts       Public exports: one function per email

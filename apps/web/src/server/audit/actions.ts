@@ -20,6 +20,10 @@ export const auditActions = {
 		category: "alumni_data",
 		fields: { createdCount: "plain", updatedCount: "plain" },
 	},
+	"verification.start_review": {
+		category: "verification",
+		fields: { status: "plain" },
+	},
 	"verification.approve": {
 		category: "verification",
 		fields: {

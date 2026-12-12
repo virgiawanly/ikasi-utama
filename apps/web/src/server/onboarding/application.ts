@@ -103,7 +103,9 @@ async function assertProgramEnabled(studyProgramId: string | undefined) {
 
 /**
  * Saves identity fields as typed so far. Creates the draft on first save, and
- * refuses once the application is submitted or decided.
+ * refuses once the application is submitted or decided. Only a draft may stay
+ * incomplete: a returned application already counts as submitted, so the
+ * database requires every field (`verification_application_complete_check`).
  */
 export async function saveIdentity(userId: string, draft: IdentityDraft) {
 	await assertProgramEnabled(draft.studyProgramId);
@@ -137,6 +139,9 @@ export async function saveIdentity(userId: string, draft: IdentityDraft) {
 			return;
 		}
 		if (!isEditable(current.status)) throw new ApplicationLockedError();
+		if (current.status !== "draft" && Object.values(values).includes(null)) {
+			throw new ApplicationIncompleteError();
+		}
 
 		await tx
 			.update(verificationApplication)

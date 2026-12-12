@@ -12,7 +12,7 @@ export function applicationErrorText(error: unknown, action: "save" | "send") {
 		if (error.code === "BAD_REQUEST") {
 			return action === "send"
 				? "Data identitas belum lengkap. Periksa kembali, lalu kirim lagi."
-				: "Data belum dapat disimpan. Periksa isian Anda, lalu coba lagi.";
+				: "Data belum dapat disimpan. Lengkapi semua isian, lalu coba lagi.";
 		}
 	}
 	return action === "send"

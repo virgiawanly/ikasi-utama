@@ -1,0 +1,3 @@
+ALTER TABLE "verification_application" ADD COLUMN "number" integer GENERATED ALWAYS AS IDENTITY (sequence name "verification_application_number_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1);--> statement-breakpoint
+ALTER TABLE "verification_application" ADD CONSTRAINT "verification_application_number_key" UNIQUE("number");--> statement-breakpoint
+CREATE INDEX "alumni_reference_record_program_name_idx" ON "alumni_reference_record" ("study_program_id",btrim(lower(regexp_replace("full_name", '[[:space:][:punct:]]+', ' ', 'g'))));

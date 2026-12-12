@@ -52,6 +52,7 @@ export default async function IdentityPage() {
 				</div>
 			)}
 			<IdentityForm
+				requireComplete={application?.status === "needs_correction"}
 				programs={programs}
 				years={yearOptions()}
 				defaultValues={{

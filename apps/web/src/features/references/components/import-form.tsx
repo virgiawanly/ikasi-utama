@@ -23,6 +23,7 @@ import {
 	PanelHeader,
 	PanelTitle,
 } from "@/components/ui/panel";
+import { formatCount } from "@/lib/format-count";
 import { client } from "@/lib/orpc";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +32,6 @@ import {
 	countsText,
 	type ExistingMode,
 	fileProblem,
-	formatCount,
 	IMPORT_COLUMNS,
 	type ImportCounts,
 	type ImportOutcome,
