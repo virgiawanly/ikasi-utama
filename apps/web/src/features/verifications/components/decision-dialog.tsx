@@ -18,8 +18,8 @@ import {
 	FieldError,
 	FieldLabel,
 } from "@/components/ui/field";
-import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 import {
 	DECISIONS,
@@ -31,6 +31,8 @@ export type DecisionInput = { decision: Decision; text: string };
 
 type Copy = {
 	option: string;
+	/** One line under the name on the choice card. */
+	summary: string;
 	consequence: (membership: string) => string;
 	label: string;
 	help: string;
@@ -41,7 +43,8 @@ type Copy = {
 
 const COPY: Record<Decision, Copy> = {
 	approve: {
-		option: "Setujui pengajuan",
+		option: "Setujui",
+		summary: "Jadikan pemohon alumni terverifikasi.",
 		consequence: (membership) =>
 			`Akun pemohon langsung menjadi alumni terverifikasi (${membership}) dan ruang anggota terbuka. Keputusan ini tidak dapat diubah.`,
 		label: "Catatan internal",
@@ -50,6 +53,7 @@ const COPY: Record<Decision, Copy> = {
 	},
 	requestCorrection: {
 		option: "Minta perbaikan",
+		summary: "Pemohon memperbaiki data, lalu mengirim ulang.",
 		consequence: () => "Pemohon dapat mengubah datanya, lalu mengirim ulang.",
 		label: "Catatan untuk pemohon",
 		help: "Terlihat oleh pemohon. Sebutkan data yang perlu diperbaiki.",
@@ -57,7 +61,8 @@ const COPY: Record<Decision, Copy> = {
 		submit: "Minta perbaikan",
 	},
 	reject: {
-		option: "Tolak pengajuan",
+		option: "Tolak",
+		summary: "Tutup pengajuan tanpa membuka akses anggota.",
 		consequence: () =>
 			"Pengajuan ditutup dan pemohon tidak dapat mengirim ulang. Keputusan ini tidak dapat diubah.",
 		label: "Alasan penolakan",
@@ -108,7 +113,7 @@ function DecisionForm({
 	onDecide,
 }: Omit<DecisionDialogProps, "open" | "onOpenChange" | "finalFocus">) {
 	const id = useId();
-	const selectRef = useRef<HTMLSelectElement>(null);
+	const firstChoiceRef = useRef<HTMLInputElement>(null);
 	const textRef = useRef<HTMLTextAreaElement>(null);
 	const [decision, setDecision] = useState<Decision | "">("");
 	// Kept per decision: a reason meant for reviewers must not end up in the
@@ -117,6 +122,11 @@ function DecisionForm({
 	const [decisionError, setDecisionError] = useState<string>();
 	const [textError, setTextError] = useState<string>();
 
+	// Approval is unavailable when the NIM is taken, and a disabled radio cannot
+	// take focus.
+	const firstEnabled = DECISIONS.find(
+		(value) => !(value === "approve" && nimTaken),
+	);
 	const copy = decision ? COPY[decision] : null;
 	const text = decision ? (texts[decision] ?? "") : "";
 
@@ -124,7 +134,7 @@ function DecisionForm({
 		event.preventDefault();
 		if (!decision || !copy) {
 			setDecisionError("Pilih keputusan.");
-			selectRef.current?.focus();
+			firstChoiceRef.current?.focus();
 			return;
 		}
 		if (copy.required && !text.trim()) {
@@ -138,64 +148,84 @@ function DecisionForm({
 	return (
 		<form noValidate className="space-y-4" onSubmit={onSubmit}>
 			<Field>
-				<FieldLabel htmlFor={`${id}-decision`}>Keputusan</FieldLabel>
-				<NativeSelect
-					ref={selectRef}
-					id={`${id}-decision`}
-					required
-					disabled={sending}
-					value={decision}
-					onChange={(event) => {
-						setDecision(event.target.value as Decision | "");
-						setDecisionError(undefined);
-						setTextError(undefined);
-					}}
-					aria-invalid={decisionError ? true : undefined}
+				<fieldset
 					aria-describedby={`${id}-consequence ${id}-decision-error`}
+					className="grid gap-2"
 				>
-					<option value="">Pilih keputusan</option>
-					{DECISIONS.map((value) => (
-						<option
-							key={value}
-							value={value}
-							disabled={value === "approve" && nimTaken}
-						>
-							{COPY[value].option}
-						</option>
-					))}
-				</NativeSelect>
+					<legend className="mb-2 text-sm font-semibold">Keputusan</legend>
+					{DECISIONS.map((value) => {
+						const choice = COPY[value];
+						const blocked = value === "approve" && nimTaken;
+						return (
+							<label
+								key={value}
+								className={cn(
+									"border-input bg-card flex min-h-11 cursor-pointer items-start gap-3 rounded-md border px-4 py-3",
+									"hover:bg-muted has-checked:border-primary has-checked:bg-secondary",
+									"has-focus-visible:outline-ring has-focus-visible:outline-2 has-focus-visible:outline-offset-2",
+									"has-disabled:hover:bg-card has-disabled:cursor-not-allowed has-disabled:opacity-50",
+									decisionError && "border-destructive",
+								)}
+							>
+								<input
+									ref={value === firstEnabled ? firstChoiceRef : undefined}
+									type="radio"
+									name={`${id}-decision`}
+									value={value}
+									className="accent-primary mt-0.5 size-5 shrink-0"
+									disabled={sending || blocked}
+									checked={decision === value}
+									onChange={() => {
+										setDecision(value);
+										setDecisionError(undefined);
+										setTextError(undefined);
+									}}
+								/>
+								<span className="grid gap-0.5">
+									<span className="text-sm font-semibold">{choice.option}</span>
+									<span className="text-muted-foreground text-[13px] leading-5">
+										{blocked
+											? "NIM ini sudah dipakai alumni terverifikasi."
+											: choice.summary}
+									</span>
+								</span>
+							</label>
+						);
+					})}
+				</fieldset>
 				<FieldError id={`${id}-decision-error`}>{decisionError}</FieldError>
 				<FieldDescription id={`${id}-consequence`} className="empty:hidden">
-					{copy?.consequence(membership) ??
-						(nimTaken
-							? "Tidak dapat disetujui karena NIM ini sudah dipakai alumni terverifikasi."
-							: null)}
+					{copy?.consequence(membership)}
 				</FieldDescription>
 			</Field>
-			{copy ? (
-				<Field>
-					<FieldLabel htmlFor={`${id}-text`}>{copy.label}</FieldLabel>
-					<Textarea
-						ref={textRef}
-						id={`${id}-text`}
-						rows={3}
-						maxLength={REVIEW_TEXT_MAX_LENGTH}
-						required={copy.required !== undefined}
-						disabled={sending}
-						value={text}
-						onChange={(event) => {
-							setTexts({ ...texts, [decision]: event.target.value });
-							setTextError(undefined);
-						}}
-						aria-invalid={textError ? true : undefined}
-						aria-describedby={`${id}-help ${id}-text-error`}
-					/>
-					<FieldError id={`${id}-text-error`}>{textError}</FieldError>
-					<FieldDescription id={`${id}-help`}>
-						{copy.help} Maksimal {REVIEW_TEXT_MAX_LENGTH} karakter.
-					</FieldDescription>
-				</Field>
-			) : null}
+			<Field>
+				<FieldLabel htmlFor={`${id}-text`}>
+					{copy?.label ?? "Catatan atau alasan"}
+				</FieldLabel>
+				<Textarea
+					ref={textRef}
+					id={`${id}-text`}
+					rows={3}
+					maxLength={REVIEW_TEXT_MAX_LENGTH}
+					required={copy?.required !== undefined}
+					// Who reads the text depends on the decision, so it waits for one.
+					disabled={sending || !decision}
+					value={text}
+					onChange={(event) => {
+						if (!decision) return;
+						setTexts({ ...texts, [decision]: event.target.value });
+						setTextError(undefined);
+					}}
+					aria-invalid={textError ? true : undefined}
+					aria-describedby={`${id}-help ${id}-text-error`}
+				/>
+				<FieldError id={`${id}-text-error`}>{textError}</FieldError>
+				<FieldDescription id={`${id}-help`}>
+					{copy
+						? `${copy.help} Maksimal ${REVIEW_TEXT_MAX_LENGTH} karakter.`
+						: "Pilih keputusan dulu. Siapa yang membaca teks ini bergantung pada keputusannya."}
+				</FieldDescription>
+			</Field>
 			<p
 				role="alert"
 				className="bg-danger-surface text-destructive rounded-md px-4 py-3 text-sm empty:hidden"
