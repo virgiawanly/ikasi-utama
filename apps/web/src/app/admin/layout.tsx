@@ -20,7 +20,8 @@ export const metadata: Metadata = {
 /**
  * Admin shell (DESIGN_SYSTEM.md section 4): a 72px top bar with the scope
  * indicator, a 248px grouped sidebar from `lg` and a drawer below it; content
- * up to 1120px, left aligned. Officers and administrators share this shell.
+ * up to 1120px, centered in the space beside the sidebar. Officers and
+ * administrators share this shell.
  */
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
 	const { session, access } = await requireAdmin("/admin");
@@ -81,11 +82,11 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
 					<main
 						id="main"
 						tabIndex={-1}
-						className="w-full max-w-[1120px] flex-1 px-4 py-6 focus:outline-none md:px-6 lg:px-8"
+						className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-6 focus:outline-none md:px-6 lg:px-8"
 					>
 						{children}
 					</main>
-					<footer className="w-full max-w-[1120px] px-4 pb-4 md:px-6 lg:px-8">
+					<footer className="mx-auto w-full max-w-[1120px] px-4 pb-4 md:px-6 lg:px-8">
 						<p className="border-border text-muted-foreground border-t py-3 text-[13px] leading-5">
 							Ikatan Alumni Sistem Informasi Universitas Widyatama
 						</p>
