@@ -8,8 +8,11 @@ Better Auth sends the verification and password reset emails through the
 hooks in [`server/auth/index.ts`](../auth/index.ts), after the response is
 sent. A registration with an address that already has a verified account
 sends `accountExists` instead, so the form itself never says the address is
-taken. Other features call `sendEmailInBackground` with a template, after the
-change they report is stored.
+taken. Notices about something that happened to a member go through
+[`notify`](../notifications/notify.ts), which stores the in-app notification
+and decides from the member's preferences whether to send the email; it hands
+back `sendEmail` to call after the transaction commits. Features call
+`sendEmailInBackground` directly only for mail that is not a notification.
 
 ```text
 email/
@@ -94,5 +97,6 @@ Windows renders with Word, and many clients block images by default.
 - The footer always says why the reader received the email (`reason`).
 - Never include passwords, full NIM, verification evidence or content the
   recipient is not allowed to see (NOTIF-04). Link to the app instead.
-- Account and security emails are always sent. Optional notices must check
-  the recipient's notification preferences before sending (NOTIF-05, NOTIF-06).
+- Account and security and moderation emails are always sent. Optional
+  notices follow the recipient's preferences, off until the member turns them
+  on (NOTIF-05, NOTIF-06): send them through `notify`, never directly.

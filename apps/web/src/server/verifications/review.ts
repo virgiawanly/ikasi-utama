@@ -23,8 +23,8 @@ import {
 	verificationApplication,
 	verificationEvent,
 } from "@/server/db/schema";
-import { sendEmailInBackground } from "@/server/email/background";
 import { verificationResultTemplate } from "@/server/email/templates";
+import { type Dispatch, notify } from "@/server/notifications/notify";
 import { resolveReach, roleReaching } from "@/server/organization/scope";
 
 import { submittedData } from "./application-data";
@@ -109,9 +109,9 @@ export function rejectApplication(
 
 /**
  * Moves an application to its next status. The status, its event, the
- * affiliation and the audit entry are stored together or not at all; the
- * applicant is emailed afterwards. A refused attempt is audited (ADMIN-12)
- * and throws `ReviewRefusedError`.
+ * affiliation, the audit entry and the applicant's notification are stored
+ * together or not at all; the email goes out afterwards. A refused attempt is
+ * audited (ADMIN-12) and throws `ReviewRefusedError`.
  */
 async function review(request: ReviewRequest, transition: Transition) {
 	const application = await findApplication(request.applicationId);
@@ -152,8 +152,15 @@ async function review(request: ReviewRequest, transition: Transition) {
 		);
 	}
 
+	let dispatch: Dispatch | undefined;
 	try {
-		await db.transaction((tx) => apply(tx, request, transition, attempt));
+		dispatch = await db.transaction((tx) =>
+			apply(tx, request, transition, attempt, {
+				id: application.userId,
+				name: application.accountName,
+				programName: application.programName,
+			}),
+		);
 	} catch (error) {
 		if (!(error instanceof ReviewRefusedError)) {
 			throw withoutRowData("Application review", error);
@@ -167,18 +174,7 @@ async function review(request: ReviewRequest, transition: Transition) {
 		throw error;
 	}
 
-	if (transition.to !== "under_review") {
-		const path = transition.to === "approved" ? MEMBER_HOME : ONBOARDING_HOME;
-		sendEmailInBackground(
-			application.email,
-			verificationResultTemplate({
-				name: application.accountName,
-				result: transition.to,
-				programName: application.programName,
-				url: `${ENV.BETTER_AUTH_URL}${path}`,
-			}),
-		);
-	}
+	dispatch?.sendEmail();
 }
 
 async function findApplication(id: string) {
@@ -191,7 +187,6 @@ async function findApplication(id: string) {
 			studyProgramId: studyProgram.id,
 			programName: studyProgram.name,
 			accountName: user.name,
-			email: user.email,
 		})
 		.from(verificationApplication)
 		.innerJoin(user, eq(user.id, verificationApplication.userId))
@@ -217,7 +212,8 @@ async function apply(
 		scope: { studyProgramId: string };
 		resource: { id: string; label: string };
 	},
-) {
+	applicant: { id: string; name: string; programName: string },
+): Promise<Dispatch | undefined> {
 	// Locked, so two reviewers cannot both decide.
 	const [current] = await tx
 		.select()
@@ -283,5 +279,22 @@ async function apply(
 		action,
 		reason: note ?? internalReason,
 		changes,
+	});
+
+	// Starting a review is for the reviewers; the applicant hears the decision.
+	if (to === "under_review") return;
+	const path = to === "approved" ? MEMBER_HOME : ONBOARDING_HOME;
+	return notify(tx, {
+		recipientId: applicant.id,
+		actorId: reviewer.id,
+		kind: "verification.result",
+		data: { result: to, programName: applicant.programName },
+		link: path,
+		email: verificationResultTemplate({
+			name: applicant.name,
+			result: to,
+			programName: applicant.programName,
+			url: `${ENV.BETTER_AUTH_URL}${path}`,
+		}),
 	});
 }
