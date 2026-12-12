@@ -1,6 +1,6 @@
 import "server-only";
 
-import { maskNim } from "@/lib/mask-nim";
+import { maskNim, maskNimsIn } from "@/lib/mask-nim";
 import { db, type Transaction } from "@/server/db";
 import {
 	type AuditChange,
@@ -40,9 +40,7 @@ type AuditEntry<A extends AuditAction> = AuditAttempt<A> & {
 };
 
 /** Operators may type an NIM (5 to 20 digits) into a reason or a label. */
-function maskText(text: string) {
-	return text.replace(/\d{5,}/g, maskNim);
-}
+const maskText = maskNimsIn;
 
 function toStoredValue(kind: "plain" | "nim", value: AuditValue) {
 	if (value === null) return null;
