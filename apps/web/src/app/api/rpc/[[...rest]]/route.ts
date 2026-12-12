@@ -35,14 +35,51 @@ const apiHandler = new OpenAPIHandler(appRouter, {
 	],
 });
 
+// The largest input is a 1 MB reference import (ADMIN-09); the rest is room for
+// the multipart envelope.
+const MAX_BODY_BYTES = 1.25 * 1024 * 1024;
+
+/**
+ * The request with its body read up to the limit, or null when it is larger.
+ * oRPC's BodyLimitPlugin cannot be used: it copies the request in a way that
+ * throws on a `NextRequest`.
+ */
+async function withLimitedBody(req: NextRequest) {
+	if (!req.body) return req;
+	if (Number(req.headers.get("content-length")) > MAX_BODY_BYTES) return null;
+
+	const chunks: Uint8Array<ArrayBuffer>[] = [];
+	let size = 0;
+	const reader = req.body.getReader();
+	for (;;) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		size += value.byteLength;
+		if (size > MAX_BODY_BYTES) {
+			await reader.cancel();
+			return null;
+		}
+		chunks.push(value);
+	}
+	return new Request(req.url, {
+		method: req.method,
+		headers: req.headers,
+		body: new Blob(chunks),
+		signal: req.signal,
+	});
+}
+
 async function handleRequest(req: NextRequest) {
-	const rpcResult = await rpcHandler.handle(req, {
+	const request = await withLimitedBody(req);
+	if (!request) return new Response("Payload too large", { status: 413 });
+
+	const rpcResult = await rpcHandler.handle(request, {
 		prefix: "/api/rpc",
 		context: await createContext(req),
 	});
 	if (rpcResult.response) return rpcResult.response;
 
-	const apiResult = await apiHandler.handle(req, {
+	const apiResult = await apiHandler.handle(request, {
 		prefix: "/api/rpc/api-reference",
 		context: await createContext(req),
 	});

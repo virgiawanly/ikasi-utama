@@ -20,6 +20,8 @@ import {
 	UsersThreeIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
+import type { AdminRequirement } from "@/server/auth/access";
+
 /**
  * A navigation destination. Pages that do not exist yet stay visible with
  * `ready: false`: they show a "Segera" tag and explain themselves in a toast
@@ -30,6 +32,8 @@ export type NavItem = {
 	href: string;
 	icon?: Icon;
 	ready?: boolean;
+	/** Administration: what the account needs to open it. Hidden otherwise. */
+	requires?: AdminRequirement;
 };
 
 export type NavGroup = { label?: string; items: NavItem[] };
@@ -119,6 +123,8 @@ export const adminNav: NavGroup[] = [
 				label: "Data referensi",
 				href: "/admin/references",
 				icon: DatabaseIcon,
+				ready: true,
+				requires: "verify",
 			},
 		],
 	},

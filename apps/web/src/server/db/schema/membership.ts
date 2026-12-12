@@ -30,8 +30,8 @@ export const alumniAffiliation = pgTable(
 		studyProgramId: uuid("study_program_id")
 			.notNull()
 			.references(() => studyProgram.id, { onDelete: "restrict" }),
-		// Student number. Private by default (ALUM-02) and never shown unmasked
-		// in lists (ADMIN-08).
+		// Student number. Private by default (ALUM-02): only authorized operators
+		// see it, in full (ADMIN-08).
 		nim: text("nim"),
 		entryYear: smallint("entry_year"),
 		graduationYear: smallint("graduation_year").notNull(),
