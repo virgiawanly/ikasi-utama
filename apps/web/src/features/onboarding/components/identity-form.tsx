@@ -42,14 +42,18 @@ function fieldErrors(issues: z.core.$ZodIssue[]) {
 
 /**
  * Identity step of the application (PRD 4.2 step 2). "Simpan draf" accepts
- * empty fields; "Lanjut" needs every field. Both save to the server, so the
+ * empty fields, except once the application was returned for correction;
+ * "Lanjut" needs every field. Both save to the server, so the
  * draft survives another device or a closed tab.
  */
 export function IdentityForm({
 	defaultValues,
 	programs,
 	years,
+	requireComplete = false,
 }: {
+	/** A returned application cannot go back to a partial draft. */
+	requireComplete?: boolean;
 	defaultValues: IdentityFormValues;
 	programs: { id: string; name: string }[];
 	years: number[];
@@ -67,7 +71,9 @@ export function IdentityForm({
 		validators: {
 			onDynamic: ({ value }) => {
 				const schema =
-					modeRef.current === "draft" ? identityDraftSchema : identitySchema;
+					modeRef.current === "draft" && !requireComplete
+						? identityDraftSchema
+						: identitySchema;
 				const result = schema.safeParse(value);
 				return result.success ? undefined : fieldErrors(result.error.issues);
 			},

@@ -65,6 +65,15 @@ export async function resolveReach(roles: AdminRole[]): Promise<ScopeReach> {
 	};
 }
 
+/** The role that reaches a program, as the audit log names it. */
+export function roleReaching(roles: AdminRole[], program: ScopedProgram) {
+	return roles.find(({ scope }) => {
+		if ("studyProgramId" in scope) return scope.studyProgramId === program.id;
+		if ("facultyId" in scope) return scope.facultyId === program.facultyId;
+		return scope.universityId === program.universityId;
+	});
+}
+
 /** The smallest unit that holds every program. Null without any program. */
 export function commonScope(
 	programs: ScopedProgram[],

@@ -117,6 +117,8 @@ export const adminNav: NavGroup[] = [
 				label: "Verifikasi alumni",
 				href: "/admin/verifications",
 				icon: ShieldCheckIcon,
+				ready: true,
+				requires: "verify",
 			},
 			{ label: "Alumni", href: "/admin/alumni", icon: UsersIcon },
 			{

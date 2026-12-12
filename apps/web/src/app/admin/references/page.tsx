@@ -4,13 +4,14 @@ import {
 	UploadSimpleIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata, Route } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 import {
 	AdminBreadcrumbs,
 	AdminPageHeader,
 } from "@/components/layout/admin-page";
+import { EmptyList } from "@/components/list/empty-list";
+import { PageLinks } from "@/components/list/page-links";
 import { buttonVariants } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import {
@@ -22,15 +23,15 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { PageLinks } from "@/features/references/components/page-links";
 import { ReferenceFilterForm } from "@/features/references/components/reference-filter-form";
 import { LinkStateTag } from "@/features/references/components/reference-status";
-import { formatCount, importLabel } from "@/features/references/import-rules";
+import { importLabel } from "@/features/references/import-rules";
 import {
 	activeFilterCount,
 	parseFilters,
 	referencesHref,
 } from "@/features/references/reference-filters";
+import { formatCount } from "@/lib/format-count";
 import { rolesWith } from "@/server/auth/access";
 import { requireAdminPermission } from "@/server/auth/session";
 import { resolveReach } from "@/server/organization/scope";
@@ -189,35 +190,5 @@ function ImportLink() {
 		>
 			<UploadSimpleIcon aria-hidden="true" /> Impor CSV
 		</Link>
-	);
-}
-
-function EmptyList({
-	illustration,
-	title,
-	text,
-	children,
-}: {
-	illustration: "empty-list" | "empty-search";
-	title: string;
-	text: string;
-	children?: React.ReactNode;
-}) {
-	return (
-		<div className="px-4 py-10 text-center md:px-5">
-			<Image
-				src={`/images/illustrations/${illustration}.svg`}
-				width={400}
-				height={260}
-				alt=""
-				className="mx-auto mb-3 h-auto w-full max-w-56"
-				unoptimized
-			/>
-			<p className="text-foreground text-base leading-6 font-semibold">
-				{title}
-			</p>
-			<p className="text-muted-foreground mt-1">{text}</p>
-			{children ? <div className="mt-4">{children}</div> : null}
-		</div>
 	);
 }

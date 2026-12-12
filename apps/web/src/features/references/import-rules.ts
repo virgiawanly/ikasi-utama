@@ -2,6 +2,8 @@
 // form and the server. The server enforces all of them; the form only spares
 // the operator a wasted upload.
 
+import { formatCount } from "@/lib/format-count";
+
 export const IMPORT_COLUMNS = [
 	"nim",
 	"nama",
@@ -77,10 +79,6 @@ export type ImportCounts = {
 /** "IMP-003" */
 export function importLabel(number: number) {
 	return `IMP-${String(number).padStart(3, "0")}`;
-}
-
-export function formatCount(count: number) {
-	return count.toLocaleString("id-ID");
 }
 
 /** "8 data baru, 2 diperbarui, 1 dilewati, 4 bergalat." */

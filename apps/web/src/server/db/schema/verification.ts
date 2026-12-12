@@ -3,6 +3,7 @@ import {
 	boolean,
 	check,
 	index,
+	integer,
 	pgEnum,
 	pgTable,
 	smallint,
@@ -36,6 +37,9 @@ export const verificationApplication = pgTable(
 	"verification_application",
 	{
 		id: uuid("id").primaryKey().defaultRandom(),
+		// Shown to reviewers as V-024. Drafts take a number too, so the queue has
+		// gaps.
+		number: integer("number").generatedAlwaysAsIdentity().notNull().unique(),
 		userId: text("user_id")
 			.notNull()
 			.references(() => user.id, { onDelete: "cascade" }),

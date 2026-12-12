@@ -1,6 +1,7 @@
-import { defineRelationsPart, sql } from "drizzle-orm";
+import { type Column, defineRelationsPart, sql } from "drizzle-orm";
 import {
 	check,
+	index,
 	integer,
 	jsonb,
 	pgEnum,
@@ -78,6 +79,13 @@ export const referenceImport = pgTable(
 );
 
 /**
+ * A name as compared between an application and reference data: letter case,
+ * punctuation and spacing do not count.
+ */
+export const comparableName = (name: Column) =>
+	sql<string>`btrim(lower(regexp_replace(${name}, '[[:space:][:punct:]]+', ' ', 'g')))`;
+
+/**
  * A graduate as the institution lists them (PRD 4.2 step 3). Helps reviewers
  * match applications and proves nothing on its own. Sensitive: never shown to
  * the public or to members.
@@ -114,6 +122,11 @@ export const alumniReferenceRecord = pgTable(
 		uniqueIndex("alumni_reference_record_program_nim_key").on(
 			table.studyProgramId,
 			table.nim,
+		),
+		// Finds the same name under another NIM when an application is matched.
+		index("alumni_reference_record_program_name_idx").on(
+			table.studyProgramId,
+			comparableName(table.fullName),
 		),
 		check(
 			"alumni_reference_record_years_check",

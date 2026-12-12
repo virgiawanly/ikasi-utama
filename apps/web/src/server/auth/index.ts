@@ -24,10 +24,10 @@ import {
 } from "@/server/auth/password-reset";
 import { db } from "@/server/db";
 import * as schema from "@/server/db/schema/auth";
+import { sendEmailInBackground } from "@/server/email/background";
 import { sendEmail } from "@/server/email/mailer";
 import {
 	accountExistsTemplate,
-	type EmailMessage,
 	resetPasswordTemplate,
 	verifyEmailTemplate,
 } from "@/server/email/templates";
@@ -36,20 +36,6 @@ import {
 // the email states the real expiry.
 const VERIFY_EMAIL_TTL = 60 * 60;
 const RESET_PASSWORD_TTL = 60 * 60;
-
-/**
- * Sends after the response. Better Auth awaits the verification email when it
- * is resent without a session, so a slow SMTP server would otherwise show
- * which addresses are registered and unverified (AUTH-05). The error carries
- * no address or token (see `sendEmail`).
- */
-function sendInBackground(to: string, message: EmailMessage) {
-	after(() =>
-		sendEmail(to, message).catch((error: unknown) => {
-			console.error(error instanceof Error ? error.message : error);
-		}),
-	);
-}
 
 export const auth = betterAuth({
 	database: drizzleAdapter(db, {
@@ -114,7 +100,7 @@ export const auth = betterAuth({
 					token,
 					callbackURL: VERIFY_EMAIL_CALLBACK,
 				}).toString();
-				sendInBackground(
+				sendEmailInBackground(
 					user.email,
 					verifyEmailTemplate({
 						name: user.name,
@@ -124,7 +110,7 @@ export const auth = betterAuth({
 				);
 				return;
 			}
-			sendInBackground(
+			sendEmailInBackground(
 				user.email,
 				accountExistsTemplate({
 					name: user.name,
@@ -158,8 +144,11 @@ export const auth = betterAuth({
 		sendOnSignUp: true,
 		// Opening the link signs the person in, since sign-up did not.
 		autoSignInAfterVerification: true,
+		// Better Auth awaits this when it is resent without a session, so a slow
+		// SMTP server would otherwise show which addresses are registered and
+		// unverified (AUTH-05).
 		sendVerificationEmail: async ({ user, url }) => {
-			sendInBackground(
+			sendEmailInBackground(
 				user.email,
 				verifyEmailTemplate({
 					name: user.name,

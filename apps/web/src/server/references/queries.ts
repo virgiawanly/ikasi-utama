@@ -29,6 +29,7 @@ import {
 	type VerificationStatus,
 	verificationApplication,
 } from "@/server/db/schema";
+import { contains } from "@/server/db/search";
 import type { ScopeReach } from "@/server/organization/scope";
 
 export const REFERENCES_PER_PAGE = 25;
@@ -61,9 +62,6 @@ const inReach = (reach: ScopeReach) =>
 		alumniReferenceRecord.studyProgramId,
 		reach.programs.map(({ id }) => id),
 	);
-
-/** Matches text anywhere, with the wildcards of LIKE taken literally. */
-const contains = (text: string) => `%${text.replace(/[\\%_]/g, "\\$&")}%`;
 
 function matches(query: string) {
 	const nim = normalizeNim(query);

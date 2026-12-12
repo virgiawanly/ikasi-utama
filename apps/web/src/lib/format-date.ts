@@ -13,7 +13,12 @@ const timeFormat = new Intl.DateTimeFormat("id-ID", {
 	timeZone: TIME_ZONE,
 });
 
+/** "2 Desember 2026" */
+export function formatDate(date: Date) {
+	return dateFormat.format(date);
+}
+
 /** "2 Desember 2026, 13.30 WIB" */
 export function formatDateTime(date: Date) {
-	return `${dateFormat.format(date)}, ${timeFormat.format(date)} WIB`;
+	return `${formatDate(date)}, ${timeFormat.format(date)} WIB`;
 }

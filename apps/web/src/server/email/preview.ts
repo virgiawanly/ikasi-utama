@@ -6,6 +6,7 @@ import {
 	accountExistsTemplate,
 	notificationTemplate,
 	resetPasswordTemplate,
+	verificationResultTemplate,
 	verifyEmailTemplate,
 } from "./templates";
 
@@ -32,6 +33,14 @@ const samples = [
 		url: `${base}/api/auth/reset-password/contoh-token`,
 		expiresInSeconds: 3600,
 	}),
+	...(["approved", "needs_correction", "rejected"] as const).map((result) =>
+		verificationResultTemplate({
+			name: "Rina Kartika",
+			result,
+			programName: "Sistem Informasi",
+			url: `${base}${result === "approved" ? "/app" : "/onboarding/status"}`,
+		}),
+	),
 	notificationTemplate({
 		subject: "Pengajuan kegiatan Anda disetujui",
 		title: "Pengajuan kegiatan disetujui",
